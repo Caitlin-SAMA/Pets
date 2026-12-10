@@ -553,7 +553,7 @@
 
       addLog(
         "雙通道 OR 最佳化",
-        `已將 ${candidates4A.length} 隻高轉換潛力股排入「4A 社群曝光」（搭配官網清晰美照），並將 ${candidates4B.length} 隻高齡/怕生毛孩轉介「4B 合作中途安養」！`,
+        `已將 ${candidates4A.length} 隻高轉換潛力股排入「4A 社群曝光」（搭配官網清晰照），並將 ${candidates4B.length} 隻高齡/怕生毛孩轉介「4B 合作中途安養」！`,
         "text-emerald-400"
       );
       renderBoard();
@@ -622,7 +622,7 @@
       const withVolCount = animals.filter(a => evaluateAnimalMetrics(a).hasVolunteerRecord).length;
       const photoPct = animals.length > 0 ? Math.round((withPhotoCount / animals.length) * 100) : 100;
       document.getElementById("kpi-tag-pct").textContent = `${photoPct}%`;
-      document.getElementById("kpi-tag-count").textContent = `(含 ${withPhotoCount} 張美照 / ${withVolCount} 隻已打卡)`;
+      document.getElementById("kpi-tag-count").textContent = `(含 ${withPhotoCount} 張照片 / ${withVolCount} 隻已打卡)`;
 
       if (totalDispatched > 0) {
         const expectedConversions = animals
