@@ -43,21 +43,16 @@ get_form_fields <- function(doc) {
   return(vals)
 }
 
-# 檢查主頁 ShowDetail() 對應的真實網址路徑
-detect_detail_base <- function(doc) {
-  scripts <- doc %>% html_elements("script") %>% html_text() %>% paste(collapse = "\n")
-  m <- str_match(scripts, "function\\s+ShowDetail[\\s\\S]{0,400}?['\"]([^'\"]+\\.aspx[^'\"]*)['\"]")[, 2]
-  if (!is.na(m) && m != "") {
-    clean_path <- str_remove(m, "\\?.*$")
-    return(paste0("https://taw.tycg.gov.tw/", str_remove(clean_path, "^/+")))
-  }
-  return("https://taw.tycg.gov.tw/X00_ShowData.aspx")
-}
-
-fetch_taoyuan_detail <- function(sn, detail_base) {
-  if (is.na(sn) || sn == "") return(NULL)
-  full_url <- paste0(detail_base, "?sn=", sn)
-  res_d <- tryCatch(GET(full_url, timeout(10)), error = function(e) NULL)
+# 精準模擬 ShowDetail(sn) 的 ASP.NET PostBack 取得桃園明細頁內容
+fetch_taoyuan_detail_post <- function(sn, current_form_fields) {
+  if (is.na(sn) || sn == "" || is.null(current_form_fields)) return(NULL)
+  
+  post_body <- current_form_fields
+  post_body[["__EVENTTARGET"]] <- "ctl00$cph1$lbADetail"
+  post_body[["__EVENTARGUMENT"]] <- ""
+  post_body[["ctl00$cph1$hfADetail"]] <- as.character(sn)
+  
+  res_d <- tryCatch(POST(base_url, body = post_body, encode = "form", timeout(12)), error = function(e) NULL)
   if (is.null(res_d)) return(NULL)
   
   txt <- read_html(content(res_d, "text", encoding = "UTF-8")) %>% html_text()
@@ -96,7 +91,6 @@ parse_page_animals <- function(doc) {
     as_img <- imgs[str_detect(imgs, "kind=As")]
     if (length(as_img) != 1) next
     
-    # 從 onclick="ShowDetail(52182)" 擷取明細序號 sn
     detail_click <- onclicks[str_detect(onclicks, "ShowDetail\\(\\d+\\)")]
     detail_sn <- ifelse(length(detail_click) >= 1, str_match(detail_click[1], "ShowDetail\\((\\d+)\\)")[, 2], "")
     
@@ -126,111 +120,3 @@ parse_page_animals <- function(doc) {
       id = subid,
       subid = subid,
       kind = kind,
-      clean_breed = clean_breed,
-      sex_label = sex_label,
-      location = clean_loc,
-      status = status,
-      days = days,
-      ts = ts_val,
-      lane = lane,
-      photo = img_src,
-      detail_sn = detail_sn,
-      stringsAsFactors = FALSE
-    )
-  }
-  return(page_items)
-}
-
-res <- GET(base_url)
-doc <- read_html(content(res, "text", encoding = "UTF-8"))
-detail_base <- detect_detail_base(doc)
-message("偵測到桃園明細頁網址：", detail_base)
-
-page_text <- doc %>% html_text()
-total_pages <- as.numeric(str_match(page_text, "共\\s*(\\d+)\\s*頁")[, 2])
-if (is.na(total_pages) || total_pages < 1) total_pages <- 65
-
-message("步驟 1/2：擷取桃園官網全量列表（共 ", total_pages, " 頁）...")
-all_list <- parse_page_animals(doc)
-
-for (p in 2:total_pages) {
-  form_data <- get_form_fields(doc)
-  form_data[["__EVENTTARGET"]] <- "ctl00$cph1$lbPagination"
-  form_data[["__EVENTARGUMENT"]] <- ""
-  form_data[["ctl00$cph1$hfPageNum"]] <- as.character(p)
-  
-  res_p <- tryCatch(
-    POST(base_url, body = form_data, encode = "form"),
-    error = function(e) NULL
-  )
-  if (is.null(res_p)) next
-  
-  doc <- read_html(content(res_p, "text", encoding = "UTF-8"))
-  new_items <- parse_page_animals(doc)
-  if (length(new_items) == 0) break
-  
-  for (k in names(new_items)) {
-    all_list[[k]] <- new_items[[k]]
-  }
-  Sys.sleep(0.15)
-}
-
-df <- bind_rows(all_list) %>% distinct(subid, .keep_all = TRUE)
-message("步驟 2/2：透過 ShowDetail 序號補齊桃園明細頁「毛色」與「入園年齡」（共 ", nrow(df), " 隻）...")
-
-colors <- character(nrow(df))
-ages <- character(nrow(df))
-breeds <- df$clean_breed
-fetched_flags <- logical(nrow(df))
-
-for (i in seq_len(nrow(df))) {
-  sid <- df$subid[i]
-  if (!is.null(cache_map[[sid]])) {
-    colors[i] <- cache_map[[sid]]$color
-    ages[i] <- cache_map[[sid]]$age
-    if (cache_map[[sid]]$breed != "") breeds[i] <- cache_map[[sid]]$breed
-    fetched_flags[i] <- TRUE
-  } else {
-    det <- fetch_taoyuan_detail(df$detail_sn[i], detail_base)
-    if (!is.null(det)) {
-      colors[i] <- det$color
-      ages[i] <- det$age
-      if (det$breed != "") breeds[i] <- det$breed
-      fetched_flags[i] <- TRUE
-    } else {
-      colors[i] <- ""
-      ages[i] <- ""
-      fetched_flags[i] <- FALSE
-    }
-    Sys.sleep(0.08)
-  }
-  if (i %% 100 == 0 || i == nrow(df)) {
-    message("明細補齊進度：", i, " / ", nrow(df), " 隻（已成功取得毛色：", sum(colors != ""), " 隻）")
-  }
-}
-
-taoyuan_local <- df %>%
-  mutate(
-    color = colors,
-    age = ages,
-    breed = breeds,
-    detail_fetched = fetched_flags
-  ) %>%
-  rowwise() %>%
-  mutate(
-    color_txt = str_remove(str_trim(color), "色$"),
-    is_young = str_detect(paste(age, breed, location), "幼|母帶子|奶"),
-    species_word = ifelse(is_young, paste0("幼", kind), kind),
-    breed_prefix = ifelse(breed == "" || str_detect(breed, "^混種"), "", str_remove(breed, "[貓犬狗]$")),
-    base_name = paste0(color_txt, breed_prefix, species_word),
-    final_name = ifelse(base_name == "" || base_name == kind, paste0("米克斯", species_word), base_name),
-    title = paste0(final_name, sex_label),
-    remark = paste0("舍區：", location, "｜毛色：", ifelse(color == "", "未標示", color), "｜年齡：", ifelse(age == "", "未標示", age)),
-    sterilized = "T",
-    bacterin = "T"
-  ) %>%
-  ungroup() %>%
-  select(id, subid, kind, title, color, age, breed, detail_fetched, location, status, days, ts, lane, photo, remark, sterilized, bacterin)
-
-message("🎉 純桃園官網明細擷取完成！共：", nrow(taoyuan_local), " 隻（成功補齊毛色：", sum(taoyuan_local$color != ""), " 隻）")
-write_json(taoyuan_local, "taoyuan_local_748.json", pretty = TRUE, auto_unbox = TRUE)
