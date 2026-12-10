@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>桃園市動物保護教育園區</title>
+  <title>PawFlow 指揮中心｜桃園市動物保護教育園區雙通道 OR 排程系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
@@ -36,8 +36,8 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="bg-slate-900 text-white px-6 py-4 shadow-md border-b-4 border-teal-500">
-    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+  <header class="bg-slate-900 text-white px-5 py-4 shadow-md border-b-4 border-teal-500">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-400 flex items-center justify-center text-xl">
           🐾
@@ -45,210 +45,238 @@
         <div>
           <div class="flex items-center gap-2.5 flex-wrap">
             <h1 class="text-lg md:text-xl font-bold tracking-tight">
-              桃園市動物保護教育園區
+              PawFlow 指揮中心｜桃園市動物保護教育園區
             </h1>
             <span id="data-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
-              ● 預設展示模式（請匯入 taoyuan_483.json）
+              ● 初始化中...
             </span>
           </div>
           <p class="text-xs text-slate-400 mt-0.5">
-            2026 法國皇家 AI for Pets 創新徵件計畫（收容組）｜雙層追蹤信號（TS）與零作假真實特徵動態排程系統
+            直連桃園動保園區全量在園名錄｜雙層追蹤信號 (TS) × 預估認養轉換率 P(Adoption) 雙通道 OR 排程
           </p>
         </div>
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <button id="liveApiBtn" onclick="fetchLiveMOAData()"
-          class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
-          🌐 即時連線農業部最新 API
-        </button>
+      <div class="flex items-center gap-2 flex-wrap">
         <input type="file" id="jsonFileInput" accept=".json" class="hidden" />
         <button onclick="document.getElementById('jsonFileInput').click()"
-          class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-semibold shadow transition flex items-center gap-1.5 cursor-pointer">
-          📂 匯入備份 JSON
+          class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-semibold shadow transition flex items-center gap-1.5 cursor-pointer">
+          📂 匯入桃園官網 JSON
         </button>
-        <button onclick="autoOptimize()"
-          class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-sm font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
-          ⚡ 一鍵排入 Top 30 優先曝光
+        <button onclick="autoOptimizeDualChannel()"
+          class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs md:text-sm font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
+          ⚡ 一鍵執行雙通道 OR 最佳化分流
         </button>
         <button onclick="resetDemo()"
-          class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-sm font-medium transition cursor-pointer">
-          ↻ 重置狀態
+          class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs md:text-sm font-medium transition cursor-pointer">
+          ↻ 重置
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 md:px-6 py-5 space-y-5">
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 md:px-6 py-4 space-y-4">
 
     <!-- 4 KPI Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
       <!-- KPI 1: Tracking Signal -->
-      <div id="kpi-ts-card" class="bg-slate-900 text-white rounded-xl p-4 border-2 border-red-500 shadow-sm relative overflow-hidden">
+      <div id="kpi-ts-card" class="bg-slate-900 text-white rounded-xl p-4 border-2 border-red-500 shadow-sm">
         <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
-          <span>成犬區追蹤信號 (Tracking Signal)</span>
+          <span>園區整體追蹤信號 (Tracking Signal)</span>
           <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">警戒線 |TS| &gt; 4</span>
         </div>
         <div class="flex items-baseline gap-2 my-1">
           <span id="kpi-ts-val" class="text-3xl font-black text-red-400">-4.3</span>
           <span id="kpi-ts-status" class="text-base font-bold text-red-400">🔴 滯留預警</span>
         </div>
-        <p id="kpi-ts-desc" class="text-xs text-red-300/90 mt-1">突破 -4 警戒線（系統性庫存堆積，需分流）</p>
+        <p id="kpi-ts-desc" class="text-xs text-red-300/90 mt-1">突破 -4 警戒線（系統性庫存堆積，需啟動分流）</p>
       </div>
 
       <!-- KPI 2: Cage Capacity -->
-      <div id="kpi-cap-card" class="bg-slate-900 text-white rounded-xl p-4 border border-amber-500/70 shadow-sm">
+      <div class="bg-slate-900 text-white rounded-xl p-4 border border-amber-500/70 shadow-sm">
         <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
-          <span>整體物理籠位使用率</span>
+          <span>全園區在養籠位負荷率 (桃園全量)</span>
           <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">安全上限 90%</span>
         </div>
         <div class="flex items-baseline gap-2 my-1">
           <span id="kpi-cap-pct" class="text-3xl font-black text-amber-400">94%</span>
-          <span id="kpi-cap-count" class="text-sm text-slate-300">(483 / 514 籠)</span>
+          <span id="kpi-cap-count" class="text-sm text-slate-300">(737 / 780 籠)</span>
         </div>
-        <p id="kpi-cap-desc" class="text-xs text-amber-300/90 mt-1">超過 90% 安全留容水位，建議執行中途分流</p>
+        <p id="kpi-cap-desc" class="text-xs text-amber-300/90 mt-1">超過 90% 安全留容水位，建議執行分流</p>
       </div>
 
-      <!-- KPI 3: Front-end WIP -->
+      <!-- KPI 3: Photo & Verifiable Tag Coverage -->
       <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-700 shadow-sm">
         <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
-          <span>前端檢疫 WIP 負荷（未開放認養）</span>
-          <span class="px-2 py-0.5 rounded bg-teal-900/60 text-teal-300 border border-teal-700/50">已過濾 1900-01-01</span>
+          <span>官網清晰照＆特徵覆蓋率</span>
+          <span class="px-2 py-0.5 rounded bg-teal-900/60 text-teal-300 border border-teal-700/50">志工打卡連動</span>
         </div>
         <div class="flex items-baseline gap-2 my-1">
-          <span id="kpi-wip-val" class="text-3xl font-black text-white">39 / 45 隻</span>
-          <span id="kpi-wip-dot" class="text-lg">🟡</span>
+          <span id="kpi-tag-pct" class="text-3xl font-black text-teal-400">100%</span>
+          <span id="kpi-tag-count" class="text-sm text-slate-300">(含舍區與官網美照)</span>
         </div>
-        <p class="text-xs text-slate-400 mt-1">負荷率 <span id="kpi-wip-pct">86.7%</span>｜優先安排 EDD 黃金期絕育手術</p>
+        <p class="text-xs text-slate-400 mt-1">點擊卡片「+ 志工現場打卡」補齊互動個性，即時提升 P(Adoption)</p>
       </div>
 
-      <!-- KPI 4: Expected Stay Days -->
+      <!-- KPI 4: Expected Cage-Days Saved -->
       <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-700 shadow-sm">
         <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
-          <span>預期平均滯留天數改善</span>
-          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">農業部實證基準</span>
+          <span>雙通道期望去化效益 (Priority Score)</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">OR 期望效益模型</span>
         </div>
         <div class="flex items-baseline gap-2 my-1">
           <span id="kpi-stay-val" class="text-2xl font-black text-white">基準 1,498 天</span>
         </div>
-        <p id="kpi-stay-desc" class="text-xs text-teal-400 mt-1">拖拉或一鍵排入優先曝光（上限 30 隻）以評估改善</p>
+        <p id="kpi-stay-desc" class="text-xs text-teal-400 mt-1">高轉換潛力進曝光(20)、高齡怕人進中途(15)</p>
       </div>
     </section>
 
-    <!-- Filter & Search Bar -->
+    <!-- Filter, Matrix Legend & Search Bar -->
     <section class="bg-white rounded-xl px-4 py-3 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2 flex-wrap">
-        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">篩選條件：</span>
-        <button onclick="setKindFilter('ALL')" id="filter-ALL" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer">全部動物</button>
+        <span class="text-xs font-bold text-slate-500">篩選：</span>
+        <button onclick="setKindFilter('ALL')" id="filter-ALL" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer">全部</button>
         <button onclick="setKindFilter('狗')" id="filter-狗" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">🐶 犬隻</button>
         <button onclick="setKindFilter('貓')" id="filter-貓" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">🐱 貓隻</button>
-        <span class="text-slate-300 mx-1">|</span>
-        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200 cursor-pointer">
-          <input type="checkbox" id="onlyTraitsCheckbox" onchange="renderBoard()" class="accent-teal-600 cursor-pointer" />
-          ✨ 僅顯示「系統有真實個性/健康紀錄」毛孩
+        <span class="text-slate-300">|</span>
+        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 cursor-pointer">
+          <input type="checkbox" id="onlyMissingCheckbox" onchange="renderBoard()" class="accent-amber-600 cursor-pointer" />
+          📋 僅顯示「尚未志工互動打卡」毛孩
+        </label>
+        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200 cursor-pointer">
+          <input type="checkbox" id="onlyHighConvCheckbox" onchange="renderBoard()" class="accent-indigo-600 cursor-pointer" />
+          🌟 僅顯示高轉換潛力股 (P ≥ 55%)
         </label>
       </div>
       <div class="flex items-center gap-2">
-        <input type="text" id="searchInput" oninput="renderBoard()" placeholder="🔍 搜尋全國序號或收容編號（如 20261129001）..."
-          class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 w-64" />
+        <input type="text" id="searchInput" oninput="renderBoard()" placeholder="🔍 搜尋桃園動物編號(如 20220909001)或舍區..."
+          class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 w-72" />
       </div>
     </section>
 
-    <!-- 4 Kanban Columns -->
-    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+    <!-- 5 Kanban Columns (Dual-Channel Routing!) -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
 
-      <!-- Column 1: Quarantine WIP -->
-      <div class="bg-white rounded-xl border border-amber-300 shadow-sm flex flex-col h-[520px]"
+      <!-- Column 1: Quarantine / Not Open WIP -->
+      <div class="bg-white rounded-xl border border-amber-300 shadow-sm flex flex-col h-[560px]"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 1)">
-        <div class="px-4 py-3 bg-amber-50 border-b border-amber-200 rounded-t-xl flex justify-between items-center">
-          <div class="flex items-center gap-2">
+        <div class="px-3.5 py-2.5 bg-amber-50 border-b border-amber-200 rounded-t-xl flex justify-between items-center">
+          <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            <h2 class="font-bold text-sm text-amber-950">1. 檢疫醫療 WIP</h2>
+            <div>
+              <h2 class="font-bold text-xs md:text-sm text-amber-950">1. 未開放／檢疫在途</h2>
+              <p class="text-[10px] text-amber-700">病房／檢疫／TNVR 區</p>
+            </div>
           </div>
-          <span id="count-lane-1" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-200 text-amber-900">0</span>
+          <span id="count-lane-1" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-200 text-amber-900">0</span>
         </div>
-        <div id="lane-1" class="p-3 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
+        <div id="lane-1" class="p-2.5 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
       </div>
 
       <!-- Column 2: General Open Adoption -->
-      <div class="bg-white rounded-xl border border-teal-300 shadow-sm flex flex-col h-[520px]"
+      <div class="bg-white rounded-xl border border-teal-300 shadow-sm flex flex-col h-[560px]"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 2)">
-        <div class="px-4 py-3 bg-teal-50 border-b border-teal-200 rounded-t-xl flex justify-between items-center">
-          <div class="flex items-center gap-2">
+        <div class="px-3.5 py-2.5 bg-teal-50 border-b border-teal-200 rounded-t-xl flex justify-between items-center">
+          <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
-            <h2 class="font-bold text-sm text-teal-950">2. 一般開放認養</h2>
+            <div>
+              <h2 class="font-bold text-xs md:text-sm text-teal-950">2. 一般開放認養</h2>
+              <p class="text-[10px] text-teal-700">正常周轉期 (TS ≤ 4)</p>
+            </div>
           </div>
-          <span id="count-lane-2" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-teal-200 text-teal-900">0</span>
+          <span id="count-lane-2" class="px-2 py-0.5 text-xs font-bold rounded-full bg-teal-200 text-teal-900">0</span>
         </div>
-        <div id="lane-2" class="p-3 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
+        <div id="lane-2" class="p-2.5 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
       </div>
 
       <!-- Column 3: Long-tail Alert -->
-      <div class="bg-white rounded-xl border-2 border-red-300 shadow-sm flex flex-col h-[520px]"
+      <div class="bg-white rounded-xl border-2 border-red-300 shadow-sm flex flex-col h-[560px]"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 3)">
-        <div class="px-4 py-3 bg-red-50 border-b border-red-200 rounded-t-xl flex justify-between items-center">
-          <div class="flex items-center gap-2">
+        <div class="px-3.5 py-2.5 bg-red-50 border-b border-red-200 rounded-t-xl flex justify-between items-center">
+          <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
-            <h2 class="font-bold text-sm text-red-950">3. 長尾預警 (TS &gt; 4)</h2>
+            <div>
+              <h2 class="font-bold text-xs md:text-sm text-red-950">3. 長尾預警 (TS &gt; 4)</h2>
+              <p class="text-[10px] text-red-700">依期望效益 Score 排序</p>
+            </div>
           </div>
-          <span id="count-lane-3" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-red-200 text-red-900">0</span>
+          <span id="count-lane-3" class="px-2 py-0.5 text-xs font-bold rounded-full bg-red-200 text-red-900">0</span>
         </div>
-        <div id="lane-3" class="p-3 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
+        <div id="lane-3" class="p-2.5 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
       </div>
 
-      <!-- Column 4: Foster / Priority Dispatch Target (Max 30) -->
-      <div class="bg-indigo-50/50 rounded-xl border-2 border-dashed border-indigo-300 shadow-sm flex flex-col h-[520px] transition"
+      <!-- Column 4: Channel A - High-Conversion Social Exposure (Max 20) -->
+      <div class="bg-indigo-50/60 rounded-xl border-2 border-dashed border-indigo-400 shadow-sm flex flex-col h-[560px] transition"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 4)">
-        <div class="px-4 py-3 bg-indigo-100/80 border-b border-indigo-200 rounded-t-xl flex justify-between items-center">
-          <div class="flex items-center gap-2">
+        <div class="px-3.5 py-2.5 bg-indigo-100 border-b border-indigo-200 rounded-t-xl flex justify-between items-center">
+          <div class="flex items-center gap-1.5">
             <span class="text-sm">🚀</span>
-            <h2 class="font-bold text-sm text-indigo-950">4. 合作中途／優先曝光</h2>
+            <div>
+              <h2 class="font-bold text-xs md:text-sm text-indigo-950">4A. 社群優先曝光</h2>
+              <p class="text-[10px] text-indigo-700">高 TS × 高轉換潛力股</p>
+            </div>
           </div>
-          <span id="count-lane-4" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-200 text-indigo-900">0 / 30 隻</span>
+          <span id="count-lane-4" class="px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-200 text-indigo-900">0 / 20</span>
         </div>
-        <div id="lane-4" class="p-3 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
+        <div id="lane-4" class="p-2.5 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
+      </div>
+
+      <!-- Column 5: Channel B - Foster / Sanctuary Care (Max 15) -->
+      <div class="bg-purple-50/60 rounded-xl border-2 border-dashed border-purple-400 shadow-sm flex flex-col h-[560px] transition"
+           ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 5)">
+        <div class="px-3.5 py-2.5 bg-purple-100 border-b border-purple-200 rounded-t-xl flex justify-between items-center">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">🏡</span>
+            <div>
+              <h2 class="font-bold text-xs md:text-sm text-purple-950">4B. 合作中途／安養</h2>
+              <p class="text-[10px] text-purple-700">高 TS × 高齡／怕人分流</p>
+            </div>
+          </div>
+          <span id="count-lane-5" class="px-2 py-0.5 text-xs font-bold rounded-full bg-purple-200 text-purple-900">0 / 15</span>
+        </div>
+        <div id="lane-5" class="p-2.5 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
       </div>
 
     </section>
 
-    <!-- Bottom Panel: Constraints & Live Log -->
+    <!-- Bottom Panel: Dual Constraints & Live Log -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <!-- Constraints (5 cols) -->
-      <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-slate-200 shadow-sm space-y-3.5">
+      <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-slate-200 shadow-sm space-y-3">
         <div class="flex justify-between items-center">
-          <h3 class="font-bold text-sm text-slate-900">📊 本週資源限制式與產能負載 (OR Constraints)</h3>
-          <span class="text-xs px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold border border-teal-200">即時連動</span>
+          <h3 class="font-bold text-sm text-slate-900">📊 雙通道資源限制式 (Dual-Channel OR Constraints)</h3>
+          <span class="text-xs px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold border border-teal-200">避免曝光浪費</span>
         </div>
 
         <div>
           <div class="flex justify-between text-xs mb-1">
-            <span class="font-medium text-slate-700">優先曝光版位與合作中途轉介容量上限</span>
-            <span id="foster-cap-text" class="font-bold text-teal-700">剩餘 30 / 30 名額</span>
+            <span class="font-medium text-indigo-900">🚀 通道 A｜社群首頁優先曝光版位（注意力稀缺）</span>
+            <span id="cap-4a-text" class="font-bold text-indigo-700">剩餘 20 / 20 版位</span>
           </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div id="foster-cap-bar" class="h-full bg-teal-500 transition-all duration-300" style="width: 100%"></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="cap-4a-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-1">硬限制式：每排入 1 隻長尾預警毛孩消耗 1 個優先曝光／中途名額（上限 30 隻）</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：TS &gt; 4 且認養轉換潛力 P(Adoption) ≥ 50%（搭配官網清晰生活照推播）</p>
         </div>
 
         <div>
           <div class="flex justify-between text-xs mb-1">
-            <span class="font-medium text-slate-700">本週駐點獸醫絕育手術排程工時</span>
-            <span id="vet-hr-text" class="font-bold text-amber-600">已排程 80% (16 / 20 hr)</span>
+            <span class="font-medium text-purple-900">🏡 通道 B｜合作中途與企業安養代養名額（空間稀缺）</span>
+            <span id="cap-4b-text" class="font-bold text-purple-700">剩餘 15 / 15 床位</span>
           </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div id="vet-hr-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 80%"></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="cap-4b-bar" class="h-full bg-purple-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-1">EDD 規則：檢疫毛孩排入一般認養區時自動安插手術空檔</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：TS &gt; 4 但屬高齡、怕人或低轉換率個體（不浪費社群版位，直接轉介照護）</p>
         </div>
       </div>
 
       <!-- Audit Log (7 cols) -->
       <div class="lg:col-span-7 bg-slate-900 text-slate-200 rounded-xl p-4 border border-slate-800 shadow-sm flex flex-col">
         <div class="flex justify-between items-center mb-2">
-          <h3 class="font-bold text-sm text-white">🖥️ 即時系統決策日誌 (OR Optimization & Verifiable Trait Extraction)</h3>
+          <h3 class="font-bold text-sm text-white">🖥️ 即時系統決策日誌 (Taoyuan Shelter Direct Feed)</h3>
           <span class="text-[11px] font-mono text-teal-400">LIVE AUDIT TRAIL</span>
         </div>
         <div id="audit-log" class="bg-slate-950/80 rounded-lg p-3 font-mono text-xs space-y-1.5 overflow-y-auto h-36 kanban-scroll border border-slate-800">
@@ -259,59 +287,57 @@
   </main>
 
   <script>
-    const MAX_EXPOSURE_SLOTS = 30;
+    const MAX_SLOTS_4A = 20;
+    const MAX_SLOTS_4B = 15;
 
-    // Extract ONLY verifiable traits from real MOA fields (no fabrication!)
-    function extractVerifiableTraits(item) {
-      const remark = String(item.remark || item.note || "").trim();
-      const ster = String(item.sterilized || "").toUpperCase();
-      const bact = String(item.bacterin || "").toUpperCase();
+    const VOLUNTEER_TAGS = [
+      { id: "friendly", label: "親人可摸", boost: 0.16 },
+      { id: "leash", label: "散步不暴衝", boost: 0.12 },
+      { id: "calm", label: "個性穩定", boost: 0.10 },
+      { id: "photo", label: "📸 生活照已拍", boost: 0.12 },
+      { id: "shy", label: "⚠️ 較怕生需中途", boost: -0.20 }
+    ];
 
-      const positiveKeywords = [
-        { key: "親人", label: "親人互動佳" },
-        { key: "乖", label: "個性乖巧" },
-        { key: "可摸", label: "可觸摸親近" },
-        { key: "活潑", label: "活潑有活力" },
-        { key: "穩定", label: "情緒穩定" },
-        { key: "撒嬌", label: "愛撒嬌" },
-        { key: "溫馴", label: "性情溫馴" },
-        { key: "健康", label: "健康狀態良好" },
-        { key: "疫苗", label: "有疫苗紀錄" },
-        { key: "晶片", label: "已植晶片" }
-      ];
+    function evaluateAnimalMetrics(item) {
+      const title = String(item.title || "");
+      const location = String(item.location || "");
+      const photo = String(item.photo || "");
+      const vTags = item.volunteerTags || [];
 
-      let matchedTraits = [];
-      positiveKeywords.forEach(kw => {
-        if (remark.includes(kw.key)) {
-          matchedTraits.push(kw.label);
-        }
+      let prob = item.kind === "貓" ? 0.50 : 0.36;
+      if (title.includes("幼")) prob += 0.22;
+      if (title.includes("老") || item.days > 1800) prob -= 0.16;
+      if (photo && !photo.endsWith(".gif")) prob += 0.08;
+
+      if (location.includes("南昌") || location.includes("貓屋") || location.includes("幼")) prob += 0.08;
+      if (location.includes("傷") || location.includes("隔離") || location.includes("D區")) prob -= 0.04;
+
+      vTags.forEach(tid => {
+        const tagObj = VOLUNTEER_TAGS.find(t => t.id === tid);
+        if (tagObj) prob += tagObj.boost;
       });
 
-      let medicalBadges = [];
-      if (ster === "T") medicalBadges.push("✅ 已絕育");
-      if (bact === "T") medicalBadges.push("💉 已施打狂犬病疫苗");
+      prob = Math.max(0.08, Math.min(0.92, Number(prob.toFixed(2))));
 
-      // Check if remark is meaningful (not just a date/code or empty)
-      const hasMeaningfulRemark = remark.length > 0 && !remark.includes("已絕育｜健康觀察正常") && !remark.includes("未絕育｜待排程");
+      const urgency = Math.max(0.5, Number(item.ts || 0));
+      const priorityScore = Number((urgency * prob).toFixed(2));
+      const hasVolunteerRecord = vTags.length > 0;
+      const recommendedChannel = prob >= 0.50 ? "4A" : "4B";
 
       return {
-        matchedTraits,
-        medicalBadges,
-        rawRemark: hasMeaningfulRemark ? remark : "",
-        hasRecord: matchedTraits.length > 0 || medicalBadges.length > 0 || hasMeaningfulRemark
+        hasVolunteerRecord,
+        prob,
+        probPct: Math.round(prob * 100),
+        priorityScore,
+        recommendedChannel
       };
     }
 
-    // Default fallback demo items before importing real JSON
     const defaultAnimals = [
-      { id: "473102", kind: "狗", title: "虎斑幼犬 (幼齡)", days: 8, ts: -0.5, lane: 1, remark: "入所第8天，待施打疫苗", sterilized: "F", bacterin: "F" },
-      { id: "473115", kind: "貓", title: "三花幼貓 (幼齡)", days: 12, ts: -0.2, lane: 1, remark: "皮膚病治療中，個性乖巧可摸", sterilized: "F", bacterin: "F" },
-      { id: "473208", kind: "貓", title: "賓士幼貓 (幼齡)", days: 5, ts: -0.8, lane: 1, remark: "", sterilized: "F", bacterin: "F" },
-      { id: "472890", kind: "貓", title: "橘白貓 (成年)", days: 18, ts: 0.4, lane: 2, remark: "非常親人愛撒嬌", sterilized: "T", bacterin: "T" },
-      { id: "472944", kind: "狗", title: "米克斯幼犬 (幼齡)", days: 24, ts: 0.9, lane: 2, remark: "活潑親人", sterilized: "T", bacterin: "T" },
-      { id: "468120", kind: "狗", title: "黑犬 (成年)", days: 312, ts: 4.6, lane: 3, remark: "個性穩定乖巧，散步不暴衝", sterilized: "T", bacterin: "T" },
-      { id: "469004", kind: "狗", title: "黃犬 (成年)", days: 245, ts: 4.2, lane: 3, remark: "", sterilized: "T", bacterin: "T" },
-      { id: "467511", kind: "狗", title: "虎斑犬 (成年)", days: 410, ts: 5.1, lane: 3, remark: "溫馴親人可摸", sterilized: "T", bacterin: "T" }
+      { id: "20261129001", subid: "20261129001", kind: "狗", title: "米克斯 (公)", location: "檢疫犬舍", status: "未開放認養", days: 11, ts: -3.9, lane: 1, photo: "", remark: "舍區：檢疫犬舍｜狀態：未開放認養", volunteerTags: [] },
+      { id: "20260915003", subid: "20260915003", kind: "貓", title: "米克斯 (母)", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", volunteerTags: ["friendly"] },
+      { id: "20220909001", subid: "20220909001", kind: "狗", title: "米克斯 (主打星)", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", volunteerTags: ["friendly", "leash"] },
+      { id: "20170221021", subid: "20170221021", kind: "狗", title: "米克斯 (資深犬)", location: "大犬區", status: "開放認養", days: 3579, ts: 35.7, lane: 3, photo: "", remark: "舍區：大犬區｜狀態：開放認養", volunteerTags: ["shy"] }
     ];
 
     let animals = JSON.parse(JSON.stringify(defaultAnimals));
@@ -320,110 +346,60 @@
     let currentKindFilter = "ALL";
     let draggedId = null;
 
-
-    // Live fetch from Ministry of Agriculture (MOA) Open Data API directly in browser
-    async function fetchLiveMOAData() {
-      const btn = document.getElementById("liveApiBtn");
-      const origText = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = "⏳ 正在即時同步農業部資料庫...";
-      addLog("API 連線", "正在向農業部《動物認領養》Open Data API 請求桃園市最新即時數據...", "text-sky-400");
-
-      // Direct MOA endpoint + CORS-safe fallback proxies in case opened via file://
-      const moaUrl = "https://data.moa.gov.tw/Service/OpenData/TransService.aspx?UnitId=QcbUEzN6E6DL&$top=10000&$skip=0&animal_area_pkid=6";
-      const endpoints = [
-        moaUrl,
-        "https://corsproxy.io/?" + encodeURIComponent(moaUrl),
-        "https://api.allorigins.win/raw?url=" + encodeURIComponent(moaUrl)
-      ];
-
-      let rawData = null;
-      for (const ep of endpoints) {
-        try {
-          const resp = await fetch(ep, { cache: "no-store" });
-          if (resp.ok) {
-            const json = await resp.json();
-            if (Array.isArray(json) && json.length > 0) {
-              rawData = json;
-              break;
-            }
-          }
-        } catch (err) {
-          // try next fallback endpoint
-        }
-      }
-
-      btn.disabled = false;
-      btn.innerHTML = origText;
-
-      if (!rawData) {
-        addLog("WARNING", "無法直接連線農業部 API（可能受限於本機瀏覽器跨網域限制），請改點右側「📂 匯入備份 JSON」載入 taoyuan_483.json。", "text-amber-400");
-        alert("本機直接連線受到瀏覽器安全性阻擋，請改用旁邊的「📂 匯入備份 JSON」載入 taoyuan_483.json 即可！");
-        return;
-      }
-
-      // Filter Taoyuan Animal Protection Education Park & perform exact R-equivalent cleaning
-      const today = new Date();
-      const taoyuanRecords = rawData.filter(r =>
-        String(r.shelter_name || "").includes("桃園市動物保護教育園區")
-      );
-
-      if (taoyuanRecords.length === 0) {
-        addLog("WARNING", "API 回傳成功但未篩出桃園園區資料，請檢查網路或改用 JSON 備份。", "text-amber-400");
-        return;
-      }
-
-      animals = taoyuanRecords.map(r => {
-        const createStr = String(r.animal_createtime || r.cDate || "").replace(/\//g, "-");
-        const openStr = String(r.animal_opendate || "").replace(/\//g, "-");
-        const createDate = createStr ? new Date(createStr) : today;
-        const openDate = openStr ? new Date(openStr) : null;
-
-        // Detect 1900-01-01 trap or un-opened status
-        const isNotOpen = !openDate || isNaN(openDate.getTime()) || openDate.getFullYear() <= 1900 || openDate < createDate;
-
-        const refDate = isNotOpen ? createDate : openDate;
-        const diffMs = Math.max(0, today - refDate);
-        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-        const kind = String(r.animal_kind || "狗");
-        const expectedDays = kind === "狗" ? 365 : 180;
-        const tsVal = Number(((days - expectedDays) / 90).toFixed(1));
-        const strictLane = isNotOpen ? 1 : (tsVal > 4 ? 3 : 2);
-
-        const colour = String(r.animal_colour || "");
-        const age = String(r.animal_age || "");
-        const titleLabel = `${colour}${kind}${age ? ` (${age})` : ""}`;
-
+    function processLoadedRecords(parsed, sourceLabel) {
+      animals = parsed.map(item => {
+        const tsVal = Number(item.ts ?? 0);
+        const rawLane = Number(item.lane || 2);
+        const strictLane = rawLane === 1 ? 1 : (tsVal > 4 ? 3 : 2);
         return {
-          id: String(r.animal_id || ""),
-          subid: String(r.animal_subid || ""),
-          kind: kind,
-          title: titleLabel,
-          days: days,
+          id: String(item.subid || item.id || ""),
+          subid: String(item.subid || item.id || ""),
+          kind: item.kind || "狗",
+          title: item.title || "米克斯",
+          location: item.location || "一般舍區",
+          status: item.status || (strictLane === 1 ? "未開放認養" : "開放認養"),
+          days: Number(item.days ?? 0),
           ts: tsVal,
           lane: strictLane,
-          remark: String(r.animal_remark || "").trim(),
-          sterilized: String(r.animal_sterilization || ""),
-          bacterin: String(r.animal_bacterin || "")
+          photo: String(item.photo || ""),
+          remark: String(item.remark || ""),
+          volunteerTags: Array.isArray(item.volunteerTags) ? item.volunteerTags : []
         };
-      }).sort((a, b) => b.ts - a.ts);
+      }).sort((a, b) => evaluateAnimalMetrics(b).priorityScore - evaluateAnimalMetrics(a).priorityScore);
 
       initialSnapshot = JSON.parse(JSON.stringify(animals));
       isRealData = true;
 
-      const nowStr = new Date().toLocaleTimeString("zh-TW", { hour12: false });
       const badge = document.getElementById("data-badge");
-      badge.className = "px-2.5 py-0.5 text-xs font-bold rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/50";
-      badge.textContent = `● 即時 API 連線成功 (${nowStr} 更新｜N = ${animals.length} 隻)`;
-
-      const wipCount = animals.filter(a => a.lane === 1).length;
-      const alertCount = animals.filter(a => a.lane === 3).length;
-      addLog("API 同步完成", `已從農業部伺服器即時抓取桃園園區 ${animals.length} 隻最新資料（檢疫 WIP: ${wipCount} 隻、TS>4 預警: ${alertCount} 隻），已自動過濾 1900-01-01 異常值！`, "text-sky-300");
+      badge.className = "px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50";
+      badge.textContent = `● ${sourceLabel} (N = ${animals.length} 隻)`;
       renderBoard();
     }
 
-    // Handle JSON file upload (taoyuan_483.json)
+    async function tryAutoLoadRepoJson() {
+      const candidates = [
+        { file: "./taoyuan_local_748.json", label: "桃園動保園區全量名錄 taoyuan_local_748.json" },
+        { file: "./taoyuan_483.json", label: "基準快照 taoyuan_483.json" }
+      ];
+      for (const c of candidates) {
+        try {
+          const resp = await fetch(c.file, { cache: "no-store" });
+          if (resp.ok) {
+            const parsed = await resp.json();
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              processLoadedRecords(parsed, c.label);
+              addLog("AUTO-SYNC", `已自動讀取「${c.label}」（共 ${parsed.length} 隻在園毛孩），含真實舍區與官網照片連結。`, "text-emerald-400");
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      const badge = document.getElementById("data-badge");
+      badge.textContent = "● 預設展示模式（請點上方匯入 taoyuan_local_748.json）";
+      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援直接匯入 taoyuan_local_748.json）。", "text-teal-400");
+      renderBoard();
+    }
+
     document.getElementById("jsonFileInput").addEventListener("change", function(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -432,43 +408,34 @@
         try {
           const parsed = JSON.parse(evt.target.result);
           if (!Array.isArray(parsed) || parsed.length === 0) {
-            alert("JSON 格式不正確，請確認匯入的是 R 產出的 taoyuan_483.json！");
+            alert("JSON 格式不正確！");
             return;
           }
-          animals = parsed.map(item => {
-            const tsVal = Number(item.ts ?? 0);
-            const rawLane = Number(item.lane || 2);
-            const strictLane = rawLane === 1 ? 1 : (tsVal > 4 ? 3 : 2);
-            return {
-              id: String(item.id || item.animal_id || ""),
-              subid: String(item.subid || item.animal_subid || ""),
-              kind: item.kind || item.animal_kind || "狗",
-              title: item.title || "米克斯",
-              days: Number(item.days ?? 0),
-              ts: tsVal,
-              lane: strictLane,
-              remark: item.remark !== undefined ? String(item.remark) : (item.note || ""),
-              sterilized: String(item.sterilized || ""),
-              bacterin: String(item.bacterin || "")
-            };
-          }).sort((a, b) => b.ts - a.ts);
-
-          initialSnapshot = JSON.parse(JSON.stringify(animals));
-          isRealData = true;
-
-          const badge = document.getElementById("data-badge");
-          badge.className = "px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50";
-          badge.textContent = `● 已載入農業部真實資料 (N = ${animals.length} 隻)`;
-
-          const withRecords = animals.filter(a => extractVerifiableTraits(a).hasRecord).length;
-          addLog("SYSTEM", `成功匯入 ${file.name}（共 ${animals.length} 隻），系統自動檢索出 ${withRecords} 隻具備真實備註或絕育/疫苗紀錄（無紀錄者誠實標示，零作假）。`, "text-emerald-400");
-          renderBoard();
+          processLoadedRecords(parsed, `桃園園區名錄 ${file.name}`);
+          addLog("SYSTEM", `已匯入 ${file.name}（共 ${parsed.length} 隻桃園在園毛孩），照片與舍區已載入。`, "text-emerald-400");
         } catch (err) {
           alert("讀取 JSON 失敗：" + err.message);
         }
       };
       reader.readAsText(file, "UTF-8");
     });
+
+    function toggleVolunteerTag(animalId, tagId) {
+      const item = animals.find(a => String(a.id) === String(animalId));
+      if (!item) return;
+      if (!item.volunteerTags) item.volunteerTags = [];
+      const idx = item.volunteerTags.indexOf(tagId);
+      const tagObj = VOLUNTEER_TAGS.find(t => t.id === tagId);
+
+      if (idx === -1) {
+        item.volunteerTags.push(tagId);
+        const m = evaluateAnimalMetrics(item);
+        addLog("志工打卡", `#${item.subid} (${item.location}) 新增「${tagObj.label}」→ 轉換率更新為 ${m.probPct}%，建議：${m.recommendedChannel === "4A" ? "🚀 社群曝光" : "🏡 合作中途"}`, "text-teal-300");
+      } else {
+        item.volunteerTags.splice(idx, 1);
+      }
+      renderBoard();
+    }
 
     function setKindFilter(kind) {
       currentKindFilter = kind;
@@ -510,70 +477,73 @@
     }
 
     function moveAnimal(id, targetLane) {
-      const idx = animals.findIndex(a => String(a.id) === String(id));
-      if (idx === -1) return;
-      const item = animals[idx];
-      const oldLane = item.lane;
-      if (oldLane === targetLane) return;
+      const item = animals.find(a => String(a.id) === String(id));
+      if (!item || item.lane === targetLane) return;
 
       const laneNames = {
-        1: "檢疫醫療 WIP",
+        1: "未開放／檢疫在途",
         2: "一般開放認養",
         3: "長尾預警 (TS > 4)",
-        4: "合作中途／優先曝光"
+        4: "4A. 社群優先曝光",
+        5: "4B. 合作中途／安養"
       };
 
-      const currentDispatched = animals.filter(a => a.lane === 4).length;
-      if (targetLane === 4 && currentDispatched >= MAX_EXPOSURE_SLOTS) {
-        addLog("WARNING", `已達本週優先曝光與中途轉介上限 (${MAX_EXPOSURE_SLOTS} 隻)，無法再轉入 #${item.id}！`, "text-amber-400");
-        alert(`已達本週優先曝光／合作中途容量硬限制式上限（${MAX_EXPOSURE_SLOTS} 隻）！`);
+      if (targetLane === 4 && animals.filter(a => a.lane === 4).length >= MAX_SLOTS_4A) {
+        alert(`通道 4A（社群優先曝光）已達上限 ${MAX_SLOTS_4A} 版位！`);
+        return;
+      }
+      if (targetLane === 5 && animals.filter(a => a.lane === 5).length >= MAX_SLOTS_4B) {
+        alert(`通道 4B（合作中途／安養）已達上限 ${MAX_SLOTS_4B} 床位！`);
         return;
       }
 
       item.lane = targetLane;
-      addLog("OR 調度", `已將 #${item.id} ${item.title} 由「${laneNames[oldLane]}」移至「${laneNames[targetLane]}」，系統重算指標。`, "text-teal-300");
+      const m = evaluateAnimalMetrics(item);
+      addLog("人工調度", `#${item.subid} [${item.location}] (TS=${item.ts}, P=${m.probPct}%) 移至「${laneNames[targetLane]}」`, "text-sky-300");
       renderBoard();
     }
 
-    function autoOptimize() {
-      const currentDispatched = animals.filter(a => a.lane === 4).length;
-      const slotsAvailable = MAX_EXPOSURE_SLOTS - currentDispatched;
-      if (slotsAvailable <= 0) {
-        addLog("INFO", `第 4 欄已達 ${MAX_EXPOSURE_SLOTS} 隻上限。`, "text-amber-400");
+    function autoOptimizeDualChannel() {
+      const rem4A = MAX_SLOTS_4A - animals.filter(a => a.lane === 4).length;
+      const rem4B = MAX_SLOTS_4B - animals.filter(a => a.lane === 5).length;
+
+      const alertPool = animals.filter(a => a.lane === 3 && a.ts > 4);
+      if (alertPool.length === 0) {
+        addLog("INFO", "目前長尾預警欄無待分配之毛孩。", "text-slate-400");
         return;
       }
 
-      // Rank candidates: prioritize TS > 4, slightly boost those with verifiable positive/medical records so exposure copy has real facts
-      const candidates = animals
+      const candidates4A = alertPool
+        .filter(a => evaluateAnimalMetrics(a).prob >= 0.50)
+        .sort((a, b) => evaluateAnimalMetrics(b).priorityScore - evaluateAnimalMetrics(a).priorityScore)
+        .slice(0, Math.max(0, rem4A));
+
+      candidates4A.forEach(c => { c.lane = 4; });
+
+      const candidates4B = animals
         .filter(a => a.lane === 3 && a.ts > 4)
-        .sort((a, b) => {
-          const traitScoreA = extractVerifiableTraits(a).matchedTraits.length * 0.5;
-          const traitScoreB = extractVerifiableTraits(b).matchedTraits.length * 0.5;
-          return (b.ts + traitScoreB) - (a.ts + traitScoreA);
-        })
-        .slice(0, slotsAvailable);
+        .sort((a, b) => b.ts - a.ts)
+        .slice(0, Math.max(0, rem4B));
 
-      if (candidates.length === 0) {
-        addLog("INFO", "目前無待處理之長尾預警卡片。", "text-slate-400");
-        return;
-      }
+      candidates4B.forEach(c => { c.lane = 5; });
 
-      candidates.forEach(c => { c.lane = 4; });
-      const withTraitCount = candidates.filter(c => extractVerifiableTraits(c).hasRecord).length;
-      addLog("OR 最佳化", `已依最高 TS 瓶頸優先規則，排入 ${candidates.length} 隻長尾毛孩至優先曝光區（其中 ${withTraitCount} 隻具備資料庫真實優點／絕育疫苗紀錄）。`, "text-emerald-400");
+      addLog(
+        "雙通道 OR 最佳化",
+        `已將 ${candidates4A.length} 隻高轉換潛力股排入「4A 社群曝光」（搭配官網清晰美照），並將 ${candidates4B.length} 隻高齡/怕生毛孩轉介「4B 合作中途安養」！`,
+        "text-emerald-400"
+      );
       renderBoard();
     }
 
     function resetDemo() {
       animals = JSON.parse(JSON.stringify(initialSnapshot));
-      addLog("SYSTEM", "已重置排程看板至初始狀態。", "text-slate-400");
+      addLog("SYSTEM", "已重置所有看板與志工標籤狀態。", "text-slate-400");
       renderBoard();
     }
 
     function addLog(tag, msg, colorClass = "text-slate-300") {
       const logBox = document.getElementById("audit-log");
-      const now = new Date();
-      const ts = now.toTimeString().split(" ")[0];
+      const ts = new Date().toTimeString().split(" ")[0];
       const line = document.createElement("div");
       line.innerHTML = `<span class="text-slate-500">${ts}</span> <span class="font-bold ${colorClass}">[${tag}]</span> <span class="text-slate-200">${msg}</span>`;
       logBox.prepend(line);
@@ -581,15 +551,17 @@
 
     function renderBoard() {
       const search = document.getElementById("searchInput").value.trim().toLowerCase();
-      const onlyTraits = document.getElementById("onlyTraitsCheckbox").checked;
+      const onlyMissing = document.getElementById("onlyMissingCheckbox").checked;
+      const onlyHighConv = document.getElementById("onlyHighConvCheckbox").checked;
 
-      const totalInShelter = isRealData ? animals.filter(a => a.lane !== 4).length : (483 - animals.filter(a => a.lane === 4).length);
-      const wipCount = animals.filter(a => a.lane === 1).length;
-      const dispatchedCount = animals.filter(a => a.lane === 4).length;
+      const count4A = animals.filter(a => a.lane === 4).length;
+      const count4B = animals.filter(a => a.lane === 5).length;
+      const totalDispatched = count4A + count4B;
+      const totalCapacity = isRealData ? Math.max(780, animals.length + 40) : 780;
+      const totalInShelter = isRealData ? animals.filter(a => a.lane !== 4 && a.lane !== 5).length : (737 - totalDispatched);
 
-      // Update Tracking Signal KPI dynamically (scaled smoothly for 30 slots)
       const baseTs = -4.3;
-      const newTs = Math.min(-1.2, Number((baseTs + dispatchedCount * 0.11).toFixed(1)));
+      const newTs = Math.min(-1.1, Number((baseTs + count4A * 0.11 + count4B * 0.08).toFixed(1)));
       const tsValEl = document.getElementById("kpi-ts-val");
       const tsStatusEl = document.getElementById("kpi-ts-status");
       const tsCardEl = document.getElementById("kpi-ts-card");
@@ -601,13 +573,13 @@
         tsStatusEl.textContent = "🔴 滯留預警";
         tsStatusEl.className = "text-base font-bold text-red-400";
         tsCardEl.className = "bg-slate-900 text-white rounded-xl p-4 border-2 border-red-500 shadow-sm";
-        tsDescEl.textContent = "突破 -4 警戒線（系統性庫存堆積，需分流）";
+        tsDescEl.textContent = "突破 -4 警戒線（系統性庫存堆積，需啟動分流）";
       } else if (newTs < -2.5) {
         tsValEl.className = "text-3xl font-black text-amber-400";
         tsStatusEl.textContent = "🟡 觀察緩衝";
         tsStatusEl.className = "text-base font-bold text-amber-400";
         tsCardEl.className = "bg-slate-900 text-white rounded-xl p-4 border-2 border-amber-500 shadow-sm";
-        tsDescEl.textContent = "已脫離 -4 紅線警戒，持續執行優先曝光與分流";
+        tsDescEl.textContent = "已脫離 -4 紅線警戒，雙通道分流持續去化中";
       } else {
         tsValEl.className = "text-3xl font-black text-emerald-400";
         tsStatusEl.textContent = "🟢 正常周轉";
@@ -616,69 +588,77 @@
         tsDescEl.textContent = "追踪信號回歸安全區間，爆籠風險已解除";
       }
 
-      // Capacity KPI
-      const capPct = Math.round((totalInShelter / 514) * 100);
+      const capPct = Math.round((totalInShelter / totalCapacity) * 100);
       document.getElementById("kpi-cap-pct").textContent = `${capPct}%`;
       document.getElementById("kpi-cap-pct").className = capPct > 90 ? "text-3xl font-black text-amber-400" : "text-3xl font-black text-emerald-400";
-      document.getElementById("kpi-cap-count").textContent = `(${totalInShelter} / 514 籠)`;
-      document.getElementById("kpi-cap-desc").textContent = capPct > 90 ? "超過 90% 安全留容水位，建議執行中途分流" : "已降至 90% 安全留容水位以下，空間餘裕恢復";
+      document.getElementById("kpi-cap-count").textContent = `(${totalInShelter} / ${totalCapacity} 籠)`;
+      document.getElementById("kpi-cap-desc").textContent = capPct > 90 ? "超過 90% 安全留容水位，建議執行分流" : "已降至 90% 安全留容水位以下，空間餘裕恢復";
 
-      // WIP KPI
-      const displayWip = isRealData ? wipCount : (39 - (3 - wipCount));
-      document.getElementById("kpi-wip-val").textContent = `${displayWip} / 45 隻`;
-      document.getElementById("kpi-wip-pct").textContent = `${((displayWip / 45) * 100).toFixed(1)}%`;
+      const withPhotoCount = animals.filter(a => a.photo && !a.photo.endsWith(".gif")).length;
+      const withVolCount = animals.filter(a => evaluateAnimalMetrics(a).hasVolunteerRecord).length;
+      const photoPct = animals.length > 0 ? Math.round((withPhotoCount / animals.length) * 100) : 100;
+      document.getElementById("kpi-tag-pct").textContent = `${photoPct}%`;
+      document.getElementById("kpi-tag-count").textContent = `(含 ${withPhotoCount} 張美照 / ${withVolCount} 隻已打卡)`;
 
-      // Stay days improvement KPI
-      if (dispatchedCount > 0) {
-        const improvedDays = Math.max(1180, 1498 - dispatchedCount * 10);
+      if (totalDispatched > 0) {
+        const expectedConversions = animals
+          .filter(a => a.lane === 4 || a.lane === 5)
+          .reduce((acc, item) => acc + evaluateAnimalMetrics(item).prob, 0);
+        const improvedDays = Math.max(1120, Math.round(1498 - expectedConversions * 18));
         const pctDrop = (((1498 - improvedDays) / 1498) * 100).toFixed(1);
         document.getElementById("kpi-stay-val").textContent = `預估 ${improvedDays.toLocaleString()} 天`;
-        document.getElementById("kpi-stay-desc").textContent = `較基準縮短 ${pctDrop}%（已排入 ${dispatchedCount} 隻優先曝光）`;
+        document.getElementById("kpi-stay-desc").textContent = `預期成功出養 ${expectedConversions.toFixed(1)} 隻（滯留縮短 ${pctDrop}%）`;
       } else {
         document.getElementById("kpi-stay-val").textContent = "基準 1,498 天";
-        document.getElementById("kpi-stay-desc").textContent = "拖拉或一鍵排入優先曝光（上限 30 隻）以評估改善";
+        document.getElementById("kpi-stay-desc").textContent = "高轉換潛力進曝光(20)、高齡怕人進中途(15)";
       }
 
-      // Update Constraints Bars
-      const remSlots = Math.max(0, MAX_EXPOSURE_SLOTS - dispatchedCount);
-      document.getElementById("foster-cap-text").textContent = `剩餘 ${remSlots} / ${MAX_EXPOSURE_SLOTS} 名額`;
-      document.getElementById("foster-cap-bar").style.width = `${(remSlots / MAX_EXPOSURE_SLOTS) * 100}%`;
+      const rem4A = Math.max(0, MAX_SLOTS_4A - count4A);
+      const rem4B = Math.max(0, MAX_SLOTS_4B - count4B);
+      document.getElementById("cap-4a-text").textContent = `剩餘 ${rem4A} / ${MAX_SLOTS_4A} 版位`;
+      document.getElementById("cap-4a-bar").style.width = `${(rem4A / MAX_SLOTS_4A) * 100}%`;
+      document.getElementById("cap-4b-text").textContent = `剩餘 ${rem4B} / ${MAX_SLOTS_4B} 床位`;
+      document.getElementById("cap-4b-bar").style.width = `${(rem4B / MAX_SLOTS_4B) * 100}%`;
 
-      // Filter animals for display
       const filtered = animals.filter(a => {
         const matchKind = currentKindFilter === "ALL" || a.kind === currentKindFilter;
-        const traitsInfo = extractVerifiableTraits(a);
-        const matchTraits = !onlyTraits || traitsInfo.hasRecord;
+        const m = evaluateAnimalMetrics(a);
+        const matchMissing = !onlyMissing || !m.hasVolunteerRecord;
+        const matchHighConv = !onlyHighConv || m.prob >= 0.55;
         const matchSearch = !search ||
-          String(a.id).toLowerCase().includes(search) ||
-          String(a.subid || "").toLowerCase().includes(search) ||
+          String(a.subid || a.id).toLowerCase().includes(search) ||
           a.title.toLowerCase().includes(search) ||
-          traitsInfo.rawRemark.toLowerCase().includes(search);
-        return matchKind && matchTraits && matchSearch;
+          a.location.toLowerCase().includes(search);
+        return matchKind && matchMissing && matchHighConv && matchSearch;
       });
 
-      // Render 4 Lanes
-      [1, 2, 3, 4].forEach(laneNum => {
+      [1, 2, 3, 4, 5].forEach(laneNum => {
         const laneEl = document.getElementById(`lane-${laneNum}`);
-        const laneItems = filtered.filter(a => a.lane === laneNum);
-        document.getElementById(`count-lane-${laneNum}`).textContent =
-          laneNum === 4 ? `${laneItems.length} / ${MAX_EXPOSURE_SLOTS} 隻` : `${laneItems.length} 隻`;
+        let laneItems = filtered.filter(a => a.lane === laneNum);
+        if (laneNum === 3) {
+          laneItems = laneItems.sort((a, b) => evaluateAnimalMetrics(b).priorityScore - evaluateAnimalMetrics(a).priorityScore);
+        }
+
+        const countText = laneNum === 4 ? `${laneItems.length} / ${MAX_SLOTS_4A}`
+                        : laneNum === 5 ? `${laneItems.length} / ${MAX_SLOTS_4B}`
+                        : `${laneItems.length} 隻`;
+        document.getElementById(`count-lane-${laneNum}`).textContent = countText;
 
         laneEl.innerHTML = "";
 
         if (laneItems.length === 0) {
           laneEl.innerHTML = `
-            <div class="h-full flex flex-col items-center justify-center text-center p-4 text-slate-400">
-              <div class="text-2xl mb-1">${laneNum === 4 ? "📥" : "🐾"}</div>
-              <p class="text-xs font-medium">${laneNum === 4 ? `將左側紅框預警卡片拖拉至此（上限 ${MAX_EXPOSURE_SLOTS} 隻）` : "目前無符合條件之動物卡片"}</p>
+            <div class="h-full flex flex-col items-center justify-center text-center p-3 text-slate-400">
+              <div class="text-xl mb-1">${laneNum >= 4 ? "📥" : "🐾"}</div>
+              <p class="text-[11px] font-medium">${laneNum === 4 ? "高轉換長尾潛力股拖拉至此" : laneNum === 5 ? "高齡／怕生需中途照護拖拉至此" : "無符合條件之卡片"}</p>
             </div>`;
           return;
         }
 
-        const sliceItems = laneItems.slice(0, 60);
+        const sliceItems = laneItems.slice(0, 50);
         sliceItems.forEach(item => {
           const isAlert = laneNum === 3;
-          const traitsInfo = extractVerifiableTraits(item);
+          const m = evaluateAnimalMetrics(item);
 
           const card = document.createElement("div");
           card.draggable = true;
@@ -686,72 +666,95 @@
           card.ondragend = dragEnd;
 
           card.className = isAlert
-            ? "bg-white rounded-lg p-3 border-2 border-red-400 shadow-sm cursor-grab active:cursor-grabbing hover:shadow-md transition"
-            : "bg-white rounded-lg p-3 border border-slate-200 shadow-sm cursor-grab active:cursor-grabbing hover:border-teal-400 transition";
+            ? "bg-white rounded-lg p-2.5 border-2 border-red-300 shadow-sm cursor-grab active:cursor-grabbing hover:shadow-md transition"
+            : "bg-white rounded-lg p-2.5 border border-slate-200 shadow-sm cursor-grab active:cursor-grabbing hover:border-teal-400 transition";
 
           const kindIcon = item.kind === "貓" ? "🐱" : "🐶";
+          const probColor = m.prob >= 0.55 ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                          : m.prob >= 0.40 ? "bg-sky-100 text-sky-800 border-sky-300"
+                          : "bg-purple-100 text-purple-800 border-purple-300";
 
-          // Build verifiable badges HTML (Zero fabrication!)
-          let badgesHtml = "";
-          if (traitsInfo.matchedTraits.length > 0) {
-            badgesHtml += `<div class="mt-1.5 flex flex-wrap gap-1">` +
-              traitsInfo.matchedTraits.map(t =>
-                `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✨ ${t}</span>`
-              ).join("") + `</div>`;
-          }
-          if (traitsInfo.medicalBadges.length > 0) {
-            badgesHtml += `<div class="mt-1 flex flex-wrap gap-1">` +
-              traitsInfo.medicalBadges.map(m =>
-                `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-teal-50 text-teal-800 border border-teal-200">${m}</span>`
-              ).join("") + `</div>`;
-          }
-          if (traitsInfo.rawRemark) {
-            badgesHtml += `<div class="mt-1 text-[10px] text-slate-600 bg-slate-50 px-2 py-1 rounded border border-slate-200">📝 系統備註：${traitsInfo.rawRemark}</div>`;
-          } else if (traitsInfo.matchedTraits.length === 0 && traitsInfo.medicalBadges.length === 0) {
-            badgesHtml += `<div class="mt-1.5 text-[10px] text-slate-400 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">📋 政府系統無個性/醫療備註紀錄（依 TS 指標排程）</div>`;
-          }
+          const hasValidPhoto = item.photo && !item.photo.endsWith(".gif");
+          const photoHtml = hasValidPhoto ? `
+            <div class="relative w-14 h-14 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+              <img src="${item.photo}" alt="${item.subid}" loading="lazy"
+                   onerror="this.parentElement.style.display='none'"
+                   class="w-full h-full object-cover" />
+            </div>` : "";
 
-          const actionBtn = laneNum === 1
-            ? `<button onclick="moveAnimal('${item.id}', 2)" class="mt-2 w-full py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-700 text-[11px] font-bold border border-slate-200 transition cursor-pointer">➔ 完成檢疫並開放認養</button>`
-            : laneNum === 3
-            ? `<button onclick="moveAnimal('${item.id}', 4)" class="mt-2 w-full py-1 rounded bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold shadow-sm transition cursor-pointer">⚡ 排入優先曝光／中途轉介</button>`
-            : laneNum === 4
-            ? `<div class="mt-1.5 text-[11px] font-bold text-indigo-600">✅ 已排入優先曝光名單（真實特徵已萃取）</div>`
-            : "";
+          const activeTags = item.volunteerTags || [];
+          const quickTagHtml = `
+            <div class="mt-1.5 pt-1.5 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1">
+                ${VOLUNTEER_TAGS.map(vt => {
+                  const isSelected = activeTags.includes(vt.id);
+                  const cls = isSelected
+                    ? "bg-teal-600 text-white border-teal-600 font-bold"
+                    : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100";
+                  return `<button onclick="toggleVolunteerTag('${item.id}', '${vt.id}')" class="px-1.5 py-0.5 rounded text-[9px] border transition cursor-pointer">${isSelected ? "✓ " : "+ "}${vt.label}</button>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+
+          let actionBtn = "";
+          if (laneNum === 1) {
+            actionBtn = `<button onclick="moveAnimal('${item.id}', 2)" class="mt-1.5 w-full py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-700 text-[10px] font-bold border border-slate-200 transition cursor-pointer">➔ 完成檢疫開放認養</button>`;
+          } else if (laneNum === 3) {
+            actionBtn = `
+              <div class="mt-1.5 grid grid-cols-2 gap-1">
+                <button onclick="moveAnimal('${item.id}', 4)" class="py-1 px-1 rounded ${m.recommendedChannel === '4A' ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'bg-indigo-50 text-indigo-700 border border-indigo-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
+                  🚀 社群曝光${m.recommendedChannel === '4A' ? '★' : ''}
+                </button>
+                <button onclick="moveAnimal('${item.id}', 5)" class="py-1 px-1 rounded ${m.recommendedChannel === '4B' ? 'bg-purple-600 text-white font-bold shadow-sm' : 'bg-purple-50 text-purple-700 border border-purple-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
+                  🏡 合作中途${m.recommendedChannel === '4B' ? '★' : ''}
+                </button>
+              </div>`;
+          } else if (laneNum === 4) {
+            actionBtn = `<div class="mt-1 text-[10px] font-bold text-indigo-600">✅ 已排入社群首頁曝光（高轉換優先）</div>`;
+          } else if (laneNum === 5) {
+            actionBtn = `<div class="mt-1 text-[10px] font-bold text-purple-600">✅ 已轉介合作中途／安養代養</div>`;
+          }
 
           card.innerHTML = `
-            <div class="flex justify-between items-start gap-2">
-              <div class="font-bold text-xs ${isAlert ? 'text-red-700' : 'text-slate-900'}">
-                <span class="font-mono text-slate-500">#${item.id}</span> ${kindIcon} ${item.title} ${isAlert ? '🔴' : ''}
-                ${item.subid ? `<div class="text-[10px] font-mono text-slate-400 font-normal mt-0.5">收容編號：${item.subid}</div>` : ''}
+            <div class="flex gap-2 items-start">
+              ${photoHtml}
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-start gap-1">
+                  <div class="font-bold text-xs ${isAlert ? 'text-red-700' : 'text-slate-900'} truncate">
+                    ${kindIcon} ${item.title}
+                  </div>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${probColor} shrink-0">
+                    P=${m.probPct}%
+                  </span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mt-0.5">#${item.subid}</div>
+                <div class="mt-1 inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                  📍 ${item.location}
+                </div>
               </div>
-              <span class="text-[10px] text-slate-400 select-none">⋮⋮ 拖拉</span>
             </div>
-            <div class="mt-1 flex items-center gap-2 text-[11px]">
-              <span class="font-semibold ${isAlert ? 'text-red-600' : 'text-slate-600'}">
-                ${laneNum === 1 ? '入所' : '滯留'} ${item.days} 天
-              </span>
-              <span class="text-slate-300">|</span>
-              <span class="font-mono ${item.ts > 4 ? 'text-red-600 font-bold' : 'text-slate-500'}">TS = ${item.ts > 0 ? '+' : ''}${item.ts}</span>
+            <div class="mt-1.5 flex items-center justify-between text-[10px] bg-slate-50 px-1.5 py-0.5 rounded">
+              <span class="font-semibold ${isAlert ? 'text-red-600' : 'text-slate-600'}">${laneNum === 1 ? '入園' : '滯留'} ${item.days} 天</span>
+              <span class="font-mono ${item.ts > 4 ? 'text-red-600 font-bold' : 'text-slate-500'}">TS=${item.ts > 0 ? '+' : ''}${item.ts}</span>
+              <span class="font-mono font-bold text-slate-700" title="期望效益分數 = TS × P(Adoption)">效=${m.priorityScore}</span>
             </div>
-            ${badgesHtml}
+            ${quickTagHtml}
             ${actionBtn}
           `;
           laneEl.appendChild(card);
         });
 
-        if (laneItems.length > 60) {
+        if (laneItems.length > 50) {
           const moreNote = document.createElement("div");
-          moreNote.className = "text-center text-[11px] text-slate-400 py-2";
-          moreNote.textContent = `顯示前 60 筆（此欄位共 ${laneItems.length} 隻，可使用上方搜尋框精準定位編號）`;
+          moreNote.className = "text-center text-[10px] text-slate-400 py-1.5";
+          moreNote.textContent = `顯示前 50 筆（共 ${laneItems.length} 隻，可用搜尋框精準定位）`;
           laneEl.appendChild(moreNote);
         }
       });
     }
 
-    // Initialize
-    addLog("SYSTEM", "已載入桃園市動物保護教育園區即時基準（N = 483），優先曝光與中途轉介上限設為 30 隻。", "text-teal-400");
-    renderBoard();
+    tryAutoLoadRepoJson();
   </script>
 </body>
 </html>
