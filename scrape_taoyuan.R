@@ -33,18 +33,22 @@ parse_page_animals <- function(doc) {
     txt <- n %>% html_text(trim = TRUE)
     sub_ids <- str_extract_all(txt, "20\\d{9}")[[1]] %>% unique()
     if (length(sub_ids) != 1) next
-    if (!str_detect(txt, "入園日期|目前位置|開放認養")) next
+    if (!str_detect(txt, "入園日期|目前位置")) next
     
+    # 搜集該區塊與外層父節點內的所有圖片
     imgs <- n %>% html_elements("img") %>% html_attr("src")
-    as_img <- imgs[!is.na(imgs) & str_detect(imgs, "kind=As")]
-    if (length(as_img) == 0) {
-      parent_node <- xml_parent(n)
-      if (!is.na(parent_node)) {
-        parent_imgs <- parent_node %>% html_elements("img") %>% html_attr("src")
-        as_img <- parent_imgs[!is.na(parent_imgs) & str_detect(parent_imgs, "kind=As")]
-      }
+    parent_node <- xml_parent(n)
+    if (!is.na(parent_node)) {
+      imgs <- c(imgs, parent_node %>% html_elements("img") %>% html_attr("src"))
     }
+    imgs <- unique(imgs[!is.na(imgs)])
+    
+    as_img <- imgs[str_detect(imgs, "kind=As")]
     if (length(as_img) != 1) next
+    
+    # 透過圖片 A-N.gif 精準辨識「未開放認養」！
+    is_not_open <- any(str_detect(imgs, "A-N\\.gif"))
+    status <- ifelse(is_not_open, "未開放認養", "開放認養")
     
     subid <- sub_ids[1]
     in_date_str <- str_match(txt, "入園日期[：:]\\s*(20\\d{2}[-/]\\d{1,2}[-/]\\d{1,2})")[, 2]
@@ -52,9 +56,7 @@ parse_page_animals <- function(doc) {
     breed <- str_match(txt, "品種[：:]\\s*(.+?)(?=毛色|性別|體型|年齡|目前位置|狀態|\\s|$)")[, 2]
     sex <- str_match(txt, "性別[：:]\\s*(公|母)")[, 2]
     
-    status <- ifelse(str_detect(txt, "未開放認養"), "未開放認養", "開放認養")
     kind <- ifelse(str_detect(txt, "貓"), "貓", "狗")
-    
     img_src <- paste0("https://taw.tycg.gov.tw/", str_remove(as_img[1], "^/+"))
     
     in_date <- as.Date(str_replace_all(in_date_str, "/", "-"))
@@ -93,7 +95,7 @@ page_text <- doc %>% html_text()
 total_pages <- as.numeric(str_match(page_text, "共\\s*(\\d+)\\s*頁")[, 2])
 if (is.na(total_pages) || total_pages < 1) total_pages <- 65
 
-message("開始擷取含清晰美照之桃園官網資料（共 ", total_pages, " 頁）...")
+message("開始擷取含未開放狀態之桃園官網資料（共 ", total_pages, " 頁）...")
 all_list <- parse_page_animals(doc)
 
 for (p in 2:total_pages) {
@@ -122,7 +124,6 @@ for (p in 2:total_pages) {
 }
 
 taoyuan_local <- bind_rows(all_list) %>% distinct(subid, .keep_all = TRUE)
-message("🎉 含美照完整版擷取完成！共：", nrow(taoyuan_local), " 隻")
-print(taoyuan_local %>% filter(subid == "20220909001"))
+message("🎉 完整版擷取完成！共：", nrow(taoyuan_local), " 隻（其中未開放認養：", sum(taoyuan_local$lane == 1), " 隻）")
 
 write_json(taoyuan_local, "taoyuan_local_748.json", pretty = TRUE, auto_unbox = TRUE)
