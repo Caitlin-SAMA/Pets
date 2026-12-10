@@ -138,7 +138,7 @@
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-xs font-bold text-slate-500">篩選：</span>
         <button onclick="setKindFilter('ALL')" id="filter-ALL" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer">全部</button>
-        <button onclick="setKindFilter('狗')" id="filter-狗" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">犬隻</button>
+        <button onclick="setKindFilter('犬')" id="filter-犬" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">犬隻</button>
         <button onclick="setKindFilter('貓')" id="filter-貓" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">貓隻</button>
         <span class="text-slate-300">|</span>
         <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 cursor-pointer">
@@ -290,7 +290,7 @@
     const MAX_SLOTS_4A = 20;
     const MAX_SLOTS_4B = 15;
 
-    // 貓狗專屬 5 大志工互動打卡標籤
+    // 貓犬專屬 5 大志工互動打卡標籤
     const VOLUNTEER_TAGS_BY_KIND = {
       "貓": [
         { id: "cat_friendly", label: "親人可摸", boost: 0.14 },
@@ -299,7 +299,7 @@
         { id: "cat_calm", label: "安靜沈穩", boost: 0.10 },
         { id: "cat_clean", label: "定點如廁愛乾淨", boost: 0.12 }
       ],
-      "狗": [
+      "犬": [
         { id: "dog_interactive", label: "喜歡互動", boost: 0.14 },
         { id: "dog_gentle", label: "溫馴友善", boost: 0.14 },
         { id: "dog_quiet", label: "不常吠叫", boost: 0.10 },
@@ -309,7 +309,7 @@
     };
 
     function getTagsForKind(kind) {
-      return kind === "貓" ? VOLUNTEER_TAGS_BY_KIND["貓"] : VOLUNTEER_TAGS_BY_KIND["狗"];
+      return kind === "貓" ? VOLUNTEER_TAGS_BY_KIND["貓"] : VOLUNTEER_TAGS_BY_KIND["犬"];
     }
 
     function findTagObj(kind, tagId) {
@@ -355,8 +355,8 @@
     const defaultAnimals = [
       { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白幼貓 (母)", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", volunteerTags: [] },
       { id: "20260915003", subid: "20260915003", kind: "貓", title: "黑虎斑貓 (母)", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", volunteerTags: ["cat_friendly"] },
-      { id: "20220909001", subid: "20220909001", kind: "狗", title: "黃白犬 (主打星)", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", volunteerTags: ["dog_interactive", "dog_gentle"] },
-      { id: "20170221021", subid: "20170221021", kind: "狗", title: "黑犬 (資深犬)", location: "大犬區", status: "開放認養", days: 3579, ts: 35.7, lane: 3, photo: "", remark: "舍區：大犬區｜狀態：開放認養", volunteerTags: [] }
+      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (主打星)", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", volunteerTags: ["dog_interactive", "dog_gentle"] },
+      { id: "20170221021", subid: "20170221021", kind: "犬", title: "黑犬 (資深犬)", location: "大犬區", status: "開放認養", days: 3579, ts: 35.7, lane: 3, photo: "", remark: "舍區：大犬區｜狀態：開放認養", volunteerTags: [] }
     ];
 
     let animals = JSON.parse(JSON.stringify(defaultAnimals));
@@ -370,11 +370,15 @@
         const tsVal = Number(item.ts ?? 0);
         const rawLane = Number(item.lane || 2);
         const strictLane = rawLane === 1 ? 1 : (tsVal > 4 ? 3 : 2);
+        const normKind = item.kind === "貓" ? "貓" : "犬";
+        const cleanTitle = String(item.title || "米克斯")
+          .replace(/性(?=[貓犬狗幼])/g, "")
+          .replace(/狗/g, "犬");
         return {
           id: String(item.subid || item.id || ""),
           subid: String(item.subid || item.id || ""),
-          kind: item.kind || "狗",
-          title: item.title || "米克斯",
+          kind: normKind,
+          title: cleanTitle,
           location: item.location || "一般舍區",
           status: item.status || (strictLane === 1 ? "未開放認養" : "開放認養"),
           days: Number(item.days ?? 0),
