@@ -117,7 +117,7 @@
           <span id="kpi-tag-pct" class="text-3xl font-black text-teal-400">100%</span>
           <span id="kpi-tag-count" class="text-sm text-slate-300">(含舍區與官網美照)</span>
         </div>
-        <p class="text-xs text-slate-400 mt-1">點擊卡片「+ 志工現場打卡」補齊互動個性，即時提升 P(Adoption)</p>
+        <p class="text-xs text-slate-400 mt-1">點擊卡片專屬犬貓互動標籤，即時更新 P(Adoption) 與分流建議</p>
       </div>
 
       <!-- KPI 4: Expected Cage-Days Saved -->
@@ -151,7 +151,7 @@
         </label>
       </div>
       <div class="flex items-center gap-2">
-        <input type="text" id="searchInput" oninput="renderBoard()" placeholder="🔍 搜尋桃園動物編號(如 20220909001)或舍區..."
+        <input type="text" id="searchInput" oninput="renderBoard()" placeholder="🔍 搜尋毛色(如黑虎斑)、編號或舍區..."
           class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 w-72" />
       </div>
     </section>
@@ -167,7 +167,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
             <div>
               <h2 class="font-bold text-xs md:text-sm text-amber-950">1. 未開放／檢疫在途</h2>
-              <p class="text-[10px] text-amber-700">病房／檢疫／TNVR 區</p>
+              <p class="text-[10px] text-amber-700">病房／檢疫／母帶子區</p>
             </div>
           </div>
           <span id="count-lane-1" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-200 text-amber-900">0</span>
@@ -290,22 +290,41 @@
     const MAX_SLOTS_4A = 20;
     const MAX_SLOTS_4B = 15;
 
-    const VOLUNTEER_TAGS = [
-      { id: "friendly", label: "親人可摸", boost: 0.16 },
-      { id: "leash", label: "散步不暴衝", boost: 0.12 },
-      { id: "calm", label: "個性穩定", boost: 0.10 },
-      { id: "photo", label: "📸 生活照已拍", boost: 0.12 },
-      { id: "shy", label: "⚠️ 較怕生需中途", boost: -0.20 }
-    ];
+    // 貓狗專屬 5 大志工互動打卡標籤
+    const VOLUNTEER_TAGS_BY_KIND = {
+      "貓": [
+        { id: "cat_friendly", label: "親人可摸", boost: 0.14 },
+        { id: "cat_cute", label: "外型可愛", boost: 0.12 },
+        { id: "cat_curious", label: "好奇活潑", boost: 0.10 },
+        { id: "cat_calm", label: "安靜沈穩", boost: 0.10 },
+        { id: "cat_clean", label: "定點如廁愛乾淨", boost: 0.12 }
+      ],
+      "狗": [
+        { id: "dog_interactive", label: "喜歡互動", boost: 0.14 },
+        { id: "dog_gentle", label: "溫馴友善", boost: 0.14 },
+        { id: "dog_quiet", label: "不常吠叫", boost: 0.10 },
+        { id: "dog_obedient", label: "服從性高", boost: 0.12 },
+        { id: "dog_cute", label: "外型可愛", boost: 0.10 }
+      ]
+    };
+
+    function getTagsForKind(kind) {
+      return kind === "貓" ? VOLUNTEER_TAGS_BY_KIND["貓"] : VOLUNTEER_TAGS_BY_KIND["狗"];
+    }
+
+    function findTagObj(kind, tagId) {
+      return getTagsForKind(kind).find(t => t.id === tagId);
+    }
 
     function evaluateAnimalMetrics(item) {
       const title = String(item.title || "");
       const location = String(item.location || "");
       const photo = String(item.photo || "");
       const vTags = item.volunteerTags || [];
+      const tagPool = getTagsForKind(item.kind);
 
       let prob = item.kind === "貓" ? 0.50 : 0.36;
-      if (title.includes("幼")) prob += 0.22;
+      if (title.includes("幼")) prob += 0.20;
       if (title.includes("老") || item.days > 1800) prob -= 0.16;
       if (photo && !photo.endsWith(".gif")) prob += 0.08;
 
@@ -313,7 +332,7 @@
       if (location.includes("傷") || location.includes("隔離") || location.includes("D區")) prob -= 0.04;
 
       vTags.forEach(tid => {
-        const tagObj = VOLUNTEER_TAGS.find(t => t.id === tid);
+        const tagObj = tagPool.find(t => t.id === tid);
         if (tagObj) prob += tagObj.boost;
       });
 
@@ -334,10 +353,10 @@
     }
 
     const defaultAnimals = [
-      { id: "20261129001", subid: "20261129001", kind: "狗", title: "米克斯 (公)", location: "檢疫犬舍", status: "未開放認養", days: 11, ts: -3.9, lane: 1, photo: "", remark: "舍區：檢疫犬舍｜狀態：未開放認養", volunteerTags: [] },
-      { id: "20260915003", subid: "20260915003", kind: "貓", title: "米克斯 (母)", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", volunteerTags: ["friendly"] },
-      { id: "20220909001", subid: "20220909001", kind: "狗", title: "米克斯 (主打星)", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", volunteerTags: ["friendly", "leash"] },
-      { id: "20170221021", subid: "20170221021", kind: "狗", title: "米克斯 (資深犬)", location: "大犬區", status: "開放認養", days: 3579, ts: 35.7, lane: 3, photo: "", remark: "舍區：大犬區｜狀態：開放認養", volunteerTags: ["shy"] }
+      { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白幼貓 (母)", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", volunteerTags: [] },
+      { id: "20260915003", subid: "20260915003", kind: "貓", title: "黑虎斑貓 (母)", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", volunteerTags: ["cat_friendly"] },
+      { id: "20220909001", subid: "20220909001", kind: "狗", title: "黃白犬 (主打星)", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", volunteerTags: ["dog_interactive", "dog_gentle"] },
+      { id: "20170221021", subid: "20170221021", kind: "狗", title: "黑犬 (資深犬)", location: "大犬區", status: "開放認養", days: 3579, ts: 35.7, lane: 3, photo: "", remark: "舍區：大犬區｜狀態：開放認養", volunteerTags: [] }
     ];
 
     let animals = JSON.parse(JSON.stringify(defaultAnimals));
@@ -388,7 +407,7 @@
             const parsed = await resp.json();
             if (Array.isArray(parsed) && parsed.length > 0) {
               processLoadedRecords(parsed, c.label);
-              addLog("AUTO-SYNC", `已自動讀取「${c.label}」（共 ${parsed.length} 隻在園毛孩），含真實舍區與官網照片連結。`, "text-emerald-400");
+              addLog("AUTO-SYNC", `已自動讀取「${c.label}」（共 ${parsed.length} 隻在園毛孩），含毛色幼齡標題、真實舍區與官網照片。`, "text-emerald-400");
               return;
             }
           }
@@ -396,7 +415,7 @@
       }
       const badge = document.getElementById("data-badge");
       badge.textContent = "● 預設展示模式（請點上方匯入 taoyuan_local_748.json）";
-      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援直接匯入 taoyuan_local_748.json）。", "text-teal-400");
+      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援犬貓專屬志工標籤與毛色辨識）。", "text-teal-400");
       renderBoard();
     }
 
@@ -425,12 +444,12 @@
       if (!item) return;
       if (!item.volunteerTags) item.volunteerTags = [];
       const idx = item.volunteerTags.indexOf(tagId);
-      const tagObj = VOLUNTEER_TAGS.find(t => t.id === tagId);
+      const tagObj = findTagObj(item.kind, tagId);
 
       if (idx === -1) {
         item.volunteerTags.push(tagId);
         const m = evaluateAnimalMetrics(item);
-        addLog("志工打卡", `#${item.subid} (${item.location}) 新增「${tagObj.label}」→ 轉換率更新為 ${m.probPct}%，建議：${m.recommendedChannel === "4A" ? "🚀 社群曝光" : "🏡 合作中途"}`, "text-teal-300");
+        addLog("志工打卡", `#${item.subid} ${item.title} (${item.location}) 新增「${tagObj ? tagObj.label : tagId}」→ 轉換率更新為 ${m.probPct}%，建議：${m.recommendedChannel === "4A" ? "🚀 社群曝光" : "🏡 合作中途"}`, "text-teal-300");
       } else {
         item.volunteerTags.splice(idx, 1);
       }
@@ -499,7 +518,7 @@
 
       item.lane = targetLane;
       const m = evaluateAnimalMetrics(item);
-      addLog("人工調度", `#${item.subid} [${item.location}] (TS=${item.ts}, P=${m.probPct}%) 移至「${laneNames[targetLane]}」`, "text-sky-300");
+      addLog("人工調度", `#${item.subid} ${item.title} [${item.location}] (TS=${item.ts}, P=${m.probPct}%) 移至「${laneNames[targetLane]}」`, "text-sky-300");
       renderBoard();
     }
 
@@ -683,15 +702,16 @@
             </div>` : "";
 
           const activeTags = item.volunteerTags || [];
+          const kindSpecificTags = getTagsForKind(item.kind);
           const quickTagHtml = `
             <div class="mt-1.5 pt-1.5 border-t border-slate-100">
               <div class="flex flex-wrap gap-1">
-                ${VOLUNTEER_TAGS.map(vt => {
+                ${kindSpecificTags.map(vt => {
                   const isSelected = activeTags.includes(vt.id);
                   const cls = isSelected
                     ? "bg-teal-600 text-white border-teal-600 font-bold"
                     : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100";
-                  return `<button onclick="toggleVolunteerTag('${item.id}', '${vt.id}')" class="px-1.5 py-0.5 rounded text-[9px] border transition cursor-pointer">${isSelected ? "✓ " : "+ "}${vt.label}</button>`;
+                  return `<button onclick="toggleVolunteerTag('${item.id}', '${vt.id}')" class="px-1.5 py-0.5 rounded text-[9px] border transition cursor-pointer ${cls}">${isSelected ? "✓ " : "+ "}${vt.label}</button>`;
                 }).join("")}
               </div>
             </div>
@@ -721,7 +741,7 @@
               ${photoHtml}
               <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-start gap-1">
-                  <div class="font-bold text-xs ${isAlert ? 'text-red-700' : 'text-slate-900'} truncate">
+                  <div class="font-bold text-xs ${isAlert ? 'text-red-700' : 'text-slate-900'} truncate" title="${item.title}">
                     ${kindIcon} ${item.title}
                   </div>
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${probColor} shrink-0">
