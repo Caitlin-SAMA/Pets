@@ -762,7 +762,7 @@
             <div class="mt-1.5 flex items-center justify-between text-[10px] bg-slate-50 px-1.5 py-0.5 rounded">
               <span class="font-semibold ${isAlert ? 'text-red-600' : 'text-slate-600'}">${laneNum === 1 ? '入園' : '滯留'} ${item.days} 天</span>
               <span class="font-mono ${item.ts > 4 ? 'text-red-600 font-bold' : 'text-slate-500'}">TS=${item.ts > 0 ? '+' : ''}${item.ts}</span>
-              <span class="font-mono font-bold text-slate-700" title="期望效益分數 = TS × P(Adoption)">效=${m.priorityScore}</span>
+              <span class="font-mono font-bold text-slate-700" title="期望效益分數 = TS × P(Adoption)">Priority Score=${m.priorityScore}</span>
             </div>
             ${quickTagHtml}
             ${actionBtn}
