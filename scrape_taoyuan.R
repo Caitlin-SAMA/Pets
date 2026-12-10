@@ -8,12 +8,12 @@ library(jsonlite)
 base_url <- "https://taw.tycg.gov.tw/X00_index.aspx"
 today <- as.Date(format(Sys.time(), tz = "Asia/Taipei", usetz = TRUE))
 
-# 讀取既有 JSON 快取（避免每小時重複抓已知毛孩的明細頁，兼顧速度與禮貌延遲）
+# 讀取既有 JSON 快取（已抓過明細的舊毛孩直接沿用，加速後續每小時更新）
 cache_map <- list()
 if (file.exists("taoyuan_local_748.json")) {
   old_df <- tryCatch(fromJSON("taoyuan_local_748.json"), error = function(e) NULL)
   if (!is.null(old_df) && is.data.frame(old_df) && "detail_fetched" %in% names(old_df)) {
-    fetched_rows <- old_df %>% filter(detail_fetched == TRUE)
+    fetched_rows <- old_df %>% filter(detail_fetched == TRUE, color != "")
     if (nrow(fetched_rows) > 0) {
       for (i in seq_len(nrow(fetched_rows))) {
         cache_map[[as.character(fetched_rows$subid[i])]] <- list(
@@ -43,11 +43,20 @@ get_form_fields <- function(doc) {
   return(vals)
 }
 
-# 直接抓取桃園官網「詳細」頁面的毛色、入園年齡與品種
-fetch_taoyuan_detail <- function(detail_href) {
-  if (is.na(detail_href) || detail_href == "") return(NULL)
-  full_url <- ifelse(str_starts(detail_href, "http"), detail_href,
-                     paste0("https://taw.tycg.gov.tw/", str_remove(detail_href, "^/+")))
+# 檢查主頁 ShowDetail() 對應的真實網址路徑
+detect_detail_base <- function(doc) {
+  scripts <- doc %>% html_elements("script") %>% html_text() %>% paste(collapse = "\n")
+  m <- str_match(scripts, "function\\s+ShowDetail[\\s\\S]{0,400}?['\"]([^'\"]+\\.aspx[^'\"]*)['\"]")[, 2]
+  if (!is.na(m) && m != "") {
+    clean_path <- str_remove(m, "\\?.*$")
+    return(paste0("https://taw.tycg.gov.tw/", str_remove(clean_path, "^/+")))
+  }
+  return("https://taw.tycg.gov.tw/X00_ShowData.aspx")
+}
+
+fetch_taoyuan_detail <- function(sn, detail_base) {
+  if (is.na(sn) || sn == "") return(NULL)
+  full_url <- paste0(detail_base, "?sn=", sn)
   res_d <- tryCatch(GET(full_url, timeout(10)), error = function(e) NULL)
   if (is.null(res_d)) return(NULL)
   
@@ -56,11 +65,12 @@ fetch_taoyuan_detail <- function(detail_href) {
   age <- str_match(txt, "入園年齡[：:]\\s*([^\\r\\n\\t]+)")[, 2]
   breed <- str_match(txt, "品\\s*種[：:]\\s*([^\\r\\n\\t]+)")[, 2]
   
-  list(
-    color = ifelse(is.na(color), "", str_trim(color)),
-    age = ifelse(is.na(age), "", str_trim(age)),
-    breed = ifelse(is.na(breed), "", str_trim(breed))
-  )
+  c_val <- ifelse(is.na(color), "", str_trim(color))
+  a_val <- ifelse(is.na(age), "", str_trim(age))
+  b_val <- ifelse(is.na(breed), "", str_trim(breed))
+  
+  if (c_val == "" && a_val == "" && b_val == "") return(NULL)
+  list(color = c_val, age = a_val, breed = b_val)
 }
 
 parse_page_animals <- function(doc) {
@@ -74,21 +84,21 @@ parse_page_animals <- function(doc) {
     if (!str_detect(txt, "入園日期|目前位置")) next
     
     imgs <- n %>% html_elements("img") %>% html_attr("src")
-    links <- n %>% html_elements("a") %>% html_attr("href")
+    onclicks <- n %>% html_elements("[onclick]") %>% html_attr("onclick")
     parent_node <- xml_parent(n)
     if (!is.na(parent_node)) {
       imgs <- c(imgs, parent_node %>% html_elements("img") %>% html_attr("src"))
-      links <- c(links, parent_node %>% html_elements("a") %>% html_attr("href"))
+      onclicks <- c(onclicks, parent_node %>% html_elements("[onclick]") %>% html_attr("onclick"))
     }
     imgs <- unique(imgs[!is.na(imgs)])
-    links <- unique(links[!is.na(links)])
+    onclicks <- unique(onclicks[!is.na(onclicks)])
     
     as_img <- imgs[str_detect(imgs, "kind=As")]
     if (length(as_img) != 1) next
     
-    # 抓取「詳細」連結（如 X00_ShowData.aspx?sn=...）
-    detail_link <- links[str_detect(links, "ShowData|sn=")]
-    detail_href <- ifelse(length(detail_link) >= 1, detail_link[1], "")
+    # 從 onclick="ShowDetail(52182)" 擷取明細序號 sn
+    detail_click <- onclicks[str_detect(onclicks, "ShowDetail\\(\\d+\\)")]
+    detail_sn <- ifelse(length(detail_click) >= 1, str_match(detail_click[1], "ShowDetail\\((\\d+)\\)")[, 2], "")
     
     is_not_open <- any(str_detect(imgs, "A-N\\.gif"))
     status <- ifelse(is_not_open, "未開放認養", "開放認養")
@@ -124,7 +134,7 @@ parse_page_animals <- function(doc) {
       ts = ts_val,
       lane = lane,
       photo = img_src,
-      detail_href = detail_href,
+      detail_sn = detail_sn,
       stringsAsFactors = FALSE
     )
   }
@@ -133,6 +143,9 @@ parse_page_animals <- function(doc) {
 
 res <- GET(base_url)
 doc <- read_html(content(res, "text", encoding = "UTF-8"))
+detail_base <- detect_detail_base(doc)
+message("偵測到桃園明細頁網址：", detail_base)
+
 page_text <- doc %>% html_text()
 total_pages <- as.numeric(str_match(page_text, "共\\s*(\\d+)\\s*頁")[, 2])
 if (is.na(total_pages) || total_pages < 1) total_pages <- 65
@@ -163,7 +176,7 @@ for (p in 2:total_pages) {
 }
 
 df <- bind_rows(all_list) %>% distinct(subid, .keep_all = TRUE)
-message("步驟 2/2：補齊桃園明細頁「毛色」與「入園年齡」（共 ", nrow(df), " 隻）...")
+message("步驟 2/2：透過 ShowDetail 序號補齊桃園明細頁「毛色」與「入園年齡」（共 ", nrow(df), " 隻）...")
 
 colors <- character(nrow(df))
 ages <- character(nrow(df))
@@ -178,7 +191,7 @@ for (i in seq_len(nrow(df))) {
     if (cache_map[[sid]]$breed != "") breeds[i] <- cache_map[[sid]]$breed
     fetched_flags[i] <- TRUE
   } else {
-    det <- fetch_taoyuan_detail(df$detail_href[i])
+    det <- fetch_taoyuan_detail(df$detail_sn[i], detail_base)
     if (!is.null(det)) {
       colors[i] <- det$color
       ages[i] <- det$age
@@ -192,7 +205,7 @@ for (i in seq_len(nrow(df))) {
     Sys.sleep(0.08)
   }
   if (i %% 100 == 0 || i == nrow(df)) {
-    message("明細補齊進度：", i, " / ", nrow(df), " 隻")
+    message("明細補齊進度：", i, " / ", nrow(df), " 隻（已成功取得毛色：", sum(colors != ""), " 隻）")
   }
 }
 
@@ -219,5 +232,5 @@ taoyuan_local <- df %>%
   ungroup() %>%
   select(id, subid, kind, title, color, age, breed, detail_fetched, location, status, days, ts, lane, photo, remark, sterilized, bacterin)
 
-message("🎉 純桃園官網明細擷取完成！共：", nrow(taoyuan_local), " 隻")
+message("🎉 純桃園官網明細擷取完成！共：", nrow(taoyuan_local), " 隻（成功補齊毛色：", sum(taoyuan_local$color != ""), " 隻）")
 write_json(taoyuan_local, "taoyuan_local_748.json", pretty = TRUE, auto_unbox = TRUE)
