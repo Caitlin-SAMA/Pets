@@ -371,8 +371,9 @@
         const rawLane = Number(item.lane || 2);
         const strictLane = rawLane === 1 ? 1 : (tsVal > 4 ? 3 : 2);
         const normKind = item.kind === "貓" ? "貓" : "犬";
+  
         const cleanTitle = String(item.title || "米克斯")
-          .replace(/性(?=[貓犬狗幼])/g, "")
+          .replace(/性/g, "")
           .replace(/狗/g, "犬");
         return {
           id: String(item.subid || item.id || ""),
