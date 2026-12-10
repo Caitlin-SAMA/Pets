@@ -35,7 +35,6 @@ parse_page_animals <- function(doc) {
     if (length(sub_ids) != 1) next
     if (!str_detect(txt, "入園日期|目前位置")) next
     
-    # 搜集該區塊與外層父節點內的所有圖片
     imgs <- n %>% html_elements("img") %>% html_attr("src")
     parent_node <- xml_parent(n)
     if (!is.na(parent_node)) {
@@ -46,7 +45,6 @@ parse_page_animals <- function(doc) {
     as_img <- imgs[str_detect(imgs, "kind=As")]
     if (length(as_img) != 1) next
     
-    # 透過圖片 A-N.gif 精準辨識「未開放認養」！
     is_not_open <- any(str_detect(imgs, "A-N\\.gif"))
     status <- ifelse(is_not_open, "未開放認養", "開放認養")
     
@@ -54,6 +52,8 @@ parse_page_animals <- function(doc) {
     in_date_str <- str_match(txt, "入園日期[：:]\\s*(20\\d{2}[-/]\\d{1,2}[-/]\\d{1,2})")[, 2]
     location <- str_match(txt, "目前位置[：:]\\s*(.+?)(?=動物編號|入園日期|來源|品種|毛色|性別|\\s|$)")[, 2]
     breed <- str_match(txt, "品種[：:]\\s*(.+?)(?=毛色|性別|體型|年齡|目前位置|狀態|\\s|$)")[, 2]
+    color <- str_match(txt, "毛色[：:]\\s*(.+?)(?=性別|體型|年齡|目前位置|來源|狀態|\\s|$)")[, 2]
+    age_txt <- str_match(txt, "年齡[：:]\\s*(.+?)(?=目前位置|來源|毛色|性別|狀態|\\s|$)")[, 2]
     sex <- str_match(txt, "性別[：:]\\s*(公|母)")[, 2]
     
     kind <- ifelse(str_detect(txt, "貓"), "貓", "狗")
@@ -66,14 +66,27 @@ parse_page_animals <- function(doc) {
     lane <- ifelse(status == "未開放認養", 1, ifelse(ts_val > 4, 3, 2))
     
     clean_loc <- ifelse(is.na(location) || location == "", "一般舍區", str_trim(location))
-    clean_breed <- ifelse(is.na(breed) || breed == "", kind, str_trim(breed))
+    clean_breed <- ifelse(is.na(breed), "", str_trim(breed))
+    clean_color <- ifelse(is.na(color), "", str_trim(color))
+    clean_color <- str_remove(clean_color, "色$")
+    
+    # 判斷是否為幼貓／幼犬（含品種、舍區「母帶子/幼」、或入園極短之幼齡特徵）
+    is_young <- str_detect(paste(clean_breed, clean_loc, ifelse(is.na(age_txt), "", age_txt)), "幼|母帶子|奶")
+    
+    # 組合自然名稱：如「黑虎斑幼貓」、「黃白幼犬」、「黑柴犬」、「米克斯犬」
+    species_word <- ifelse(is_young, paste0("幼", kind), kind)
+    breed_prefix <- ifelse(clean_breed == "" || str_detect(clean_breed, "^混種"), "", str_remove(clean_breed, "[貓犬狗]$"))
+    
+    full_name <- paste0(clean_color, breed_prefix, species_word)
+    if (full_name == "" || full_name == kind) full_name <- paste0("米克斯", species_word)
+    
     sex_label <- ifelse(is.na(sex), "", paste0(" (", sex, ")"))
     
     page_items[[subid]] <- data.frame(
       id = subid,
       subid = subid,
       kind = kind,
-      title = paste0(clean_breed, sex_label),
+      title = paste0(full_name, sex_label),
       location = clean_loc,
       status = status,
       days = days,
@@ -95,7 +108,7 @@ page_text <- doc %>% html_text()
 total_pages <- as.numeric(str_match(page_text, "共\\s*(\\d+)\\s*頁")[, 2])
 if (is.na(total_pages) || total_pages < 1) total_pages <- 65
 
-message("開始擷取含未開放狀態之桃園官網資料（共 ", total_pages, " 頁）...")
+message("開始擷取含毛色與幼齡辨識之桃園官網資料（共 ", total_pages, " 頁）...")
 all_list <- parse_page_animals(doc)
 
 for (p in 2:total_pages) {
@@ -124,6 +137,6 @@ for (p in 2:total_pages) {
 }
 
 taoyuan_local <- bind_rows(all_list) %>% distinct(subid, .keep_all = TRUE)
-message("🎉 完整版擷取完成！共：", nrow(taoyuan_local), " 隻（其中未開放認養：", sum(taoyuan_local$lane == 1), " 隻）")
+message("🎉 完整版擷取完成！共：", nrow(taoyuan_local), " 隻")
 
 write_json(taoyuan_local, "taoyuan_local_748.json", pretty = TRUE, auto_unbox = TRUE)
