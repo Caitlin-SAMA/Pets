@@ -8,11 +8,13 @@ library(jsonlite)
 base_url <- "https://taw.tycg.gov.tw/X00_index.aspx"
 today <- as.Date(format(Sys.time(), tz = "Asia/Taipei", usetz = TRUE))
 
+# 讀取既有快取（若為無效的 "--全部--" 則自動忽略並重抓）
 cache_map <- list()
 if (file.exists("taoyuan_local_748.json")) {
   old_df <- tryCatch(fromJSON("taoyuan_local_748.json"), error = function(e) NULL)
   if (!is.null(old_df) && is.data.frame(old_df) && "detail_fetched" %in% names(old_df)) {
-    fetched_rows <- old_df %>% filter(detail_fetched == TRUE, color != "")
+    fetched_rows <- old_df %>%
+      filter(detail_fetched == TRUE, color != "", !str_detect(color, "全部|--"))
     if (nrow(fetched_rows) > 0) {
       for (i in seq_len(nrow(fetched_rows))) {
         cache_map[[as.character(fetched_rows$subid[i])]] <- list(
@@ -42,6 +44,7 @@ get_form_fields <- function(doc) {
   return(vals)
 }
 
+# 從明細區塊精準擷取「入園年齡 / 毛色 / 品種」（避開網頁上方搜尋框的 "--全部--"）
 fetch_taoyuan_detail_post <- function(sn, current_form_fields) {
   if (is.na(sn) || sn == "" || is.null(current_form_fields)) return(NULL)
   
@@ -53,14 +56,26 @@ fetch_taoyuan_detail_post <- function(sn, current_form_fields) {
   res_d <- tryCatch(POST(base_url, body = post_body, encode = "form", timeout(12)), error = function(e) NULL)
   if (is.null(res_d)) return(NULL)
   
-  txt <- read_html(content(res_d, "text", encoding = "UTF-8")) %>% html_text()
-  color <- str_match(txt, "毛\\s*色[：:]\\s*([^\\r\\n\\t]+)")[, 2]
-  age <- str_match(txt, "入園年齡[：:]\\s*([^\\r\\n\\t]+)")[, 2]
-  breed <- str_match(txt, "品\\s*種[：:]\\s*([^\\r\\n\\t]+)")[, 2]
+  det_doc <- read_html(content(res_d, "text", encoding = "UTF-8"))
   
-  c_val <- ifelse(is.na(color), "", str_trim(color))
-  a_val <- ifelse(is.na(age), "", str_trim(age))
-  b_val <- ifelse(is.na(breed), "", str_trim(breed))
+  # 只鎖定包含「晶片號碼」或「收容狀態」的明細資料容器，徹底排除上方搜尋選單
+  detail_blocks <- det_doc %>% html_elements("div, table") %>% html_text()
+  target_txt <- detail_blocks[str_detect(detail_blocks, "晶片號碼|收容狀態") & str_detect(detail_blocks, "毛\\s*色")]
+  txt <- ifelse(length(target_txt) >= 1, target_txt[length(target_txt)], html_text(det_doc))
+  
+  # 抓出所有符合的毛色與年齡，並過濾掉 "--全部--"
+  all_colors <- str_match_all(txt, "毛\\s*色[：:]\\s*([^\\r\\n\\t\\s]+)")[[1]][, 2]
+  all_colors <- all_colors[!str_detect(all_colors, "全部|--|性\\s*別")]
+  
+  all_ages <- str_match_all(txt, "入園年齡[：:]\\s*([^\\r\\n\\t\\s]+)")[[1]][, 2]
+  all_ages <- all_ages[!str_detect(all_ages, "全部|--|毛\\s*色")]
+  
+  all_breeds <- str_match_all(txt, "品\\s*種[：:]\\s*([^\\r\\n\\t\\s]+)")[[1]][, 2]
+  all_breeds <- all_breeds[!str_detect(all_breeds, "全部|--|入園年齡")]
+  
+  c_val <- ifelse(length(all_colors) >= 1, str_trim(all_colors[1]), "")
+  a_val <- ifelse(length(all_ages) >= 1, str_trim(all_ages[1]), "")
+  b_val <- ifelse(length(all_breeds) >= 1, str_trim(all_breeds[1]), "")
   
   if (c_val == "" && a_val == "" && b_val == "") return(NULL)
   list(color = c_val, age = a_val, breed = b_val)
@@ -139,7 +154,7 @@ page_text <- doc %>% html_text()
 total_pages <- as.numeric(str_match(page_text, "共\\s*(\\d+)\\s*頁")[, 2])
 if (is.na(total_pages) || total_pages < 1) total_pages <- 65
 
-message("開始擷取桃園官網全量列表與明細（共 ", total_pages, " 頁）...")
+message("開始擷取桃園官網全量列表與真實毛色（共 ", total_pages, " 頁）...")
 all_list <- list()
 
 enrich_page_items <- function(items_map, page_doc) {
@@ -163,7 +178,7 @@ enrich_page_items <- function(items_map, page_doc) {
         row$age <- ""
         row$detail_fetched <- FALSE
       }
-      Sys.sleep(0.06)
+      Sys.sleep(0.05)
     }
     all_list[[sid]] <<- row
   }
@@ -190,11 +205,11 @@ for (p in 2:total_pages) {
   
   enrich_page_items(new_items, doc)
   
-  if (p %% 10 == 0 || p == total_pages) {
+  if (p %% 15 == 0 || p == total_pages) {
     curr_df <- bind_rows(all_list)
-    message("進度：", p, " / ", total_pages, " 頁，累計：", nrow(curr_df), " 隻（已取得毛色：", sum(curr_df$color != ""), " 隻）")
+    message("進度：", p, " / ", total_pages, " 頁，累計：", nrow(curr_df), " 隻（已取得真實毛色：", sum(curr_df$color != ""), " 隻）")
   }
-  Sys.sleep(0.12)
+  Sys.sleep(0.10)
 }
 
 taoyuan_local <- bind_rows(all_list) %>%
@@ -202,19 +217,21 @@ taoyuan_local <- bind_rows(all_list) %>%
   mutate(breed = clean_breed) %>%
   rowwise() %>%
   mutate(
-    color_txt = str_remove(str_trim(color), "色$"),
-    is_young = str_detect(paste(age, breed, location), "幼|母帶子|奶"),
+    clean_color = str_remove_all(str_trim(color), "全部|--|色$"),
+    clean_age = str_remove_all(str_trim(age), "全部|--"),
+    clean_breed_final = str_remove_all(str_trim(breed), "全部|--"),
+    is_young = str_detect(paste(clean_age, clean_breed_final, location), "幼|母帶子|奶"),
     species_word = ifelse(is_young, paste0("幼", kind), kind),
-    breed_prefix = ifelse(breed == "" || str_detect(breed, "^混種"), "", str_remove(breed, "[貓犬狗]$")),
-    base_name = paste0(color_txt, breed_prefix, species_word),
+    breed_prefix = ifelse(clean_breed_final == "" || str_detect(clean_breed_final, "^混種"), "", str_remove(clean_breed_final, "[貓犬狗]$")),
+    base_name = paste0(clean_color, breed_prefix, species_word),
     final_name = ifelse(base_name == "" || base_name == kind, paste0("米克斯", species_word), base_name),
     title = paste0(final_name, sex_label),
-    remark = paste0("舍區：", location, "｜毛色：", ifelse(color == "", "未標示", color), "｜年齡：", ifelse(age == "", "未標示", age)),
+    remark = paste0("舍區：", location, "｜毛色：", ifelse(clean_color == "", "未標示", clean_color), "｜年齡：", ifelse(clean_age == "", "未標示", clean_age)),
     sterilized = "T",
     bacterin = "T"
   ) %>%
   ungroup() %>%
-  select(id, subid, kind, title, color, age, breed, detail_fetched, location, status, days, ts, lane, photo, remark, sterilized, bacterin)
+  select(id, subid, kind, title, color = clean_color, age = clean_age, breed = clean_breed_final, detail_fetched, location, status, days, ts, lane, photo, remark, sterilized, bacterin)
 
-message("🎉 純桃園官網 PostBack 明細擷取完成！共：", nrow(taoyuan_local), " 隻（成功補齊毛色：", sum(taoyuan_local$color != ""), " 隻）")
+message("🎉 純桃園官網真實毛色擷取完成！共：", nrow(taoyuan_local), " 隻（成功補齊毛色：", sum(taoyuan_local$color != ""), " 隻）")
 write_json(taoyuan_local, "taoyuan_local_748.json", pretty = TRUE, auto_unbox = TRUE)
