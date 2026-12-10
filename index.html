@@ -74,58 +74,49 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 md:px-6 py-4 space-y-4">
 
-    <!-- 4 KPI Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+    <!-- 3 KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
       <!-- KPI 1: Tracking Signal -->
-      <div id="kpi-ts-card" class="bg-slate-900 text-white rounded-xl p-4 border-2 border-red-500 shadow-sm">
-        <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+      <div id="kpi-ts-card" class="bg-[#FFF3E6] text-white rounded-xl p-4 shadow-sm border border-b-4 border-[#F59E0B]">
+        <div class="flex justify-between items-center text-xs text-black mb-1">
           <span>園區整體追蹤信號 (Tracking Signal)</span>
-          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">警戒線 |TS| &gt; 4</span>
+          <span class="px-2 py-0.5 rounded bg-white text-[#F59E0B] font-mono">警戒線 |TS| &gt; 4</span>
         </div>
         <div class="flex items-baseline gap-2 my-1">
-          <span id="kpi-ts-val" class="text-3xl font-black text-red-400">-4.3</span>
-          <span id="kpi-ts-status" class="text-base font-bold text-red-400">🔴 滯留預警</span>
+          <span id="kpi-ts-val" class="text-3xl font-black text-red-500">-4.3</span>
+          <span id="kpi-ts-status" class="text-base font-bold text-red-500">🔴 滯留預警</span>
         </div>
-        <p id="kpi-ts-desc" class="text-xs text-red-300/90 mt-1">突破 -4 警戒線（系統性庫存堆積，需啟動分流）</p>
+        <p id="kpi-ts-desc" class="text-xs text-red-400 mt-1">突破 -4 警戒線（系統性庫存堆積，需啟動分流）</p>
       </div>
 
       <!-- KPI 2: Cage Capacity -->
-      <div class="bg-slate-900 text-white rounded-xl p-4 border border-amber-500/70 shadow-sm">
-        <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+      <div class="bg-[#FFF3E6] text-white rounded-xl p-4 shadow-sm border border-b-4 border-[#F59E0B]">
+        <div class="flex justify-between items-center text-xs text-black mb-1">
           <span>園區在養籠位負荷率 (桃園全量)</span>
-          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">安全上限 90%</span>
+          <span class="px-2 py-0.5 rounded bg-white text-[#F59E0B]">安全上限 90%</span>
         </div>
         <div class="flex items-baseline gap-2 my-1">
-          <span id="kpi-cap-pct" class="text-3xl font-black text-amber-400">94%</span>
-          <span id="kpi-cap-count" class="text-sm text-slate-300">(737 / 780 籠)</span>
+          <span id="kpi-cap-pct" class="text-3xl font-black text-amber-500">94%</span>
+          <span id="kpi-cap-count" class="text-sm text-amber-500">(737 / 780 籠)</span>
         </div>
-        <p id="kpi-cap-desc" class="text-xs text-amber-300/90 mt-1">超過 90% 安全留容水位，建議執行分流</p>
+        <p id="kpi-cap-desc" class="text-xs text-amber-400 mt-1">超過 90% 安全留容水位，建議執行分流</p>
       </div>
 
       <!-- KPI 3: Photo & Verifiable Tag Coverage -->
-      <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-700 shadow-sm">
-        <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+      <div class="bg-[#FFF3E6] text-white rounded-xl p-4 shadow-sm border border-b-4 border-[#F59E0B]">
+        <div class="flex justify-between items-center text-xs text-black mb-1">
           <span>官網清晰照＆特徵覆蓋率</span>
-          <span class="px-2 py-0.5 rounded bg-teal-900/60 text-teal-300 border border-teal-700/50">互動注記</span>
+          <span class="px-2 py-0.5 rounded bg-white text-[#F59E0B]">互動注記</span>
         </div>
         <div class="flex items-baseline gap-2 my-1">
-          <span id="kpi-tag-pct" class="text-3xl font-black text-teal-400">100%</span>
-          <span id="kpi-tag-count" class="text-sm text-slate-300">(含舍區與官網照)</span>
+          <span id="kpi-tag-pct" class="text-3xl font-black text-teal-500">100%</span>
+          <span id="kpi-tag-count" class="text-sm text-teal-500">(含 737 張照片 / 0 隻已打卡)</span>
         </div>
-        <p class="text-xs text-slate-400 mt-1">點擊卡片專屬犬貓互動標籤，即時更新 P(Adoption) 與分流建議</p>
+        <p class="text-xs text-teal-400 mt-1">點擊卡片專屬犬貓互動標籤，即時更新 P(Adoption) 與分流建議</p>
       </div>
 
-      <!-- KPI 4: Expected Cage-Days Saved -->
-      <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-700 shadow-sm">
-        <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
-          <span>雙通道期望去化效益 (Priority Score)</span>
-          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">OR 期望效益模型</span>
-        </div>
-        <div class="flex items-baseline gap-2 my-1">
-          <span id="kpi-stay-val" class="text-2xl font-black text-white">基準 1,498 天</span>
-        </div>
-        <p id="kpi-stay-desc" class="text-xs text-teal-400 mt-1">高轉換潛力進曝光(20)、高齡、怕人進中途(15)</p>
-      </div>
+      
+      
     </section>
 
     <!-- Filter, Matrix Legend & Search Bar -->
