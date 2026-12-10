@@ -582,19 +582,19 @@
         tsValEl.className = "text-3xl font-black text-red-400";
         tsStatusEl.textContent = "🔴 滯留預警";
         tsStatusEl.className = "text-base font-bold text-red-400";
-        tsCardEl.className = "bg-slate-900 text-white rounded-xl p-4 border-2 border-red-500 shadow-sm";
+        tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-red-500 shadow-sm";
         tsDescEl.textContent = "突破 -4 警戒線（系統性庫存堆積，需啟動分流）";
       } else if (newTs < -2.5) {
         tsValEl.className = "text-3xl font-black text-amber-400";
         tsStatusEl.textContent = "🟡 觀察緩衝";
         tsStatusEl.className = "text-base font-bold text-amber-400";
-        tsCardEl.className = "bg-slate-900 text-white rounded-xl p-4 border-2 border-amber-500 shadow-sm";
+        tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-amber-500 shadow-sm";
         tsDescEl.textContent = "已脫離 -4 紅線警戒，雙通道分流持續去化中";
       } else {
         tsValEl.className = "text-3xl font-black text-emerald-400";
         tsStatusEl.textContent = "🟢 正常周轉";
         tsStatusEl.className = "text-base font-bold text-emerald-400";
-        tsCardEl.className = "bg-slate-900 text-white rounded-xl p-4 border-2 border-emerald-500 shadow-sm";
+        tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-emerald-500 shadow-sm";
         tsDescEl.textContent = "追踪信號回歸安全區間，爆籠風險已解除";
       }
 
@@ -610,6 +610,7 @@
       document.getElementById("kpi-tag-pct").textContent = `${photoPct}%`;
       document.getElementById("kpi-tag-count").textContent = `(含 ${withPhotoCount} 張照片 / ${withVolCount} 隻已打卡)`;
 
+      /*
       if (totalDispatched > 0) {
         const expectedConversions = animals
           .filter(a => a.lane === 4 || a.lane === 5)
@@ -622,6 +623,7 @@
         document.getElementById("kpi-stay-val").textContent = "基準 1,498 天";
         document.getElementById("kpi-stay-desc").textContent = "高轉換潛力進曝光(20)、高齡怕人進中途(15)";
       }
+      */
 
       const rem4A = Math.max(0, MAX_SLOTS_4A - count4A);
       const rem4B = Math.max(0, MAX_SLOTS_4B - count4B);
