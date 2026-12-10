@@ -714,10 +714,10 @@
           } else if (laneNum === 3) {
             actionBtn = `
               <div class="mt-1.5 grid grid-cols-2 gap-1">
-                <button onclick="moveAnimal('${item.id}', 4)" class="py-1 px-1 rounded ${m.recommendedChannel === '4A' ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'bg-indigo-50 text-indigo-700 border border-indigo-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
+                <button onclick="moveAnimal('${item.id}', 4)" class="py-1 px-1 rounded ${m.recommendedChannel === '4A' ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'bg-indigo-50 font-bold text-indigo-700 border border-indigo-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
                   🚀 社群曝光${m.recommendedChannel === '4A' ? '★' : ''}
                 </button>
-                <button onclick="moveAnimal('${item.id}', 5)" class="py-1 px-1 rounded ${m.recommendedChannel === '4B' ? 'bg-purple-600 text-white font-bold shadow-sm' : 'bg-purple-50 text-purple-700 border border-purple-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
+                <button onclick="moveAnimal('${item.id}', 5)" class="py-1 px-1 rounded ${m.recommendedChannel === '4B' ? 'bg-purple-100 text-purple-700 font-bold shadow-sm' : 'bg-purple-100 text-purple-700 border border-purple-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
                   🏡 合作中途${m.recommendedChannel === '4B' ? '★' : ''}
                 </button>
               </div>`;
