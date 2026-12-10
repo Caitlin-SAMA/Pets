@@ -8,7 +8,6 @@ library(jsonlite)
 base_url <- "https://taw.tycg.gov.tw/X00_index.aspx"
 today <- as.Date(format(Sys.time(), tz = "Asia/Taipei", usetz = TRUE))
 
-# 讀取既有 JSON 快取（已抓過明細的舊毛孩直接沿用，加速後續每小時更新）
 cache_map <- list()
 if (file.exists("taoyuan_local_748.json")) {
   old_df <- tryCatch(fromJSON("taoyuan_local_748.json"), error = function(e) NULL)
@@ -43,7 +42,6 @@ get_form_fields <- function(doc) {
   return(vals)
 }
 
-# 精準模擬 ShowDetail(sn) 的 ASP.NET PostBack 取得桃園明細頁內容
 fetch_taoyuan_detail_post <- function(sn, current_form_fields) {
   if (is.na(sn) || sn == "" || is.null(current_form_fields)) return(NULL)
   
@@ -120,3 +118,103 @@ parse_page_animals <- function(doc) {
       id = subid,
       subid = subid,
       kind = kind,
+      clean_breed = clean_breed,
+      sex_label = sex_label,
+      location = clean_loc,
+      status = status,
+      days = days,
+      ts = ts_val,
+      lane = lane,
+      photo = img_src,
+      detail_sn = detail_sn,
+      stringsAsFactors = FALSE
+    )
+  }
+  return(page_items)
+}
+
+res <- GET(base_url)
+doc <- read_html(content(res, "text", encoding = "UTF-8"))
+page_text <- doc %>% html_text()
+total_pages <- as.numeric(str_match(page_text, "共\\s*(\\d+)\\s*頁")[, 2])
+if (is.na(total_pages) || total_pages < 1) total_pages <- 65
+
+message("開始擷取桃園官網全量列表與明細（共 ", total_pages, " 頁）...")
+all_list <- list()
+
+enrich_page_items <- function(items_map, page_doc) {
+  page_fields <- get_form_fields(page_doc)
+  for (sid in names(items_map)) {
+    row <- items_map[[sid]]
+    if (!is.null(cache_map[[sid]])) {
+      row$color <- cache_map[[sid]]$color
+      row$age <- cache_map[[sid]]$age
+      if (cache_map[[sid]]$breed != "") row$clean_breed <- cache_map[[sid]]$breed
+      row$detail_fetched <- TRUE
+    } else {
+      det <- fetch_taoyuan_detail_post(row$detail_sn, page_fields)
+      if (!is.null(det)) {
+        row$color <- det$color
+        row$age <- det$age
+        if (det$breed != "") row$clean_breed <- det$breed
+        row$detail_fetched <- TRUE
+      } else {
+        row$color <- ""
+        row$age <- ""
+        row$detail_fetched <- FALSE
+      }
+      Sys.sleep(0.06)
+    }
+    all_list[[sid]] <<- row
+  }
+}
+
+p1_items <- parse_page_animals(doc)
+enrich_page_items(p1_items, doc)
+
+for (p in 2:total_pages) {
+  form_data <- get_form_fields(doc)
+  form_data[["__EVENTTARGET"]] <- "ctl00$cph1$lbPagination"
+  form_data[["__EVENTARGUMENT"]] <- ""
+  form_data[["ctl00$cph1$hfPageNum"]] <- as.character(p)
+  
+  res_p <- tryCatch(
+    POST(base_url, body = form_data, encode = "form"),
+    error = function(e) NULL
+  )
+  if (is.null(res_p)) next
+  
+  doc <- read_html(content(res_p, "text", encoding = "UTF-8"))
+  new_items <- parse_page_animals(doc)
+  if (length(new_items) == 0) break
+  
+  enrich_page_items(new_items, doc)
+  
+  if (p %% 10 == 0 || p == total_pages) {
+    curr_df <- bind_rows(all_list)
+    message("進度：", p, " / ", total_pages, " 頁，累計：", nrow(curr_df), " 隻（已取得毛色：", sum(curr_df$color != ""), " 隻）")
+  }
+  Sys.sleep(0.12)
+}
+
+taoyuan_local <- bind_rows(all_list) %>%
+  distinct(subid, .keep_all = TRUE) %>%
+  mutate(breed = clean_breed) %>%
+  rowwise() %>%
+  mutate(
+    color_txt = str_remove(str_trim(color), "色$"),
+    is_young = str_detect(paste(age, breed, location), "幼|母帶子|奶"),
+    species_word = ifelse(is_young, paste0("幼", kind), kind),
+    breed_prefix = ifelse(breed == "" || str_detect(breed, "^混種"), "", str_remove(breed, "[貓犬狗]$")),
+    base_name = paste0(color_txt, breed_prefix, species_word),
+    final_name = ifelse(base_name == "" || base_name == kind, paste0("米克斯", species_word), base_name),
+    title = paste0(final_name, sex_label),
+    remark = paste0("舍區：", location, "｜毛色：", ifelse(color == "", "未標示", color), "｜年齡：", ifelse(age == "", "未標示", age)),
+    sterilized = "T",
+    bacterin = "T"
+  ) %>%
+  ungroup() %>%
+  select(id, subid, kind, title, color, age, breed, detail_fetched, location, status, days, ts, lane, photo, remark, sterilized, bacterin)
+
+message("🎉 純桃園官網 PostBack 明細擷取完成！共：", nrow(taoyuan_local), " 隻（成功補齊毛色：", sum(taoyuan_local$color != ""), " 隻）")
+write_json(taoyuan_local, "taoyuan_local_748.json", pretty = TRUE, auto_unbox = TRUE)
