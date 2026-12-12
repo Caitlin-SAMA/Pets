@@ -113,7 +113,7 @@
           <span id="kpi-tag-pct" class="text-3xl font-black text-teal-500">100%</span>
           <span id="kpi-tag-count" class="text-sm text-teal-500">(含 737 張照片 / 0 隻已打卡)</span>
         </div>
-        <p class="text-xs text-teal-400 mt-1">正向按鈕加 P 值；AI 語音識別收容所適應不良／孕哺靜養標籤導向 4B 中途</p>
+        <p class="text-xs text-teal-400 mt-1">正向按鈕加 P 值；AI 語音識別適應不良標籤或爆籠狀態時啟動 4B 中途分流</p>
       </div>
     </section>
 
@@ -143,15 +143,15 @@
     <!-- 5 Kanban Columns (Dual-Channel Routing!) -->
     <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
 
-      <!-- Column 1: Quarantine / Not Open WIP -->
+      <!-- Column 1: Quarantine / Maternal / Not Open WIP -->
       <div class="bg-white rounded-xl border border-amber-300 shadow-sm flex flex-col h-[560px]"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 1)">
         <div class="px-3.5 py-2.5 bg-amber-50 border-b border-amber-200 rounded-t-xl flex justify-between items-center">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
             <div>
-              <h2 class="font-bold text-xs md:text-sm text-amber-950">1. 未開放／檢疫在途</h2>
-              <p class="text-[10px] text-amber-700">病房／檢疫／母帶子區</p>
+              <h2 class="font-bold text-xs md:text-sm text-amber-950">1. 未開放／檢疫／母帶子</h2>
+              <p class="text-[10px] text-amber-700">園區專屬母帶子室／病房照護</p>
             </div>
           </div>
           <span id="count-lane-1" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-200 text-amber-900">0</span>
@@ -207,15 +207,15 @@
         <div id="lane-4" class="p-2.5 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
       </div>
 
-      <!-- Column 5: Channel B - Foster Socialization & Maternal Care (Max 15) -->
+      <!-- Column 5: Channel B - Foster Socialization & Overflow Relief (Max 15) -->
       <div class="bg-purple-50/60 rounded-xl border-2 border-dashed border-purple-400 shadow-sm flex flex-col h-[560px] transition"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 5)">
         <div class="px-3.5 py-2.5 bg-purple-100 border-b border-purple-200 rounded-t-xl flex justify-between items-center">
           <div class="flex items-center gap-1.5">
             <span class="text-sm">🏡</span>
             <div>
-              <h2 class="font-bold text-xs md:text-sm text-purple-950">4B. 合作中途社會化／孕哺</h2>
-              <p class="text-[10px] text-purple-700">僅轉介適應不良與孕哺標籤個體</p>
+              <h2 class="font-bold text-xs md:text-sm text-purple-950">4B. 合作中途／送養小棧</h2>
+              <p class="text-[10px] text-purple-700">適應不良調適 × 爆籠空間分流</p>
             </div>
           </div>
           <span id="count-lane-5" class="px-2 py-0.5 text-xs font-bold rounded-full bg-purple-200 text-purple-900">0 / 15</span>
@@ -231,7 +231,7 @@
       <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-b-4 border-[#F59E0B] shadow-sm space-y-3">
         <div class="flex justify-between items-center">
           <h3 class="font-bold text-sm text-slate-900">📊 雙通道資源限制式 (Dual-Channel OR Constraints)</h3>
-          <span class="text-xs px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold border border-teal-200">精準需求標籤驅動</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold border border-teal-200">行為調適 × 爆籠紓解</span>
         </div>
 
         <div>
@@ -242,18 +242,18 @@
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
             <div id="cap-4a-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：幼貓犬或滯留 ≤ 500 天且無行為適應不良／孕哺標籤者（毛孩仍在園，不預扣 TS）</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：幼貓犬或滯留 ≤ 500 天且無行為適應不良標籤者（毛孩仍在園，不預扣 TS）</p>
         </div>
 
         <div>
           <div class="flex justify-between text-xs mb-1">
-            <span class="font-medium text-purple-900">🏡 通道 B｜合作中途之家名額（孕哺靜養 × 減敏創傷復原）</span>
+            <span class="font-medium text-purple-900">🏡 通道 B｜合作中途之家與送養小棧（行為調適 × 爆籠紓解）</span>
             <span id="cap-4b-text" class="font-bold text-purple-700">剩餘 15 / 15 名額</span>
           </div>
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
             <div id="cap-4b-bar" class="h-full bg-purple-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">嚴格準入：僅自動排入具「孕哺靜養、怕人躲藏、缺乏生活規律、創傷焦慮、高敏感拒食、遭排擠」標籤者（單純高齡不佔名額）</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">啟動條件：(1) 收容所適應不良需一對一減敏與居家／牽繩訓練者；(2) 園區籠位負荷 &gt; 90% 爆籠時啟動民間團體／小棧分流（母帶子區留園照護，不轉中途）</p>
         </div>
       </div>
 
@@ -379,7 +379,7 @@
         <div class="text-[11px] text-amber-900 bg-[#FFF3E6] border border-amber-300 rounded-lg px-3 py-2 leading-relaxed">
           🎙️ <strong>AI 雙向標籤賦權</strong>：巡籠時口述或輸入觀察筆記，AI 會自動判斷：
           <br>• 若表現正向 → 勾選<strong>7 項日常正向標籤</strong>（加 $P$ 值，推向 4A 黃金曝光）。
-          <br>• 若有收容所適應不良（<strong>極度怕人躲藏、護食、會咬人抓人、缺乏生活規律、受虐創傷、高敏感拒食、被同類排擠欺負、孕哺需靜養</strong>）→ 加掛<strong>負向照護標籤</strong>（扣減 $P$ 值，並排入 <strong>4B 合作中途</strong>）。
+          <br>• 若有收容所適應不良（<strong>極度怕人躲藏、護食、會咬人抓人、缺乏生活規律、受虐創傷、高敏感拒食、被同類排擠欺負</strong>）→ 加掛<strong>負向調適標籤</strong>（扣減 $P$ 值，並排入 <strong>4B 合作中途</strong>進行一對一陪伴、習慣居家生活與牽繩散步；孕哺母獸則留園區母帶子室照護，不扣分亦不轉中途）。
         </div>
 
         <!-- Voice Record Control + Sample Chips -->
@@ -401,9 +401,9 @@
             class="px-2 py-0.5 rounded-full text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 cursor-pointer">
             情境B：被排擠＋壓力大拒食（轉 4B 中途）
           </button>
-          <button onclick="fillSampleVoiceNote('這隻貓有護食行為且防禦心強會哈氣咬人，完全不懂居家生活規律，需要有經驗的中途家庭做減敏與定點如廁訓練。')"
+          <button onclick="fillSampleVoiceNote('這隻貓曾遭棄養極度怕人會哈氣躲藏，完全不懂居家生活規律，需要中途家庭一對一陪伴與減敏訓練。')"
             class="px-2 py-0.5 rounded-full text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 cursor-pointer">
-            情境C：護食咬人＋缺生活規律（轉 4B 中途）
+            情境C：受虐創傷＋極度怕人躲藏（轉 4B 中途）
           </button>
         </div>
 
@@ -488,29 +488,27 @@
       ]
     };
 
-    // AI 專屬收容所適應不良／中途照護負向標籤（扣減直接認養率 P，並作為 4B 合作中途嚴格準入依據）
+    // AI 專屬收容所適應不良／行為與心理調適負向標籤（孕哺母獸留園區母帶子室照護，不列入扣分或中途轉介）
     const AI_CARE_TAGS_BY_KIND = {
       "貓": [
-        { id: "maternal_care", label: "孕哺母獸需靜養", boost: -0.25, priority4B: 100 },
-        { id: "cat_shy", label: "極度怕人躲藏", boost: -0.14, priority4B: 75 },
-        { id: "cat_hiss", label: "哈氣防禦心強", boost: -0.16, priority4B: 70 },
+        { id: "cat_shy", label: "極度怕人躲藏", boost: -0.14, priority4B: 80 },
+        { id: "cat_hiss", label: "哈氣防禦心強", boost: -0.16, priority4B: 75 },
         { id: "cat_guarding", label: "護食護資源", boost: -0.16, priority4B: 70 },
         { id: "cat_bite", label: "緊張會咬人抓人", boost: -0.20, priority4B: 85 },
-        { id: "lack_routine", label: "缺乏生活規律需訓練", boost: -0.14, priority4B: 65 },
-        { id: "trauma_anxiety", label: "受虐創傷心理焦慮", boost: -0.18, priority4B: 85 },
-        { id: "high_stress_anorexia", label: "高敏感壓力大拒食", boost: -0.16, priority4B: 90 },
+        { id: "lack_routine", label: "缺乏生活規律需訓練", boost: -0.14, priority4B: 70 },
+        { id: "trauma_anxiety", label: "受虐創傷心理焦慮", boost: -0.18, priority4B: 90 },
+        { id: "high_stress_anorexia", label: "高敏感壓力大拒食", boost: -0.16, priority4B: 95 },
         { id: "bullied_weak", label: "被排擠的弱勢個體", boost: -0.15, priority4B: 85 }
       ],
       "犬": [
-        { id: "maternal_care", label: "孕哺母獸需靜養", boost: -0.25, priority4B: 100 },
-        { id: "dog_shy", label: "容易緊張怕生", boost: -0.14, priority4B: 70 },
+        { id: "dog_shy", label: "容易緊張怕生", boost: -0.14, priority4B: 75 },
         { id: "dog_guarding", label: "護食／護玩具", boost: -0.18, priority4B: 80 },
         { id: "dog_bite", label: "防衛心強會咬人", boost: -0.22, priority4B: 90 },
         { id: "dog_barky", label: "容易激動吠叫", boost: -0.12, priority4B: 55 },
-        { id: "dog_pull", label: "牽繩易暴衝", boost: -0.10, priority4B: 50 },
-        { id: "lack_routine", label: "缺乏生活規律需訓練", boost: -0.14, priority4B: 65 },
-        { id: "trauma_anxiety", label: "受虐創傷心理焦慮", boost: -0.18, priority4B: 85 },
-        { id: "high_stress_anorexia", label: "高敏感壓力大拒食", boost: -0.16, priority4B: 90 },
+        { id: "dog_pull", label: "牽繩易暴衝", boost: -0.10, priority4B: 55 },
+        { id: "lack_routine", label: "缺乏生活規律需訓練", boost: -0.14, priority4B: 70 },
+        { id: "trauma_anxiety", label: "受虐創傷心理焦慮", boost: -0.18, priority4B: 90 },
+        { id: "high_stress_anorexia", label: "高敏感壓力大拒食", boost: -0.16, priority4B: 95 },
         { id: "bullied_weak", label: "被排擠的弱勢個體", boost: -0.15, priority4B: 85 }
       ]
     };
@@ -566,6 +564,7 @@
       const tagPool = getTagsForKind(item.kind);
       const carePool = getAiCareTagsForKind(item.kind);
       const isYoung = title.includes("幼");
+      const isMaternalLocation = location.includes("母帶子");
       const hasCareAlert = Boolean(item.aiCareAlert && String(item.aiCareAlert).trim()) || careTags.length > 0;
 
       let prob = item.kind === "貓" ? 0.50 : 0.36;
@@ -582,7 +581,7 @@
         if (tagObj) prob += tagObj.boost;
       });
 
-      // AI 收容所適應不良／孕哺照護負向標籤扣分，並累計 4B 中途需求權重
+      // AI 收容所適應不良／行為調適負向標籤扣分（母帶子區不扣分）
       let care4BPriority = 0;
       careTags.forEach(tid => {
         const cObj = carePool.find(t => t.id === tid);
@@ -597,11 +596,6 @@
         care4BPriority += 50;
       }
 
-      const isMaternalLocation = location.includes("母帶子");
-      if (isMaternalLocation && !careTags.includes("maternal_care")) {
-        care4BPriority += 90;
-      }
-
       prob = Math.max(0.08, Math.min(0.92, Number(prob.toFixed(2))));
 
       const cappedUrgency = Math.min(8.0, Math.max(0.5, Number(item.ts || 0)));
@@ -609,9 +603,9 @@
       const priorityScore = Number((cappedUrgency * prob * youngBonus).toFixed(2));
       const hasVolunteerRecord = vTags.length > 0 || careTags.length > 0 || Boolean(item.aiBehaviorNote);
 
-      // 只有明確具備「收容所適應不良／孕哺照護負向標籤」才推薦 4B；單純高齡或未打卡低分不算中途需求
-      const needsFosterCare = care4BPriority > 0;
-      const isGoldenExposure = !needsFosterCare && (isYoung || (Number(item.days || 0) <= MAX_EXPOSURE_DAYS && prob >= 0.55));
+      // 母帶子區留園照護不轉中途；只有具備「收容所適應不良負向標籤」才推薦 4B
+      const needsFosterCare = !isMaternalLocation && care4BPriority > 0;
+      const isGoldenExposure = !needsFosterCare && !isMaternalLocation && (isYoung || (Number(item.days || 0) <= MAX_EXPOSURE_DAYS && prob >= 0.55));
       const recommendedChannel = needsFosterCare ? "4B" : (isGoldenExposure ? "4A" : "NONE");
 
       return {
@@ -629,10 +623,10 @@
     }
 
     const defaultAnimals = [
-      { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白母貓 (母帶子)", color: "橘白", age: "成貓", breed: "米克斯", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", sterilized: "F", bacterin: "T", volunteerTags: [], aiCareTags: ["maternal_care"], aiBehaviorNote: "哺乳期母貓帶著幼崽，需要安靜隱密且有安全感的空間育幼", aiHomeSuitability: "適合安靜環境之合作中途家庭", aiCareAlert: "孕哺期母獸需靜養與隔離環境，避免噪音驚嚇" },
+      { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白母貓 (母帶子)", color: "橘白", age: "成貓", breed: "米克斯", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", sterilized: "F", bacterin: "T", volunteerTags: [], aiCareTags: [], aiBehaviorNote: "於園區專屬母帶子室育幼中，哺乳穩定不需外送中途", aiHomeSuitability: "待幼崽斷奶開放認養後媒合家庭", aiCareAlert: "" },
       { id: "20260915003", subid: "20260915003", kind: "貓", title: "黑虎斑貓 (母)", color: "黑虎斑", age: "成貓", breed: "米克斯", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["cat_friendly", "cat_purr"], aiCareTags: [], aiBehaviorNote: "願意主動蹭人討摸，愛撒嬌打呼嚕，適應環境速度快", aiHomeSuitability: "適合公寓新手家庭", aiCareAlert: "" },
       { id: "20250601008", subid: "20250601008", kind: "犬", title: "黃白幼犬 (公)", color: "黃白", age: "幼犬", breed: "米克斯", location: "幼犬區", status: "開放認養", days: 195, ts: 5.4, lane: 3, photo: "", remark: "舍區：幼犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_interactive", "dog_gentle"], aiCareTags: [], aiBehaviorNote: "喜歡玩具互動，對人溫馴無攻擊性", aiHomeSuitability: "適合有陪伴時間之家庭", aiCareAlert: "" },
-      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (資深犬)", color: "黃白", age: "成犬", breed: "米克斯", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: [], aiCareTags: ["bullied_weak", "high_stress_anorexia"], aiBehaviorNote: "在群體中個性過於溫馴常搶不到食物，吵雜環境下壓力大拒食", aiHomeSuitability: "適合安靜家庭或先送中途減敏調養", aiCareAlert: "群體弱勢遭排擠＋壓力大拒食，優先轉介 4B 合作中途" }
+      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (資深犬)", color: "黃白", age: "成犬", breed: "米克斯", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: [], aiCareTags: ["bullied_weak", "high_stress_anorexia"], aiBehaviorNote: "在群體中個性過於溫馴常搶不到食物，吵雜環境下壓力大拒食", aiHomeSuitability: "適合安靜家庭或先送中途調養陪伴", aiCareAlert: "群體弱勢遭排擠＋壓力大拒食，優先轉介 4B 合作中途" }
     ];
 
     let animals = JSON.parse(JSON.stringify(defaultAnimals));
@@ -790,7 +784,7 @@
       const extraAiRows = [
         prof.aiBehaviorNote ? `<div class="mt-1 text-teal-800"><strong>📋 AI 交接摘要：</strong>${prof.aiBehaviorNote}</div>` : "",
         prof.aiHomeSuitability ? `<div class="mt-0.5 text-indigo-800"><strong>🏠 適合家庭：</strong>${prof.aiHomeSuitability}</div>` : "",
-        prof.aiCareAlert ? `<div class="mt-0.5 text-rose-700 font-bold"><strong>⚠️ 行為風險／減敏提醒：</strong>${prof.aiCareAlert}</div>` : ""
+        prof.aiCareAlert ? `<div class="mt-0.5 text-rose-700 font-bold"><strong>⚠️ 行為風險／調適提醒：</strong>${prof.aiCareAlert}</div>` : ""
       ].join("");
 
       document.getElementById("ai-animal-facts").innerHTML = `
@@ -941,18 +935,18 @@
       const careDesc = careTags.map(t => `"${t.id}" (${t.label})`).join(", ");
 
       const parseBtn = document.getElementById("parse-voice-btn");
-      parseBtn.textContent = "⏳ AI 正在解析筆記並判斷正負向／中途需求標籤...";
+      parseBtn.textContent = "⏳ AI 正在解析筆記並判斷正負向／調適標籤...";
       parseBtn.disabled = true;
 
       const prompt = `你是桃園市動物保護教育園區的資深行為評估與資料建檔 AI。
 請分析以下志工／照護員的巡籠觀察筆記，並嚴格只輸出純 JSON 物件（不要任何 Markdown 標記或額外文字）：
 {
   "matchedPositiveTagIds": [從以下 7 項正向加分標籤 ID 中挑出明確符合的字串陣列: ${posDesc}],
-  "matchedCareTagIds": [從以下收容所適應不良／孕哺靜養負向標籤 ID 中挑出明確符合的字串陣列: ${careDesc}],
+  "matchedCareTagIds": [從以下收容所適應不良／行為調適負向標籤 ID 中挑出明確符合的字串陣列: ${careDesc}],
   "clearedCareTagIds": [若筆記明確表示某項負向問題已改善解除，列出要移除的負向標籤 ID，否則為空陣列 []],
   "aiBehaviorNote": "濃縮成 1 句專業、具體的交接重點（限 35 字內）",
   "aiHomeSuitability": "推薦適合的認養家庭或中途環境標籤（限 18 字內）",
-  "aiCareAlert": "若有負向行為減敏需求或孕哺靜養需求，寫出簡短照護提醒（限 32 字內）；若完全正向無風險請回傳空字串 \"\""
+  "aiCareAlert": "若有負向行為或心理調適需求，寫出簡短中途訓練建議（例如：需一對一陪伴、習慣居家生活與牽繩散步，限 32 字內）；若完全正向無風險或為母帶子區育幼請回傳空字串 \"\""
 }
 
 毛孩基本資料：${item.kind} / ${item.title} / 舍區：${item.location}
@@ -969,7 +963,7 @@
         }
       }
 
-      // 離線關鍵字雙向解析備援（涵蓋 7 項正向 ＋ 所有中途適應不良負向標籤）
+      // 離線關鍵字雙向解析備援
       if (!parsedResult) {
         const matchedPos = [];
         posTags.forEach(t => {
@@ -994,9 +988,6 @@
         });
 
         const matchedCare = [];
-        if (rawNote.includes("懷孕") || rawNote.includes("哺乳") || rawNote.includes("帶大幼崽") || rawNote.includes("母帶子") || rawNote.includes("生產")) {
-          matchedCare.push("maternal_care");
-        }
         if (rawNote.includes("護食") || rawNote.includes("護玩具") || rawNote.includes("護資源")) {
           matchedCare.push(item.kind === "貓" ? "cat_guarding" : "dog_guarding");
         }
@@ -1028,19 +1019,18 @@
           matchedCare.push("dog_pull");
         }
 
-        const isMaternal = matchedCare.includes("maternal_care");
         const hasRisk = matchedCare.length > 0;
         parsedResult = {
           matchedPositiveTagIds: matchedPos,
           matchedCareTagIds: matchedCare,
           clearedCareTagIds: [],
           aiBehaviorNote: rawNote.length > 36 ? rawNote.slice(0, 35) + "…" : rawNote,
-          aiHomeSuitability: isMaternal
-            ? "適合安靜隱密空間之中途家庭育幼"
-            : (rawNote.includes("公寓") ? "適合公寓新手家庭" : (hasRisk ? "需有耐心與經驗之中途／認養家庭" : "適合一般愛心家庭")),
-          aiCareAlert: isMaternal
-            ? "孕哺期母獸需安靜安全空間育幼，優先轉介 4B 中途靜養"
-            : (hasRisk ? "收容所適應不良／需減敏與生活規律訓練，優先轉介 4B 中途" : "")
+          aiHomeSuitability: rawNote.includes("公寓")
+            ? "適合公寓新手家庭"
+            : (hasRisk ? "需一對一陪伴與居家調適之中途家庭" : "適合一般愛心家庭"),
+          aiCareAlert: hasRisk
+            ? "收容所適應不良，需中途一對一陪伴、習慣居家生活與牽繩散步"
+            : ""
         };
       }
 
@@ -1053,7 +1043,7 @@
         }
       });
 
-      // 2. 更新 AI 收容所適應不良／孕哺負向標籤
+      // 2. 更新 AI 收容所適應不良負向標籤
       if (!item.aiCareTags) item.aiCareTags = [];
       const validCareIds = new Set(careTags.map(t => t.id));
       const clearedSet = new Set(parsedResult.clearedCareTagIds || []);
@@ -1082,7 +1072,7 @@
       const careLabels = item.aiCareTags.map(id => findTagObj(item.kind, id)?.label).filter(Boolean);
       addLog(
         "語音AI建檔",
-        `已為 #${item.subid} ${item.title} 解析筆記 → 轉換率更新為 ${m.probPct}%${careLabels.length > 0 ? `，加掛負向照護標籤【${careLabels.join("、")}】（符合 4B 合作中途準入條件）` : `，適合家庭「${item.aiHomeSuitability}」`}。`
+        `已為 #${item.subid} ${item.title} 解析筆記 → 轉換率更新為 ${m.probPct}%${careLabels.length > 0 ? `，加掛適應不良標籤【${careLabels.join("、")}】（符合 4B 合作中途心理／行為調適條件）` : `，適合家庭「${item.aiHomeSuitability}」`}。`
       );
     }
 
@@ -1102,14 +1092,14 @@
       const aiFieldContext = [
         prof.aiBehaviorNote ? `- 志工實地行為交接摘要：${prof.aiBehaviorNote}` : "",
         prof.aiHomeSuitability ? `- AI 評估最適合家庭：${prof.aiHomeSuitability}` : "",
-        prof.aiCareAlert ? `- 照護與行為減敏提醒：${prof.aiCareAlert}` : ""
+        prof.aiCareAlert ? `- 照護與行為調適提醒：${prof.aiCareAlert}` : ""
       ].filter(Boolean).join("\n");
 
       const stylePromptMap = {
         warm: `溫暖故事風（適合 IG / FB 粉專，有畫面感、每隻毛孩寫法都要獨一無二，不可套公式）：
 1. 【看圖寫故事】：如果你有看到附上的毛孩照片，請先具體描寫照片裡牠的表情、眼神、耳朵、尾巴或姿勢（例如是否露出笑容、歪頭看鏡頭、乖巧坐著、毛色光澤等），當作故事吸睛開場！
 2. 【品種／花色魅力】：${breedInstruction}
-3. 若有「志工實地行為交接摘要」或「最適合家庭」，請自然融入文章中幫牠精準媒合對的家庭（若有孕哺靜養或減敏需求，可呼籲中途家庭協助過渡），最後附上 4-5 個精準 Hashtag。`,
+3. 若有「志工實地行為交接摘要」或「最適合家庭」，請自然融入文章中幫牠精準媒合對的家庭，最後附上 4-5 個精準 Hashtag。`,
         concise: `理性條件速覽風（條列式清楚呈現外觀特徵、品種/花色特性、個性亮點、適合家庭、醫療狀態與園區編號，方便忙碌認養人快速評估）。`,
         en: `English Adoption Post for expat families & engineers in Taoyuan: describe its appearance from the photo, highlight breed/coat traits (${prof.breedProfile ? prof.breedProfile.name : "Mixed breed"}), behavior note, ideal home type, medical status, and shelter location with hashtags.`
       };
@@ -1197,7 +1187,7 @@ ${aiFieldContext}
 【重要規則】
 1. 只能根據下方提供的「真實檔案」與「志工語音交接欄位」回答，絕對不可憑空捏造未記錄的個性或健康細節。
 2. 若民眾問到檔案中沒有記錄的項目，請誠實說明「目前系統尚無該項測試紀錄」，並建議民眾到現場「${item.location}」由志工協助互動評估。
-3. 若有「行為風險／減敏提醒」或「孕哺母獸需靜養」，請務必溫和提醒互動方式或中途靜養需求。語氣親切專業，回覆控制在 140 字以內。
+3. 若有「行為風險／調適提醒」，請務必溫和提醒互動方式。語氣親切專業，回覆控制在 140 字以內。
 
 【毛孩真實檔案】
 - 編號：#${item.subid}
@@ -1210,7 +1200,7 @@ ${aiFieldContext}
 - 互動與照護標籤：${prof.tagText}
 - AI 行為交接摘要：${prof.aiBehaviorNote || "尚無額外口述交接"}
 - AI 推薦適合家庭：${prof.aiHomeSuitability || "尚無額外限制"}
-- AI 行為風險／照護提醒：${prof.aiCareAlert || "無"}
+- AI 行為風險／調適提醒：${prof.aiCareAlert || "無"}
 
 民眾問題：${question}`;
 
@@ -1257,10 +1247,10 @@ ${aiFieldContext}
           .replace(/性/g, "")
           .replace(/狗/g, "犬");
 
-        const initCareTags = Array.isArray(item.aiCareTags) ? [...item.aiCareTags] : [];
-        if (loc.includes("母帶子") && !initCareTags.includes("maternal_care")) {
-          initCareTags.push("maternal_care");
-        }
+        // 過濾掉舊的 maternal_care，母帶子區留園專區照護不扣分亦不轉中途
+        const initCareTags = Array.isArray(item.aiCareTags)
+          ? item.aiCareTags.filter(t => t !== "maternal_care")
+          : [];
 
         return {
           id: String(item.subid || item.id || ""),
@@ -1281,9 +1271,9 @@ ${aiFieldContext}
           bacterin: String(item.bacterin || "T"),
           volunteerTags: Array.isArray(item.volunteerTags) ? item.volunteerTags : [],
           aiCareTags: initCareTags,
-          aiBehaviorNote: String(item.aiBehaviorNote || (loc.includes("母帶子") ? "母帶子區哺乳照護中，需安靜隱密空間育幼" : "")),
-          aiHomeSuitability: String(item.aiHomeSuitability || (loc.includes("母帶子") ? "適合安靜環境之中途家庭靜養" : "")),
-          aiCareAlert: String(item.aiCareAlert || (loc.includes("母帶子") ? "孕哺期母獸需靜養與隔離空間，優先轉介 4B 中途" : ""))
+          aiBehaviorNote: String(item.aiBehaviorNote || (loc.includes("母帶子") ? "於園區母帶子室專區育幼照護中" : "")),
+          aiHomeSuitability: String(item.aiHomeSuitability || ""),
+          aiCareAlert: String(item.aiCareAlert || "")
         };
       }).sort((a, b) => evaluateAnimalMetrics(b).priorityScore - evaluateAnimalMetrics(a).priorityScore);
 
@@ -1316,7 +1306,7 @@ ${aiFieldContext}
       }
       const badge = document.getElementById("data-badge");
       badge.textContent = "● 預設展示模式（請點上方匯入 taoyuan_local_748.json）";
-      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援 AI 雙向正負向／孕哺標籤嚴格驅動 4B 中途分流）。");
+      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（母帶子室留園照護；4B 中途專責適應不良調適與爆籠分流）。");
       renderBoard();
     }
 
@@ -1402,11 +1392,11 @@ ${aiFieldContext}
       if (!item || item.lane === targetLane) return;
 
       const laneNames = {
-        1: "未開放／檢疫在途",
+        1: "未開放／檢疫／母帶子",
         2: "一般開放認養",
         3: "長尾預警 (TS > 4)",
         4: "4A. 社群黃金曝光",
-        5: "4B. 合作中途社會化／孕哺"
+        5: "4B. 合作中途／送養小棧"
       };
 
       if (targetLane === 4 && animals.filter(a => a.lane === 4).length >= MAX_SLOTS_4A) {
@@ -1414,13 +1404,13 @@ ${aiFieldContext}
         return;
       }
       if (targetLane === 5 && animals.filter(a => a.lane === 5).length >= MAX_SLOTS_4B) {
-        alert(`通道 4B（合作中途社會化／孕哺）已達上限 ${MAX_SLOTS_4B} 名額！`);
+        alert(`通道 4B（合作中途／送養小棧）已達上限 ${MAX_SLOTS_4B} 名額！`);
         return;
       }
 
       item.lane = targetLane;
       const m = evaluateAnimalMetrics(item);
-      const note = targetLane === 4 ? "（仍在園推播，TS 不預扣）" : (targetLane === 5 ? "（已離園轉介中途，釋放籠位並扣減 TS）" : "");
+      const note = targetLane === 4 ? "（仍在園推播，TS 不預扣）" : (targetLane === 5 ? "（已離園轉介中途／小棧，釋放籠位並扣減 TS）" : "");
       addLog("人工調度", `#${item.subid} ${item.title} [${item.location}] (在園${item.days}天, P=${m.probPct}%) 移至「${laneNames[targetLane]}」${note}`);
       renderBoard();
     }
@@ -1429,11 +1419,11 @@ ${aiFieldContext}
       const rem4A = MAX_SLOTS_4A - animals.filter(a => a.lane === 4).length;
       const rem4B = MAX_SLOTS_4B - animals.filter(a => a.lane === 5).length;
 
-      // 4A 社群黃金曝光：優先挑選幼齡，或滯留 <= 500 天且無行為適應不良／孕哺標籤之高轉換潛力股
+      // 4A 社群黃金曝光：優先挑選幼齡，或滯留 <= 500 天且無行為適應不良標籤之高轉換潛力股
       const pool4A = animals.filter(a => {
         if (a.lane !== 2 && a.lane !== 3) return false;
         const m = evaluateAnimalMetrics(a);
-        if (m.needsFosterCare) return false;
+        if (m.needsFosterCare || m.isMaternalLocation) return false;
         if (m.isYoung) return true;
         return a.ts > 4 && a.days <= MAX_EXPOSURE_DAYS && m.prob >= 0.55;
       });
@@ -1449,23 +1439,40 @@ ${aiFieldContext}
 
       candidates4A.forEach(c => { c.lane = 4; });
 
-      // 4B 合作中途社會化／孕哺照護：嚴格準入！
-      // 僅針對「收容所適應不良／孕哺照護負向標籤」或「AI 照護提醒」個體進行自動調度；單純高齡或未打卡低分不自動佔用中途床位（保留給志工人為評估拖移）
-      const pool4B = animals.filter(a => {
-        if (a.lane === 4 || a.lane === 5) return false;
-        const m = evaluateAnimalMetrics(a);
-        return m.needsFosterCare;
-      });
+      // 4B 合作中途／送養小棧分流邏輯（母帶子區留園專區照護，不轉中途）：
+      // 第一順位：收容所適應不良（受虐創傷、極度怕人躲藏、護食咬人、缺乏生活規律、高敏感壓力大拒食、群體弱勢遭排擠）
+      const behaviorCandidates = animals
+        .filter(a => (a.lane === 2 || a.lane === 3) && evaluateAnimalMetrics(a).needsFosterCare)
+        .sort((a, b) => evaluateAnimalMetrics(b).care4BPriority - evaluateAnimalMetrics(a).care4BPriority);
 
-      const candidates4B = pool4B
-        .sort((a, b) => evaluateAnimalMetrics(b).care4BPriority - evaluateAnimalMetrics(a).care4BPriority)
-        .slice(0, Math.max(0, rem4B));
+      const selected4B = behaviorCandidates.slice(0, Math.max(0, rem4B));
+      selected4B.forEach(c => { c.lane = 5; });
 
-      candidates4B.forEach(c => { c.lane = 5; });
+      // 第二順位（爆籠空間紓解）：若目前園區籠位負荷 > 90%（爆籠吃緊）且 4B 仍有剩餘名額，啟動民間團體／送養小棧分流去化長尾庫存
+      let overflowSelectedCount = 0;
+      const currentCount4B = animals.filter(a => a.lane === 5).length;
+      const totalCapacity = isRealData ? Math.max(780, animals.length + 40) : 780;
+      const currentInShelter = isRealData ? animals.filter(a => a.lane !== 5).length : (737 - currentCount4B);
+      const currentCapPct = Math.round((currentInShelter / totalCapacity) * 100);
+      const stillRem4B = MAX_SLOTS_4B - currentCount4B;
+
+      if (currentCapPct > 90 && stillRem4B > 0) {
+        const overflowPool = animals
+          .filter(a => a.lane === 3 && !evaluateAnimalMetrics(a).isMaternalLocation)
+          .sort((a, b) => b.days - a.days)
+          .slice(0, stillRem4B);
+
+        overflowPool.forEach(c => { c.lane = 5; });
+        overflowSelectedCount = overflowPool.length;
+      }
+
+      const overflowMsg = overflowSelectedCount > 0
+        ? `；另因籠位負荷達 ${currentCapPct}%（超過 90% 爆籠警戒），同步透過民間團體／送養小棧分流 ${overflowSelectedCount} 隻長尾個體紓解空間`
+        : "";
 
       addLog(
         "雙通道 OR 最佳化",
-        `已將 ${candidates4A.length} 隻幼齡／500天內高轉換潛力股排入「4A 社群黃金曝光」，並精準篩選出 ${candidates4B.length} 隻具「孕哺靜養／收容所適應不良標籤」毛孩轉介「4B 合作中途」（其餘純高齡未標註個體保留床位，不盲目佔用）！`
+        `已將 ${candidates4A.length} 隻幼齡／500天內高轉換潛力股排入「4A 社群黃金曝光」，並將 ${selected4B.length} 隻「收容所適應不良／需行為心理調適」毛孩轉介「4B 合作中途」（母帶子區留園照護不轉出）${overflowMsg}！`
       );
       renderBoard();
     }
@@ -1508,13 +1515,13 @@ ${aiFieldContext}
         tsStatusEl.textContent = "🔴 滯留預警";
         tsStatusEl.className = "text-base font-bold text-red-400";
         tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-red-500 shadow-sm";
-        tsDescEl.textContent = "突破 -4 警戒線（系統性庫存堆積，需啟動 4B 中途分流去化）";
+        tsDescEl.textContent = "突破 -4 警戒線（系統性庫存堆積，需啟動 4B 中途／送養小棧分流）";
       } else if (newTs < -2.5) {
         tsValEl.className = "text-3xl font-black text-amber-400";
         tsStatusEl.textContent = "🟡 觀察緩衝";
         tsStatusEl.className = "text-base font-bold text-amber-400";
         tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-amber-500 shadow-sm";
-        tsDescEl.textContent = "已脫離 -4 紅線警戒（4B 中途轉介已釋放籠位，4A 曝光同步促成認養）";
+        tsDescEl.textContent = "已脫離 -4 紅線警戒（4B 中途與小棧轉介已釋放籠位，4A 曝光同步促成認養）";
       } else {
         tsValEl.className = "text-3xl font-black text-emerald-400";
         tsStatusEl.textContent = "🟢 正常周轉";
@@ -1574,7 +1581,7 @@ ${aiFieldContext}
           laneEl.innerHTML = `
             <div class="h-full flex flex-col items-center justify-center text-center p-3 text-slate-400">
               <div class="text-xl mb-1">${laneNum >= 4 ? "📥" : "🐾"}</div>
-              <p class="text-[11px] font-medium">${laneNum === 4 ? "幼齡／500天內高轉換潛力股拖拉至此" : laneNum === 5 ? "具收容所適應不良／孕哺靜養標籤或人工評估拖拉至此" : "無符合條件之卡片"}</p>
+              <p class="text-[11px] font-medium">${laneNum === 4 ? "幼齡／500天內高轉換潛力股拖拉至此" : laneNum === 5 ? "具收容所適應不良標籤或爆籠分流個體拖拉至此" : "無符合條件之卡片"}</p>
             </div>`;
           return;
         }
@@ -1606,18 +1613,14 @@ ${aiFieldContext}
                    class="w-full h-full object-cover" />
             </div>` : "";
 
-          // AI 收容所適應不良／孕哺靜養負向膠囊標籤顯示
+          // AI 收容所適應不良／行為調適負向膠囊標籤顯示
           const activeCareTags = item.aiCareTags || [];
           const careTagsHtml = activeCareTags.length > 0 ? `
             <div class="mt-1.5 flex flex-wrap gap-1">
               ${activeCareTags.map(cid => {
                 const cObj = findTagObj(item.kind, cid);
                 if (!cObj) return "";
-                const isMaternal = cid === "maternal_care";
-                const cls = isMaternal
-                  ? "bg-purple-100 text-purple-900 border-purple-300"
-                  : "bg-rose-100 text-rose-800 border-rose-300";
-                return `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${cls}">${isMaternal ? "🤱 " : "⚠️ "}${cObj.label} (${Math.round(cObj.boost * 100)}%)</span>`;
+                return `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold border bg-rose-100 text-rose-800 border-rose-300">⚠️ ${cObj.label} (${Math.round(cObj.boost * 100)}%)</span>`;
               }).join("")}
             </div>
           ` : "";
@@ -1648,8 +1651,8 @@ ${aiFieldContext}
 
           let actionBtn = "";
           if (laneNum === 1) {
-            actionBtn = m.needsFosterCare
-              ? `<button onclick="moveAnimal('${item.id}', 5)" class="mt-1.5 w-full py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-bold shadow-sm transition cursor-pointer">🏡 孕哺／照護需求轉介 4B 中途★</button>`
+            actionBtn = m.isMaternalLocation
+              ? `<div class="mt-1.5 text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">🤱 園區專屬母帶子室育幼照護中（不轉中途）</div>`
               : `<button onclick="moveAnimal('${item.id}', 2)" class="mt-1.5 w-full py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-700 text-[10px] font-bold border border-slate-200 transition cursor-pointer">➔ 完成檢疫開放認養</button>`;
           } else if (laneNum === 2 && m.isYoung && !m.needsFosterCare) {
             actionBtn = `<button onclick="moveAnimal('${item.id}', 4)" class="mt-1.5 w-full py-1 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[10px] font-bold border border-indigo-200 transition cursor-pointer">🚀 幼齡黃金期優先曝光★</button>`;
@@ -1660,7 +1663,7 @@ ${aiFieldContext}
                   🚀 黃金曝光${m.recommendedChannel === '4A' ? '★' : ''}
                 </button>
                 <button onclick="moveAnimal('${item.id}', 5)" class="py-1 px-1 rounded ${m.recommendedChannel === '4B' ? 'bg-purple-600 text-white font-bold shadow-sm' : 'bg-purple-100 text-purple-700 border border-purple-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
-                  🏡 中途照護${m.recommendedChannel === '4B' ? '★' : ''}
+                  🏡 中途／小棧${m.recommendedChannel === '4B' ? '★' : ''}
                 </button>
               </div>`;
           } else if (laneNum === 4) {
@@ -1674,7 +1677,7 @@ ${aiFieldContext}
                 </button>
               </div>`;
           } else if (laneNum === 5) {
-            actionBtn = `<div class="mt-1 text-[10px] font-bold text-purple-600">✅ ${m.isMaternalLocation || activeCareTags.includes('maternal_care') ? '已轉介合作中途（孕哺安靜育幼中）' : '已離園轉介中途（居家減敏與生活規律訓練中）'}</div>`;
+            actionBtn = `<div class="mt-1 text-[10px] font-bold text-purple-600">✅ ${m.needsFosterCare ? '已轉介合作中途（一對一陪伴與居家／牽繩調適中）' : '已轉介民間團體／送養小棧（爆籠分流提高曝光中）'}</div>`;
           }
 
           card.innerHTML = `
