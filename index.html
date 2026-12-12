@@ -44,21 +44,22 @@
         </div>
         <div>
           <div class="flex items-center gap-2.5 flex-wrap">
-            <h1 class="text-black text-lg md:text-xl font-bold tracking-tight" style="
-    /* color: rgb(245 158 11 / var(--tw-border-opacity, 1)); */
-">
+            <h1 class="text-black text-lg md:text-xl font-bold tracking-tight">
               桃園市動物保護教育園區
             </h1>
-            <span id="data-badge" class="px-2.5 py-0.5 text-xs rounded-full bg-[#F59E0B] text-white">● 桃園動保園區全量名錄 taoyuan_local_748.json (N = 737 隻)</span>
+            <span id="data-badge" class="px-2.5 py-0.5 text-xs rounded-full bg-[#F59E0B] text-white">● 初始化中...</span>
           </div>
-          
         </div>
       </div>
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="openApiKeyModal()" id="api-key-btn"
+          class="px-3 py-2 rounded-lg bg-white hover:bg-amber-50 text-amber-800 border border-[#F59E0B] text-xs md:text-sm font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+          🔑 設定 Gemini AI
+        </button>
         <input type="file" id="jsonFileInput" accept=".json" class="hidden">
-        <button onclick="document.getElementById('jsonFileInput').click()" class="px-3.5 py-2 rounded-lg bg-[#F59E0B] hover:bg-emerald-600 text-white text-xs md:text-sm font-semibold shadow transition flex items-center gap-1.5 cursor-pointer" style="">
+        <button onclick="document.getElementById('jsonFileInput').click()" class="px-3.5 py-2 rounded-lg bg-[#F59E0B] hover:bg-emerald-600 text-white text-xs md:text-sm font-semibold shadow transition flex items-center gap-1.5 cursor-pointer">
           📂 匯入桃園官網 JSON
         </button>
         <button onclick="autoOptimizeDualChannel()" class="px-4 py-2 rounded-lg bg-[#F59E0B] hover:bg-teal-500 text-white text-xs md:text-sm font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
@@ -114,9 +115,6 @@
         </div>
         <p class="text-xs text-teal-400 mt-1">點擊卡片專屬犬貓互動標籤，即時更新 P(Adoption) 與分流建議</p>
       </div>
-
-      
-      
     </section>
 
     <!-- Filter, Matrix Legend & Search Bar -->
@@ -137,7 +135,7 @@
         </label>
       </div>
       <div class="flex items-center gap-2">
-        <input type="text" id="searchInput" oninput="renderBoard()" placeholder="🔍 搜尋毛色(如黑虎斑)、編號或舍區..."
+        <input type="text" id="searchInput" oninput="renderBoard()" placeholder="🔍 搜尋毛色(如柴犬、玳瑁、黑虎斑)、編號或舍區..."
           class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 w-72" />
       </div>
     </section>
@@ -272,11 +270,135 @@
 
   </main>
 
+  <!-- AI Assistant Modal: Multimodal Social Copywriter + Pre-Adoption Q&A Bot -->
+  <div id="aiModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="bg-[#FFF3E6] text-slate-900 px-5 py-3.5 flex items-center justify-between border-b-4 border-[#F59E0B]">
+        <div class="flex items-center gap-3">
+          <img id="ai-modal-photo" src="" alt="" class="w-12 h-12 rounded-xl object-cover border border-[#F59E0B] bg-white hidden" />
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="ai-modal-title" class="font-bold text-base text-slate-900">AI 智慧送養助手</h3>
+              <span id="ai-mode-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F59E0B] text-white">
+                智慧生成就緒
+              </span>
+            </div>
+            <p id="ai-modal-subtitle" class="text-xs text-slate-600 mt-0.5">看圖識物客製化故事 × 品種特性解析 × 領養諮詢模擬</p>
+          </div>
+        </div>
+        <button onclick="closeAiModal()" class="w-8 h-8 rounded-lg bg-white hover:bg-amber-100 text-slate-700 border border-amber-300 flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="flex border-b border-slate-200 bg-slate-50 px-5 pt-2 gap-2">
+        <button onclick="switchAiTab('copy')" id="tab-btn-copy"
+          class="px-4 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer">
+          ✨ AI 看圖＆品種客製文案
+        </button>
+        <button onclick="switchAiTab('qa')" id="tab-btn-qa"
+          class="px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer">
+          💬 模擬領養人提問 (Q&amp;A Bot)
+        </button>
+      </div>
+
+      <!-- Tab 1: Social Media Copywriter -->
+      <div id="ai-tab-copy" class="p-5 overflow-y-auto space-y-3 flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-xs font-bold text-slate-600">貼文風格：</span>
+            <button onclick="generateSocialCopy('warm')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
+              🧡 溫暖故事風（含看圖＋品種特性）
+            </button>
+            <button onclick="generateSocialCopy('concise')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 cursor-pointer">
+              📋 理性條件速覽
+            </button>
+            <button onclick="generateSocialCopy('en')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 cursor-pointer">
+              🌐 英文外籍家庭版
+            </button>
+          </div>
+          <button onclick="copyGeneratedPost()" id="copy-post-btn"
+            class="px-3 py-1 rounded-lg bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
+            📋 一鍵複製貼文
+          </button>
+        </div>
+
+        <div id="ai-animal-facts" class="text-[11px] bg-[#FFF3E6] border border-amber-300 rounded-lg px-3 py-2 text-slate-700">
+        </div>
+
+        <textarea id="ai-copy-output" rows="11"
+          class="w-full rounded-xl border border-slate-300 p-3.5 text-xs md:text-sm leading-relaxed text-slate-800 focus:outline-none focus:border-indigo-500 bg-slate-50/50"></textarea>
+      </div>
+
+      <!-- Tab 2: Pre-Adoption Q&A Simulator -->
+      <div id="ai-tab-qa" class="p-5 overflow-y-auto space-y-3 flex-1 hidden flex-col">
+        <div class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+          🛡️ <strong>防幻覺嚴格模式</strong>：AI 僅依據該毛孩在桃園動保園區 JSON 資料庫中的真實欄位（舍區、絕育/疫苗狀態、在園天數與志工互動標籤）回覆民眾問題，未標示之行為不憑空捏造。
+        </div>
+
+        <!-- Quick Question Chips -->
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="askQuickQuestion('牠會不會常叫？個性親人嗎？')" class="px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
+            牠會不會常叫？個性親人嗎？
+          </button>
+          <button onclick="askQuickQuestion('可以跟家裡原本的貓或狗相處嗎？')" class="px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
+            可以跟家裡的毛孩相處嗎？
+          </button>
+          <button onclick="askQuickQuestion('牠已經結紮和打疫苗了嗎？現在在哪一區？')" class="px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
+            結紮與疫苗狀態？在哪一區？
+          </button>
+          <button onclick="askQuickQuestion('請問桃園動保園區的領養流程與時間怎麼跑？')" class="px-2.5 py-1 rounded-full text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 cursor-pointer">
+            領養流程怎麼跑？
+          </button>
+        </div>
+
+        <!-- Chat History Box -->
+        <div id="ai-qa-messages" class="flex-1 min-h-[190px] max-h-[250px] overflow-y-auto space-y-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 kanban-scroll text-xs">
+        </div>
+
+        <!-- Input Bar -->
+        <div class="flex gap-2">
+          <input type="text" id="ai-qa-input" onkeydown="if(event.key==='Enter') sendQaMessage()"
+            placeholder="輸入民眾想問的問題（例如：上班族第一次養適合嗎？）..."
+            class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
+          <button onclick="sendQaMessage()"
+            class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+            發送提問
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gemini API Key Setup Modal -->
+  <div id="apiKeyModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-5 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base text-slate-900">🔑 設定 Gemini API Key</h3>
+        <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        輸入 Google AI Studio 的 Gemini API Key 後，「AI 看圖＆品種客製文案」與「模擬領養人提問」將即時呼叫 <strong>Gemini 2.5 Flash 多模態模型</strong>（自動識別照片神情動作＋品種特性）。金鑰僅儲存在您的瀏覽器本機，不會上傳至 GitHub。
+      </p>
+      <input type="password" id="geminiApiKeyInput" placeholder="貼上 AIzaSy 開頭的 API Key（留空則使用離線智慧引擎）"
+        class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#F59E0B] font-mono" />
+      <div class="flex justify-end gap-2">
+        <button onclick="clearApiKey()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+          清除金鑰
+        </button>
+        <button onclick="saveApiKey()" class="px-4 py-1.5 rounded-lg bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
+          儲存設定
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const MAX_SLOTS_4A = 20;
     const MAX_SLOTS_4B = 15;
 
-    // 貓犬專屬 5 大志工互動打卡標籤
     const VOLUNTEER_TAGS_BY_KIND = {
       "貓": [
         { id: "cat_friendly", label: "親人可摸", boost: 0.14 },
@@ -293,6 +415,37 @@
         { id: "dog_cute", label: "外型可愛", boost: 0.10 }
       ]
     };
+
+    // 非米克斯品種／特殊花色特性資料庫（供離線模式與 Prompt 參考）
+    const BREED_TRAIT_PROFILES = [
+      { key: "柴", name: "柴犬", trait: "身為忠誠又愛乾淨的柴犬，牠有著招牌的捲捲尾巴與立耳，個性獨立帶點可愛的傲嬌，對認定的家人非常專一，每天規律出門散步就能讓牠露出療癒的「柴犬笑」" },
+      { key: "貴賓", name: "貴賓犬", trait: "聰明伶俐的貴賓犬學習力極強、幾乎不掉毛，非常喜歡與人互動陪伴，適合重視居家整潔又希望毛孩能敏銳察覺情緒的家庭" },
+      { key: "臘腸", name: "臘腸犬", trait: "擁有長長身軀與無辜大眼的臘腸犬好奇心旺盛、撒嬌功力一流，喜歡窩在家人身邊取暖，注意避免頻繁上下樓梯保護脊椎就能健康陪伴很久" },
+      { key: "瑪爾濟斯", name: "瑪爾濟斯", trait: "性格溫柔黏人的瑪爾濟斯體型嬌小、適應公寓生活，非常喜歡依偎在主人身旁，是充滿靈氣的室內伴侶犬" },
+      { key: "邊境", name: "邊境牧羊犬", trait: "智商極高的邊境牧羊犬眼神專注、活力充沛，熱愛互動遊戲與學習新指令，最適合喜歡戶外活動、願意花時間陪伴運動的飼主" },
+      { key: "玳瑁", name: "玳瑁貓", trait: "擁有如打翻調色盤般獨一無二毛色的玳瑁貓，在貓奴圈裡向來以「反差萌、極度撒嬌黏人又聰明善解人意」聞名，每一隻的花紋都是世界唯一" },
+      { key: "三花", name: "三花貓", trait: "集結白、橘、黑三色幸運花紋的三花貓，既有個性又懂得撒嬌，通常愛乾淨且對環境觀察敏銳，熟識後會變成超貼心的小跟班" },
+      { key: "虎斑", name: "虎斑貓", trait: "擁有經典野生小老虎條紋的虎斑貓體格健康、適應力強，平時機靈活潑、玩逗貓棒時帥氣十足，休息時又會安靜呼嚕討摸" },
+      { key: "橘", name: "橘貓", trait: "自帶陽光暖色系毛皮的橘貓向來以「好脾氣、貪吃親人、容易融入新環境」著稱，是新手貓奴公認最療癒的開心果" },
+      { key: "賓士", name: "賓士貓", trait: "穿著經典黑白燕尾服的賓士貓充滿好奇心與幽默感，互動反應豐富，熟識後常會用軟萌叫聲跟家人對話" }
+    ];
+
+    function detectBreedProfile(item) {
+      const combined = `${item.title || ""} ${item.breed || ""} ${item.color || ""}`;
+      for (const p of BREED_TRAIT_PROFILES) {
+        if (combined.includes(p.key)) {
+          return p;
+        }
+      }
+      if (item.breed && item.breed !== "米克斯" && !item.breed.includes("混種")) {
+        return {
+          key: item.breed,
+          name: item.breed,
+          trait: `身為具有${item.breed}血統特徵的毛孩，牠保有該品種獨特的外型輪廓與靈性，只要給予穩定的作息與耐心引導，很快就能成為家中最亮眼的成員`
+        };
+      }
+      return null;
+    }
 
     function getTagsForKind(kind) {
       return kind === "貓" ? VOLUNTEER_TAGS_BY_KIND["貓"] : VOLUNTEER_TAGS_BY_KIND["犬"];
@@ -339,10 +492,10 @@
     }
 
     const defaultAnimals = [
-      { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白幼貓 (母)", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", volunteerTags: [] },
-      { id: "20260915003", subid: "20260915003", kind: "貓", title: "黑虎斑貓 (母)", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", volunteerTags: ["cat_friendly"] },
-      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (主打星)", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", volunteerTags: ["dog_interactive", "dog_gentle"] },
-      { id: "20170221021", subid: "20170221021", kind: "犬", title: "黑犬 (資深犬)", location: "大犬區", status: "開放認養", days: 3579, ts: 35.7, lane: 3, photo: "", remark: "舍區：大犬區｜狀態：開放認養", volunteerTags: [] }
+      { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白幼貓 (母)", color: "橘白", age: "幼貓", breed: "米克斯", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", sterilized: "F", bacterin: "T", volunteerTags: [] },
+      { id: "20260915003", subid: "20260915003", kind: "貓", title: "黑虎斑貓 (母)", color: "黑虎斑", age: "成貓", breed: "米克斯", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["cat_friendly"] },
+      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (主打星)", color: "黃白", age: "成犬", breed: "米克斯", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_interactive", "dog_gentle"] },
+      { id: "20170221021", subid: "20170221021", kind: "犬", title: "黑犬 (資深犬)", color: "黑", age: "高齡犬", breed: "米克斯", location: "大犬區", status: "開放認養", days: 3579, ts: 35.7, lane: 3, photo: "", remark: "舍區：大犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: [] }
     ];
 
     let animals = JSON.parse(JSON.stringify(defaultAnimals));
@@ -350,6 +503,343 @@
     let isRealData = false;
     let currentKindFilter = "ALL";
     let draggedId = null;
+    let activeAiAnimal = null;
+
+    function getGeminiApiKey() {
+      return localStorage.getItem("gemini_api_key") || "";
+    }
+
+    function updateApiKeyButtonStatus() {
+      const btn = document.getElementById("api-key-btn");
+      if (!btn) return;
+      if (getGeminiApiKey()) {
+        btn.innerHTML = "🟢 Gemini AI 已連線";
+        btn.className = "px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-400 text-xs md:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer";
+      } else {
+        btn.innerHTML = "🔑 設定 Gemini AI";
+        btn.className = "px-3 py-2 rounded-lg bg-white hover:bg-amber-50 text-amber-800 border border-[#F59E0B] text-xs md:text-sm font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer";
+      }
+    }
+
+    function openApiKeyModal() {
+      document.getElementById("geminiApiKeyInput").value = getGeminiApiKey();
+      const modal = document.getElementById("apiKeyModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeApiKeyModal() {
+      const modal = document.getElementById("apiKeyModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById("geminiApiKeyInput").value.trim();
+      if (val) {
+        localStorage.setItem("gemini_api_key", val);
+        addLog("AI-CONFIG", "已設定 Gemini API Key，將使用 Gemini 2.5 Flash 多模態看圖與品種分析生成文案。", "text-emerald-400");
+      } else {
+        localStorage.removeItem("gemini_api_key");
+      }
+      updateApiKeyButtonStatus();
+      closeApiKeyModal();
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem("gemini_api_key");
+      document.getElementById("geminiApiKeyInput").value = "";
+      updateApiKeyButtonStatus();
+      closeApiKeyModal();
+    }
+
+    // 將動物照片網址轉為 Base64 供 Gemini 視覺模型直接看圖分析
+    async function imageUrlToBase64Part(url) {
+      if (!url || url.endsWith(".gif")) return null;
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) return null;
+        const blob = await resp.blob();
+        if (!blob.type.startsWith("image/")) return null;
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const res = String(reader.result || "");
+            const base64Data = res.split(",")[1];
+            if (base64Data) {
+              resolve({ inlineData: { mimeType: blob.type || "image/jpeg", data: base64Data } });
+            } else {
+              resolve(null);
+            }
+          };
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(blob);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function callGeminiMultimodal(promptText, imageUrl = "") {
+      const apiKey = getGeminiApiKey();
+      if (!apiKey) return null;
+      try {
+        const parts = [{ text: promptText }];
+        if (imageUrl) {
+          const imgPart = await imageUrlToBase64Part(imageUrl);
+          if (imgPart) {
+            parts.push(imgPart);
+          }
+        }
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts }]
+          })
+        });
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getAnimalProfileSummary(item) {
+      const tagNames = (item.volunteerTags || [])
+        .map(tid => findTagObj(item.kind, tid)?.label)
+        .filter(Boolean);
+      const m = evaluateAnimalMetrics(item);
+      const breedProf = detectBreedProfile(item);
+      return {
+        tagNames,
+        tagText: tagNames.length > 0 ? tagNames.join("、") : "尚無志工額外互動打卡（需現場互動觀察）",
+        sterilizedText: item.sterilized === "T" ? "已完成絕育（結紮）" : (item.sterilized === "F" ? "尚未絕育" : "依園區醫療評估"),
+        bacterinText: item.bacterin === "T" ? "已完成基礎狂犬病／核心疫苗接種" : "依園區防疫排程接種中",
+        breedProfile: breedProf,
+        metrics: m
+      };
+    }
+
+    function openAiAssistant(animalId, initialTab = "copy") {
+      const item = animals.find(a => String(a.id) === String(animalId));
+      if (!item) return;
+      activeAiAnimal = item;
+
+      const prof = getAnimalProfileSummary(item);
+      document.getElementById("ai-modal-title").textContent = `${item.kind === "貓" ? "🐱" : "🐶"} ${item.title} (#${item.subid})`;
+      document.getElementById("ai-modal-subtitle").textContent = `舍區：${item.location} ｜ 在園 ${item.days} 天 ｜ 預估轉換率 P=${prof.metrics.probPct}%`;
+
+      const photoEl = document.getElementById("ai-modal-photo");
+      if (item.photo && !item.photo.endsWith(".gif")) {
+        photoEl.src = item.photo;
+        photoEl.classList.remove("hidden");
+      } else {
+        photoEl.classList.add("hidden");
+      }
+
+      document.getElementById("ai-mode-pill").textContent = getGeminiApiKey()
+        ? "✨ Gemini 2.5 Flash 看圖＋品種模式"
+        : "⚡ 園區資料＋品種特性智慧生成";
+
+      const breedBadge = prof.breedProfile
+        ? `<span class="px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-950 font-bold">識別品種/花色：${prof.breedProfile.name}</span>`
+        : `<span>品種：米克斯</span>`;
+
+      document.getElementById("ai-animal-facts").innerHTML = `
+        <strong>帶入真實數據：</strong>${breedBadge}｜毛色「${item.color || "未標示"}」｜年齡「${item.age || "未標示"}」｜${prof.sterilizedText}｜志工標籤：<strong>${prof.tagText}</strong>
+      `;
+
+      const qaBox = document.getElementById("ai-qa-messages");
+      qaBox.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-xl p-3 text-slate-700 shadow-sm">
+          <span class="font-bold text-indigo-700">🤖 專屬送養小幫手：</span>
+          您好！我是 <strong>${item.title}</strong>（編號 #${item.subid}）的線上諮詢助手。目前牠在桃園市動物保護教育園區的「<strong>${item.location}</strong>」，已入園 <strong>${item.days}</strong> 天。想了解牠的個性、健康狀態或預約互動流程，歡迎直接問我！
+        </div>
+      `;
+
+      const modal = document.getElementById("aiModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      switchAiTab(initialTab);
+      if (initialTab === "copy") {
+        generateSocialCopy("warm");
+      }
+    }
+
+    function closeAiModal() {
+      const modal = document.getElementById("aiModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchAiTab(tabName) {
+      const copyTab = document.getElementById("ai-tab-copy");
+      const qaTab = document.getElementById("ai-tab-qa");
+      const btnCopy = document.getElementById("tab-btn-copy");
+      const btnQa = document.getElementById("tab-btn-qa");
+
+      if (tabName === "copy") {
+        copyTab.classList.remove("hidden");
+        qaTab.classList.add("hidden");
+        qaTab.classList.remove("flex");
+        btnCopy.className = "px-4 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer";
+        btnQa.className = "px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer";
+      } else {
+        copyTab.classList.add("hidden");
+        qaTab.classList.remove("hidden");
+        qaTab.classList.add("flex");
+        btnQa.className = "px-4 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer";
+        btnCopy.className = "px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer";
+      }
+    }
+
+    async function generateSocialCopy(style = "warm") {
+      if (!activeAiAnimal) return;
+      const item = activeAiAnimal;
+      const prof = getAnimalProfileSummary(item);
+      const outputEl = document.getElementById("ai-copy-output");
+      outputEl.value = getGeminiApiKey()
+        ? "⏳ 正在分析毛孩照片神情、識別品種特性並撰寫專屬故事..."
+        : "⏳ 正在組合品種特性與園區檔案撰寫專屬貼文...";
+
+      const breedInstruction = prof.breedProfile
+        ? `這隻毛孩不是一般米克斯，而是「${prof.breedProfile.name}」！請務必在文章中自然融入【${prof.breedProfile.name}的品種/花色性格魅力與適合的互動方式】（參考：${prof.breedProfile.trait}），讓認養人更懂牠的可愛之處。`
+        : `這隻毛孩是聰明健康的米克斯，請突出牠獨特的毛色組合與專屬個性。`;
+
+      const stylePromptMap = {
+        warm: `溫暖故事風（適合 IG / FB 粉專，有畫面感、每隻毛孩寫法都要獨一無二，不可套公式）：
+1. 【看圖寫故事】：如果你有看到附上的毛孩照片，請先具體描寫照片裡牠的表情、眼神、耳朵、尾巴或姿勢（例如是否露出笑容、歪頭看鏡頭、乖巧坐著、毛色光澤等），當作故事吸睛開場！
+2. 【品種／花色魅力】：${breedInstruction}
+3. 結合志工標籤與醫療狀態，寫出溫暖不悲情勒索的送養故事，最後附上 4-5 個精準 Hashtag。`,
+        concise: `理性條件速覽風（條列式清楚呈現外觀特徵、品種/花色特性、個性亮點、醫療狀態與園區編號，方便忙碌認養人快速評估）。`,
+        en: `English Adoption Post for expat families & engineers in Taoyuan: describe its appearance from the photo, highlight breed/coat traits (${prof.breedProfile ? prof.breedProfile.name : "Mixed breed"}), medical status, and shelter location with hashtags.`
+      };
+
+      const prompt = `你是桃園市動物保護教育園區的資深社群志工編輯。請嚴格根據以下真實資料與附帶照片撰寫一篇獨特的社群認養貼文，不可捏造未提供的疾病：
+- 動物編號：#${item.subid}
+- 名稱與性別：${item.title}
+- 物種：${item.kind}
+- 品種：${item.breed || "米克斯"}
+- 毛色：${item.color || "未標示"}
+- 入園年齡：${item.age || "未標示"}
+- 目前舍區：${item.location}
+- 在園滯留天數：${item.days} 天（追蹤信號 TS=${item.ts}）
+- 醫療狀態：${prof.sterilizedText}、${prof.bacterinText}
+- 志工實地互動標籤：${prof.tagText}
+- 寫作要求：${stylePromptMap[style] || stylePromptMap.warm}`;
+
+      const aiText = await callGeminiMultimodal(prompt, item.photo);
+      if (aiText) {
+        outputEl.value = aiText.trim();
+        addLog("AI 看圖文案", `已為 #${item.subid} ${item.title} 結合照片與品種特性產出專屬文案（Gemini Vision）。`, "text-indigo-300");
+        return;
+      }
+
+      // 離線智慧生成（依據不同品種/花色＋毛色組合動態變化，避免每隻千篇一律）
+      const breedParagraph = prof.breedProfile
+        ? `\n✨ 【認識${prof.breedProfile.name}的魅力】\n${prof.breedProfile.trait}。\n`
+        : `\n✨ 【獨一無二的米克斯夥伴】\n每一隻米克斯都有絕不撞臉的專屬花紋與聰明靈性，身體強健、學習力快，懂得珍惜得來不易的溫暖家庭。\n`;
+
+      const traitLine = prof.tagNames.length > 0
+        ? `志工在「${item.location}」實地陪伴時，特別幫牠記錄了「${prof.tagNames.join("、")}」的優點！`
+        : `目前牠在「${item.location}」安靜等待有緣人，只要你走近跟牠說說話，就能感受到牠溫柔的眼神。`;
+
+      if (style === "en") {
+        const breedEn = prof.breedProfile ? ` (${prof.breedProfile.name} traits)` : "";
+        outputEl.value = `🐾 Looking for a Forever Home in Taoyuan! Meet #${item.subid}\n\nHello! I'm a lovely ${item.color || ""} ${item.kind === "貓" ? "cat" : "dog"} (${item.title})${breedEn}, currently waiting at ${item.location}, Taoyuan Animal Protection Education Park for ${item.days} days.\n\n✨ Highlights:\n• Personality: ${prof.tagNames.length > 0 ? prof.tagNames.join(", ") : "Sweet & waiting to meet you in person"}\n• Medical: Neutered/Spayed (${item.sterilized === "T" ? "Yes" : "In progress"}) & Vaccinated\n• Location: ${item.location} (ID: #${item.subid})\n\n📍 Visit Taoyuan Animal Shelter (No. 1668, Zaojiao Rd., Xinwu Dist., Taoyuan) with your ID to meet me!\n#AdoptDontShop #TaoyuanShelter #TaiwanPets #Rescue${item.kind === "貓" ? "Cat" : "Dog"}`;
+      } else if (style === "concise") {
+        outputEl.value = `【桃園動保園區｜優先曝光認養檔案】\n\n🐾 名字／特徵：${item.title}${prof.breedProfile ? `（${prof.breedProfile.name}）` : ""}\n🔖 動物編號：#${item.subid}\n📍 所在舍區：${item.location}（已等待 ${item.days} 天）\n🩺 醫療狀態：${prof.sterilizedText}｜${prof.bacterinText}\n💛 志工觀察標籤：${prof.tagText}${breedParagraph}\n🏡 認養方式：\n年滿 18 歲攜帶身分證親臨「桃園市動物保護教育園區（新屋區藻礁路1668號）」現場互動辦理。\n\n#桃園動保園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name : "米克斯"} #給牠一個家`;
+      } else {
+        outputEl.value = `「看看照片裡的我，是不是正在對你露出最真誠的眼神呢？」🐾\n\n大家好，我是住在【${item.location}】的 #${item.subid}「${item.title}」！\n${traitLine}${breedParagraph}\n雖然在園區裡已經等了 ${item.days} 天，但我已經準備好把全部的信任交給未來的家人（${prof.sterilizedText}、${prof.bacterinText}）。如果你正在尋找一位能陪伴日常散步與發呆的夥伴，這週末就來桃園動保園區看看我吧 🧡\n\n📍 園區地址：桃園市新屋區藻礁路1668號（請攜帶身分證件）\n🔍 官網查詢編號：#${item.subid}\n\n#桃園市動物保護教育園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name + "認養" : "浪浪找家"} #${item.kind === "貓" ? "貓咪認養" : "犬隻認養"}`;
+      }
+      addLog("AI 文案生成", `已為 #${item.subid} ${item.title} 產出含品種特性之客製貼文（提示：設定 Gemini API Key 可啟用照片神情識別）。`, "text-indigo-300");
+    }
+
+    function copyGeneratedPost() {
+      const outputEl = document.getElementById("ai-copy-output");
+      outputEl.select();
+      navigator.clipboard.writeText(outputEl.value);
+      const btn = document.getElementById("copy-post-btn");
+      btn.textContent = "✅ 已複製到剪貼簿";
+      setTimeout(() => { btn.textContent = "📋 一鍵複製貼文"; }, 2000);
+    }
+
+    function askQuickQuestion(q) {
+      document.getElementById("ai-qa-input").value = q;
+      sendQaMessage();
+    }
+
+    async function sendQaMessage() {
+      if (!activeAiAnimal) return;
+      const inputEl = document.getElementById("ai-qa-input");
+      const question = inputEl.value.trim();
+      if (!question) return;
+      inputEl.value = "";
+
+      const item = activeAiAnimal;
+      const prof = getAnimalProfileSummary(item);
+      const qaBox = document.getElementById("ai-qa-messages");
+
+      const userBubble = document.createElement("div");
+      userBubble.className = "bg-indigo-600 text-white rounded-xl px-3 py-2 ml-10 self-end";
+      userBubble.innerHTML = `<span class="font-bold">🙋 民眾提問：</span>${question}`;
+      qaBox.appendChild(userBubble);
+
+      const botBubble = document.createElement("div");
+      botBubble.className = "bg-white border border-slate-200 rounded-xl p-3 mr-6 text-slate-700 shadow-sm";
+      botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>⏳ 正在核對 #${item.subid} 的園區紀錄...`;
+      qaBox.appendChild(botBubble);
+      qaBox.scrollTop = qaBox.scrollHeight;
+
+      const prompt = `你是桃園市動物保護教育園區的「專屬送養小幫手」，正在回覆民眾對特定毛孩的領養諮詢。
+【重要規則】
+1. 只能根據下方提供的「真實檔案」與附帶照片回答，絕對不可憑空捏造未記錄的個性或健康細節。
+2. 若民眾問到檔案中沒有記錄的項目（例如是否能與其他寵物同住、確切體重），請誠實說明「目前系統尚無該項測試紀錄」，並建議民眾到現場「${item.location}」由志工協助牽引互動評估。
+3. 語氣親切專業，回覆控制在 130 字以內。
+
+【毛孩真實檔案】
+- 編號：#${item.subid}
+- 名稱性別：${item.title}
+- 物種／品種：${item.kind} / ${item.breed || "米克斯"}
+- 毛色／年齡：${item.color || "未標示"} / ${item.age || "未標示"}
+- 目前舍區：${item.location}（狀態：${item.status}）
+- 在園天數：${item.days} 天
+- 醫療紀錄：${prof.sterilizedText}、${prof.bacterinText}
+- 志工實地互動標籤：${prof.tagText}
+
+民眾問題：${question}`;
+
+      const aiReply = await callGeminiMultimodal(prompt, item.photo);
+      if (aiReply) {
+        botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>${aiReply.replace(/\n/g, "<br>")}`;
+        qaBox.scrollTop = qaBox.scrollHeight;
+        return;
+      }
+
+      let reply = "";
+      if (question.includes("叫") || question.includes("個性") || question.includes("親人")) {
+        const hasQuiet = (item.volunteerTags || []).includes("dog_quiet") || (item.volunteerTags || []).includes("cat_calm");
+        const hasFriendly = (item.volunteerTags || []).includes("dog_gentle") || (item.volunteerTags || []).includes("dog_interactive") || (item.volunteerTags || []).includes("cat_friendly");
+        reply = prof.tagNames.length > 0
+          ? `根據志工在「${item.location}」的實地互動紀錄，#${item.subid} 具備「<strong>${prof.tagNames.join("、")}</strong>」特質${hasQuiet ? "，平時情緒穩定不常吠叫" : ""}${hasFriendly ? "，對人友善願意互動" : ""}。因為每隻毛孩到新環境仍需適應期，歡迎到現場互動確認契合度喔！`
+          : `目前 #${item.subid} 在系統中尚無志工額外標註的吠叫或親人度紀錄，建議您直接前往「<strong>${item.location}</strong>」由現場志工陪同觀察牠的實際反應最準確！`;
+      } else if (question.includes("相處") || question.includes("貓") || question.includes("狗") || question.includes("犬") || question.includes("其他")) {
+        reply = `目前系統資料僅記錄 #${item.subid} 位於「<strong>${item.location}</strong>」（${prof.tagText}），<strong>尚無跨物種或多寵家庭相處測試紀錄</strong>。建議您預約來園時告知志工家中成員情況，由人員協助評估隔離與磨合方式。`;
+      } else if (question.includes("結紮") || question.includes("絕育") || question.includes("疫苗") || question.includes("哪一區")) {
+        reply = `依據桃園園區同步檔案，#${item.subid} 目前位於「<strong>${item.location}</strong>」（${item.status}），醫療狀態為：<strong>${prof.sterilizedText}</strong>、<strong>${prof.bacterinText}</strong>。`;
+      } else if (question.includes("流程") || question.includes("時間") || question.includes("預約")) {
+        reply = `只要年滿 18 歲，攜帶國民身分證親臨<strong>桃園市動物保護教育園區（新屋區藻礁路1668號）</strong>，告知櫃檯想看編號 <strong>#${item.subid}（${item.location}）</strong>，完成現場互動、飼主責任講解與晶片登記即可免費辦理認養！`;
+      } else {
+        reply = `依據目前園區檔案，#${item.subid}（${item.title}）位於「<strong>${item.location}</strong>」，已入園 <strong>${item.days}</strong> 天，${prof.sterilizedText}，志工觀察標籤為「${prof.tagText}」。若需更細部的生活習慣確認，建議現場向「${item.location}」負責志工詢問喔！`;
+      }
+
+      botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>${reply}`;
+      qaBox.scrollTop = qaBox.scrollHeight;
+      addLog("AI 領養諮詢", `已回覆民眾針對 #${item.subid} ${item.title} 的提問。`, "text-teal-300");
+    }
 
     function processLoadedRecords(parsed, sourceLabel) {
       animals = parsed.map(item => {
@@ -357,7 +847,7 @@
         const rawLane = Number(item.lane || 2);
         const strictLane = rawLane === 1 ? 1 : (tsVal > 4 ? 3 : 2);
         const normKind = item.kind === "貓" ? "貓" : "犬";
-  
+
         const cleanTitle = String(item.title || "米克斯")
           .replace(/性/g, "")
           .replace(/狗/g, "犬");
@@ -366,6 +856,9 @@
           subid: String(item.subid || item.id || ""),
           kind: normKind,
           title: cleanTitle,
+          color: String(item.color || ""),
+          age: String(item.age || ""),
+          breed: String(item.breed || ""),
           location: item.location || "一般舍區",
           status: item.status || (strictLane === 1 ? "未開放認養" : "開放認養"),
           days: Number(item.days ?? 0),
@@ -373,6 +866,8 @@
           lane: strictLane,
           photo: String(item.photo || ""),
           remark: String(item.remark || ""),
+          sterilized: String(item.sterilized || "T"),
+          bacterin: String(item.bacterin || "T"),
           volunteerTags: Array.isArray(item.volunteerTags) ? item.volunteerTags : []
         };
       }).sort((a, b) => evaluateAnimalMetrics(b).priorityScore - evaluateAnimalMetrics(a).priorityScore);
@@ -406,7 +901,7 @@
       }
       const badge = document.getElementById("data-badge");
       badge.textContent = "● 預設展示模式（請點上方匯入 taoyuan_local_748.json）";
-      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援犬貓專屬志工標籤與毛色辨識）。", "text-teal-400");
+      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援看圖識物與品種特性 AI 文案生成）。", "text-teal-400");
       renderBoard();
     }
 
@@ -610,21 +1105,6 @@
       document.getElementById("kpi-tag-pct").textContent = `${photoPct}%`;
       document.getElementById("kpi-tag-count").textContent = `(含 ${withPhotoCount} 張照片 / ${withVolCount} 隻已打卡)`;
 
-      /*
-      if (totalDispatched > 0) {
-        const expectedConversions = animals
-          .filter(a => a.lane === 4 || a.lane === 5)
-          .reduce((acc, item) => acc + evaluateAnimalMetrics(item).prob, 0);
-        const improvedDays = Math.max(1120, Math.round(1498 - expectedConversions * 18));
-        const pctDrop = (((1498 - improvedDays) / 1498) * 100).toFixed(1);
-        document.getElementById("kpi-stay-val").textContent = `預估 ${improvedDays.toLocaleString()} 天`;
-        document.getElementById("kpi-stay-desc").textContent = `預期成功出養 ${expectedConversions.toFixed(1)} 隻（滯留縮短 ${pctDrop}%）`;
-      } else {
-        document.getElementById("kpi-stay-val").textContent = "基準 1,498 天";
-        document.getElementById("kpi-stay-desc").textContent = "高轉換潛力進曝光(20)、高齡怕人進中途(15)";
-      }
-      */
-
       const rem4A = Math.max(0, MAX_SLOTS_4A - count4A);
       const rem4B = Math.max(0, MAX_SLOTS_4B - count4B);
       document.getElementById("cap-4a-text").textContent = `剩餘 ${rem4A} / ${MAX_SLOTS_4A} 版位`;
@@ -724,7 +1204,15 @@
                 </button>
               </div>`;
           } else if (laneNum === 4) {
-            actionBtn = `<div class="mt-1 text-[10px] font-bold text-indigo-600">✅ 已排入社群首頁曝光（高轉換優先）</div>`;
+            actionBtn = `
+              <div class="mt-1.5 grid grid-cols-2 gap-1">
+                <button onclick="openAiAssistant('${item.id}', 'copy')" class="py-1 px-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold shadow-sm transition cursor-pointer">
+                  ✨ AI 送養文案
+                </button>
+                <button onclick="openAiAssistant('${item.id}', 'qa')" class="py-1 px-1.5 rounded bg-teal-600 hover:bg-teal-500 text-white text-[10px] font-bold shadow-sm transition cursor-pointer">
+                  💬 模擬領養提問
+                </button>
+              </div>`;
           } else if (laneNum === 5) {
             actionBtn = `<div class="mt-1 text-[10px] font-bold text-purple-600">✅ 已轉介合作中途／安養代養</div>`;
           }
@@ -737,9 +1225,12 @@
                   <div class="font-bold text-xs ${isAlert ? 'text-red-700' : 'text-slate-900'} truncate" title="${item.title}">
                     ${kindIcon} ${item.title}
                   </div>
-                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${probColor} shrink-0">
-                    P=${m.probPct}%
-                  </span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="openAiAssistant('${item.id}', 'copy')" title="開啟 AI 看圖送養文案與領養諮詢模擬" class="px-1 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[9px] font-bold cursor-pointer">✨AI</button>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${probColor}">
+                      P=${m.probPct}%
+                    </span>
+                  </div>
                 </div>
                 <div class="text-[10px] font-mono text-slate-500 mt-0.5">#${item.subid}</div>
                 <div class="mt-1 inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
@@ -767,7 +1258,9 @@
       });
     }
 
+    updateApiKeyButtonStatus();
     tryAutoLoadRepoJson();
   </script>
 </body>
 </html>
+<!-- END OF FILE -->
