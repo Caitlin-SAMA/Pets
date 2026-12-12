@@ -554,23 +554,21 @@
     }
 
     // 將動物照片網址轉為 Base64 供 Gemini 視覺模型直接看圖分析
+  // 透過安全代理將官網圖片轉為 Base64 供 Gemini 視覺看圖
     async function imageUrlToBase64Part(url) {
       if (!url || url.endsWith(".gif")) return null;
+      const cleanUrl = url.replace(/^https?:\/\//, "");
+      const proxyUrl = `https://images.weserv.nl/?url=${encodeURIComponent(cleanUrl)}&w=512&output=jpg`;
       try {
-        const resp = await fetch(url);
+        const resp = await fetch(proxyUrl);
         if (!resp.ok) return null;
         const blob = await resp.blob();
         if (!blob.type.startsWith("image/")) return null;
         return await new Promise((resolve) => {
           const reader = new FileReader();
           reader.onloadend = () => {
-            const res = String(reader.result || "");
-            const base64Data = res.split(",")[1];
-            if (base64Data) {
-              resolve({ inlineData: { mimeType: blob.type || "image/jpeg", data: base64Data } });
-            } else {
-              resolve(null);
-            }
+            const base64Data = String(reader.result || "").split(",")[1];
+            resolve(base64Data ? { inlineData: { mimeType: "image/jpeg", data: base64Data } } : null);
           };
           reader.onerror = () => resolve(null);
           reader.readAsDataURL(blob);
@@ -583,27 +581,42 @@
     async function callGeminiMultimodal(promptText, imageUrl = "") {
       const apiKey = getGeminiApiKey();
       if (!apiKey) return null;
-      try {
-        const parts = [{ text: promptText }];
-        if (imageUrl) {
-          const imgPart = await imageUrlToBase64Part(imageUrl);
-          if (imgPart) {
-            parts.push(imgPart);
-          }
+
+      const parts = [{ text: promptText }];
+      let hasVisionImage = false;
+      if (imageUrl) {
+        const imgPart = await imageUrlToBase64Part(imageUrl);
+        if (imgPart) {
+          parts.push(imgPart);
+          hasVisionImage = true;
         }
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts }]
-          })
-        });
-        if (!resp.ok) return null;
-        const data = await resp.json();
-        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
-      } catch (e) {
-        return null;
       }
+
+      const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      let lastError = "";
+      
+      for (const modelName of models) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts }] })
+          });
+          const data = await resp.json();
+          if (resp.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+            return {
+              text: data.candidates[0].content.parts[0].text,
+              usedVision: hasVisionImage,
+              model: modelName
+            };
+          }
+          lastError = data?.error?.message || `HTTP ${resp.status}`;
+        } catch (e) {
+          lastError = e.message;
+        }
+      }
+      addLog("GEMINI 錯誤", `API 呼叫失敗（${lastError}），已自動切換為離線備援文案。`, "text-red-400");
+      return null;
     }
 
     function getAnimalProfileSummary(item) {
@@ -731,10 +744,11 @@
 - 志工實地互動標籤：${prof.tagText}
 - 寫作要求：${stylePromptMap[style] || stylePromptMap.warm}`;
 
-      const aiText = await callGeminiMultimodal(prompt, item.photo);
-      if (aiText) {
-        outputEl.value = aiText.trim();
-        addLog("AI 看圖文案", `已為 #${item.subid} ${item.title} 結合照片與品種特性產出專屬文案（Gemini Vision）。`, "text-indigo-300");
+     const aiRes = await callGeminiMultimodal(prompt, item.photo);
+      if (aiRes && aiRes.text) {
+        outputEl.value = aiRes.text.trim();
+        const modeTag = aiRes.usedVision ? "👁️ 已看圖識物" : "📝 純文字資料";
+        addLog("AI 看圖文案", `已為 #${item.subid} ${item.title} 產出專屬文案（${modeTag}｜${aiRes.model}）。`, "text-indigo-300");
         return;
       }
 
@@ -812,13 +826,12 @@
 
 民眾問題：${question}`;
 
-      const aiReply = await callGeminiMultimodal(prompt, item.photo);
-      if (aiReply) {
-        botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>${aiReply.replace(/\n/g, "<br>")}`;
+      const aiReplyRes = await callGeminiMultimodal(prompt, item.photo);
+      if (aiReplyRes && aiReplyRes.text) {
+        botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>${aiReplyRes.text.replace(/\n/g, "<br>")}`;
         qaBox.scrollTop = qaBox.scrollHeight;
         return;
       }
-
       let reply = "";
       if (question.includes("叫") || question.includes("個性") || question.includes("親人")) {
         const hasQuiet = (item.volunteerTags || []).includes("dog_quiet") || (item.volunteerTags || []).includes("cat_calm");
