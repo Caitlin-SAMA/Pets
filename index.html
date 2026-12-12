@@ -198,8 +198,8 @@
           <div class="flex items-center gap-1.5">
             <span class="text-sm">🚀</span>
             <div>
-              <h2 class="font-bold text-xs md:text-sm text-indigo-950">4A. 社群優先曝光</h2>
-              <p class="text-[10px] text-indigo-700">高 TS × 高轉換潛力股</p>
+              <h2 class="font-bold text-xs md:text-sm text-indigo-950">4A. 社群黃金曝光</h2>
+              <p class="text-[10px] text-indigo-700">在園推播中（尚未離園）</p>
             </div>
           </div>
           <span id="count-lane-4" class="px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-200 text-indigo-900">0 / 20</span>
@@ -207,15 +207,15 @@
         <div id="lane-4" class="p-2.5 space-y-2.5 overflow-y-auto flex-1 kanban-scroll"></div>
       </div>
 
-      <!-- Column 5: Channel B - Foster / Sanctuary Care (Max 15) -->
+      <!-- Column 5: Channel B - Foster Socialization & Transition (Max 15) -->
       <div class="bg-purple-50/60 rounded-xl border-2 border-dashed border-purple-400 shadow-sm flex flex-col h-[560px] transition"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 5)">
         <div class="px-3.5 py-2.5 bg-purple-100 border-b border-purple-200 rounded-t-xl flex justify-between items-center">
           <div class="flex items-center gap-1.5">
             <span class="text-sm">🏡</span>
             <div>
-              <h2 class="font-bold text-xs md:text-sm text-purple-950">4B. 合作中途／安養</h2>
-              <p class="text-[10px] text-purple-700">高 TS × 高齡／怕人分流</p>
+              <h2 class="font-bold text-xs md:text-sm text-purple-950">4B. 合作中途社會化</h2>
+              <p class="text-[10px] text-purple-700">離園轉介減敏（釋放籠位）</p>
             </div>
           </div>
           <span id="count-lane-5" class="px-2 py-0.5 text-xs font-bold rounded-full bg-purple-200 text-purple-900">0 / 15</span>
@@ -228,42 +228,42 @@
     <!-- Bottom Panel: Dual Constraints & Live Log -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <!-- Constraints (5 cols) -->
-      <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-slate-200 shadow-sm space-y-3">
+      <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-b-4 border-[#F59E0B] shadow-sm space-y-3">
         <div class="flex justify-between items-center">
           <h3 class="font-bold text-sm text-slate-900">📊 雙通道資源限制式 (Dual-Channel OR Constraints)</h3>
-          <span class="text-xs px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold border border-teal-200">避免曝光浪費</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold border border-teal-200">最大化出養周轉</span>
         </div>
 
         <div>
           <div class="flex justify-between text-xs mb-1">
-            <span class="font-medium text-indigo-900">🚀 通道 A｜社群首頁優先曝光版位（注意力稀缺）</span>
+            <span class="font-medium text-indigo-900">🚀 通道 A｜社群首頁黃金曝光版位（珍貴注意力資源）</span>
             <span id="cap-4a-text" class="font-bold text-indigo-700">剩餘 20 / 20 版位</span>
           </div>
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
             <div id="cap-4a-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：TS &gt; 4 且認養轉換潛力 P(Adoption) ≥ 50%（搭配官網清晰生活照推播）</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：優先鎖定幼貓犬或滯留 ≤ 500 天且轉換潛力 P ≥ 55%（毛孩仍在園，不預扣 TS）</p>
         </div>
 
         <div>
           <div class="flex justify-between text-xs mb-1">
-            <span class="font-medium text-purple-900">🏡 通道 B｜合作中途與企業安養代養名額（空間稀缺）</span>
-            <span id="cap-4b-text" class="font-bold text-purple-700">剩餘 15 / 15 床位</span>
+            <span class="font-medium text-purple-900">🏡 通道 B｜合作中途之家名額（居家社會化與性格觀察）</span>
+            <span id="cap-4b-text" class="font-bold text-purple-700">剩餘 15 / 15 名額</span>
           </div>
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
             <div id="cap-4b-bar" class="h-full bg-purple-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：TS &gt; 4 但屬高齡、怕人或低轉換率個體（不浪費社群版位，直接轉介照護）</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：滯留逾 500 天或較怕生個體，實際轉介中途家庭減敏（釋放園區籠位並緩解 TS）</p>
         </div>
       </div>
 
-      <!-- Audit Log (7 cols) -->
-      <div class="lg:col-span-7 bg-slate-900 text-slate-200 rounded-xl p-4 border border-slate-800 shadow-sm flex flex-col">
+      <!-- Audit Log (7 cols) - White Card + Thick Bottom Orange Border + Warm Orange-White Feed -->
+      <div class="lg:col-span-7 bg-white rounded-xl p-4 border border-b-4 border-[#F59E0B] shadow-sm flex flex-col">
         <div class="flex justify-between items-center mb-2">
-          <h3 class="font-bold text-sm text-white">🖥️ 即時系統決策日誌 (Taoyuan Shelter Direct Feed)</h3>
-          <span class="text-[11px] font-mono text-teal-400">LIVE AUDIT TRAIL</span>
+          <h3 class="font-bold text-sm text-[#F59E0B]">🖥️ 即時系統決策日誌 (Taoyuan Shelter Direct Feed)</h3>
+          <span class="text-[11px] font-mono font-bold text-[#F59E0B] bg-[#FFF3E6] border border-[#F59E0B]/40 px-2 py-0.5 rounded">LIVE AUDIT TRAIL</span>
         </div>
-        <div id="audit-log" class="bg-slate-950/80 rounded-lg p-3 font-mono text-xs space-y-1.5 overflow-y-auto h-36 kanban-scroll border border-slate-800">
+        <div id="audit-log" class="bg-[#FFF3E6] rounded-lg p-3 font-mono text-xs text-[#D97706] space-y-1.5 overflow-y-auto h-36 kanban-scroll border border-[#F59E0B]/30">
         </div>
       </div>
     </section>
@@ -380,7 +380,7 @@
         <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        輸入 Google AI Studio 的 Gemini API Key 後，「AI 看圖＆品種客製文案」與「模擬領養人提問」將即時呼叫 <strong>Gemini 2.5 Flash 多模態模型</strong>（自動識別照片神情動作＋品種特性）。金鑰僅儲存在您的瀏覽器本機，不會上傳至 GitHub。
+        輸入 Google AI Studio 的 Gemini API Key 後，「AI 看圖＆品種客製文案」與「模擬領養人提問」將即時呼叫 <strong>Gemini Flash 多模態模型</strong>（自動識別照片神情動作＋品種特性）。金鑰僅儲存在您的瀏覽器本機，不會上傳至 GitHub。
       </p>
       <input type="password" id="geminiApiKeyInput" placeholder="貼上 AIzaSy 開頭的 API Key（留空則使用離線智慧引擎）"
         class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#F59E0B] font-mono" />
@@ -398,6 +398,7 @@
   <script>
     const MAX_SLOTS_4A = 20;
     const MAX_SLOTS_4B = 15;
+    const MAX_EXPOSURE_DAYS = 500; // 超過 500 天優先轉介中途家庭進行居家社會化過渡
 
     const VOLUNTEER_TAGS_BY_KIND = {
       "貓": [
@@ -416,7 +417,6 @@
       ]
     };
 
-    // 非米克斯品種／特殊花色特性資料庫（供離線模式與 Prompt 參考）
     const BREED_TRAIT_PROFILES = [
       { key: "柴", name: "柴犬", trait: "身為忠誠又愛乾淨的柴犬，牠有著招牌的捲捲尾巴與立耳，個性獨立帶點可愛的傲嬌，對認定的家人非常專一，每天規律出門散步就能讓牠露出療癒的「柴犬笑」" },
       { key: "貴賓", name: "貴賓犬", trait: "聰明伶俐的貴賓犬學習力極強、幾乎不掉毛，非常喜歡與人互動陪伴，適合重視居家整潔又希望毛孩能敏銳察覺情緒的家庭" },
@@ -461,9 +461,10 @@
       const photo = String(item.photo || "");
       const vTags = item.volunteerTags || [];
       const tagPool = getTagsForKind(item.kind);
+      const isYoung = title.includes("幼");
 
       let prob = item.kind === "貓" ? 0.50 : 0.36;
-      if (title.includes("幼")) prob += 0.20;
+      if (isYoung) prob += 0.20;
       if (title.includes("老") || item.days > 1800) prob -= 0.16;
       if (photo && !photo.endsWith(".gif")) prob += 0.08;
 
@@ -477,13 +478,17 @@
 
       prob = Math.max(0.08, Math.min(0.92, Number(prob.toFixed(2))));
 
-      const urgency = Math.max(0.5, Number(item.ts || 0));
-      const priorityScore = Number((urgency * prob).toFixed(2));
+      const cappedUrgency = Math.min(8.0, Math.max(0.5, Number(item.ts || 0)));
+      const youngBonus = isYoung ? 1.35 : 1.0;
+      const priorityScore = Number((cappedUrgency * prob * youngBonus).toFixed(2));
       const hasVolunteerRecord = vTags.length > 0;
-      const recommendedChannel = prob >= 0.50 ? "4A" : "4B";
+
+      const isGoldenExposure = isYoung || (Number(item.days || 0) <= MAX_EXPOSURE_DAYS && prob >= 0.55);
+      const recommendedChannel = isGoldenExposure ? "4A" : "4B";
 
       return {
         hasVolunteerRecord,
+        isYoung,
         prob,
         probPct: Math.round(prob * 100),
         priorityScore,
@@ -494,8 +499,8 @@
     const defaultAnimals = [
       { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白幼貓 (母)", color: "橘白", age: "幼貓", breed: "米克斯", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", sterilized: "F", bacterin: "T", volunteerTags: [] },
       { id: "20260915003", subid: "20260915003", kind: "貓", title: "黑虎斑貓 (母)", color: "黑虎斑", age: "成貓", breed: "米克斯", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["cat_friendly"] },
-      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (主打星)", color: "黃白", age: "成犬", breed: "米克斯", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_interactive", "dog_gentle"] },
-      { id: "20170221021", subid: "20170221021", kind: "犬", title: "黑犬 (資深犬)", color: "黑", age: "高齡犬", breed: "米克斯", location: "大犬區", status: "開放認養", days: 3579, ts: 35.7, lane: 3, photo: "", remark: "舍區：大犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: [] }
+      { id: "20250601008", subid: "20250601008", kind: "犬", title: "黃白幼犬 (公)", color: "黃白", age: "幼犬", breed: "米克斯", location: "幼犬區", status: "開放認養", days: 195, ts: 5.4, lane: 3, photo: "", remark: "舍區：幼犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_interactive", "dog_gentle"] },
+      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (資深犬)", color: "黃白", age: "成犬", breed: "米克斯", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_gentle"] }
     ];
 
     let animals = JSON.parse(JSON.stringify(defaultAnimals));
@@ -538,7 +543,7 @@
       const val = document.getElementById("geminiApiKeyInput").value.trim();
       if (val) {
         localStorage.setItem("gemini_api_key", val);
-        addLog("AI-CONFIG", "已設定 Gemini API Key，將使用 Gemini 2.5 Flash 多模態看圖與品種分析生成文案。", "text-emerald-400");
+        addLog("AI-CONFIG", "已設定 Gemini API Key，將使用 Gemini 多模態看圖與品種分析生成文案。");
       } else {
         localStorage.removeItem("gemini_api_key");
       }
@@ -553,8 +558,6 @@
       closeApiKeyModal();
     }
 
-    // 將動物照片網址轉為 Base64 供 Gemini 視覺模型直接看圖分析
-  // 透過安全代理將官網圖片轉為 Base64 供 Gemini 視覺看圖
     async function imageUrlToBase64Part(url) {
       if (!url || url.endsWith(".gif")) return null;
       const cleanUrl = url.replace(/^https?:\/\//, "");
@@ -614,7 +617,7 @@
           errorList.push(`${modelName}: ${e.message}`);
         }
       }
-      addLog("GEMINI 錯誤", `API 呼叫失敗（${errorList.join(" ｜ ")}），已自動切換為離線備援文案。`, "text-red-400");
+      addLog("GEMINI 錯誤", `API 呼叫失敗（${errorList.join(" ｜ ")}），已自動切換為離線備援文案。`);
       return null;
     }
 
@@ -652,7 +655,7 @@
       }
 
       document.getElementById("ai-mode-pill").textContent = getGeminiApiKey()
-        ? "✨ Gemini 2.5 Flash 看圖＋品種模式"
+        ? "✨ Gemini Flash 看圖＋品種模式"
         : "⚡ 園區資料＋品種特性智慧生成";
 
       const breedBadge = prof.breedProfile
@@ -743,15 +746,14 @@
 - 志工實地互動標籤：${prof.tagText}
 - 寫作要求：${stylePromptMap[style] || stylePromptMap.warm}`;
 
-     const aiRes = await callGeminiMultimodal(prompt, item.photo);
+      const aiRes = await callGeminiMultimodal(prompt, item.photo);
       if (aiRes && aiRes.text) {
         outputEl.value = aiRes.text.trim();
         const modeTag = aiRes.usedVision ? "👁️ 已看圖識物" : "📝 純文字資料";
-        addLog("AI 看圖文案", `已為 #${item.subid} ${item.title} 產出專屬文案（${modeTag}｜${aiRes.model}）。`, "text-indigo-300");
+        addLog("AI 看圖文案", `已為 #${item.subid} ${item.title} 產出專屬文案（${modeTag}｜${aiRes.model}）。`);
         return;
       }
 
-      // 離線智慧生成（依據不同品種/花色＋毛色組合動態變化，避免每隻千篇一律）
       const breedParagraph = prof.breedProfile
         ? `\n✨ 【認識${prof.breedProfile.name}的魅力】\n${prof.breedProfile.trait}。\n`
         : `\n✨ 【獨一無二的米克斯夥伴】\n每一隻米克斯都有絕不撞臉的專屬花紋與聰明靈性，身體強健、學習力快，懂得珍惜得來不易的溫暖家庭。\n`;
@@ -768,7 +770,7 @@
       } else {
         outputEl.value = `「看看照片裡的我，是不是正在對你露出最真誠的眼神呢？」🐾\n\n大家好，我是住在【${item.location}】的 #${item.subid}「${item.title}」！\n${traitLine}${breedParagraph}\n雖然在園區裡已經等了 ${item.days} 天，但我已經準備好把全部的信任交給未來的家人（${prof.sterilizedText}、${prof.bacterinText}）。如果你正在尋找一位能陪伴日常散步與發呆的夥伴，這週末就來桃園動保園區看看我吧 🧡\n\n📍 園區地址：桃園市新屋區藻礁路1668號（請攜帶身分證件）\n🔍 官網查詢編號：#${item.subid}\n\n#桃園市動物保護教育園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name + "認養" : "浪浪找家"} #${item.kind === "貓" ? "貓咪認養" : "犬隻認養"}`;
       }
-      addLog("AI 文案生成", `已為 #${item.subid} ${item.title} 產出含品種特性之客製貼文（提示：設定 Gemini API Key 可啟用照片神情識別）。`, "text-indigo-300");
+      addLog("AI 文案生成", `已為 #${item.subid} ${item.title} 產出含品種特性之客製貼文。`);
     }
 
     function copyGeneratedPost() {
@@ -831,6 +833,7 @@
         qaBox.scrollTop = qaBox.scrollHeight;
         return;
       }
+
       let reply = "";
       if (question.includes("叫") || question.includes("個性") || question.includes("親人")) {
         const hasQuiet = (item.volunteerTags || []).includes("dog_quiet") || (item.volunteerTags || []).includes("cat_calm");
@@ -850,7 +853,7 @@
 
       botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>${reply}`;
       qaBox.scrollTop = qaBox.scrollHeight;
-      addLog("AI 領養諮詢", `已回覆民眾針對 #${item.subid} ${item.title} 的提問。`, "text-teal-300");
+      addLog("AI 領養諮詢", `已回覆民眾針對 #${item.subid} ${item.title} 的提問。`);
     }
 
     function processLoadedRecords(parsed, sourceLabel) {
@@ -905,7 +908,7 @@
             const parsed = await resp.json();
             if (Array.isArray(parsed) && parsed.length > 0) {
               processLoadedRecords(parsed, c.label);
-              addLog("AUTO-SYNC", `已自動讀取「${c.label}」（共 ${parsed.length} 隻在園毛孩），含毛色幼齡標題、真實舍區與官網照片。`, "text-emerald-400");
+              addLog("AUTO-SYNC", `已自動讀取「${c.label}」（共 ${parsed.length} 隻在園毛孩），含毛色幼齡標題、真實舍區與官網照片。`);
               return;
             }
           }
@@ -913,7 +916,7 @@
       }
       const badge = document.getElementById("data-badge");
       badge.textContent = "● 預設展示模式（請點上方匯入 taoyuan_local_748.json）";
-      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援看圖識物與品種特性 AI 文案生成）。", "text-teal-400");
+      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援看圖識物與品種特性 AI 文案生成）。");
       renderBoard();
     }
 
@@ -929,7 +932,7 @@
             return;
           }
           processLoadedRecords(parsed, `桃園園區名錄 ${file.name}`);
-          addLog("SYSTEM", `已匯入 ${file.name}（共 ${parsed.length} 隻桃園在園毛孩），照片與舍區已載入。`, "text-emerald-400");
+          addLog("SYSTEM", `已匯入 ${file.name}（共 ${parsed.length} 隻桃園在園毛孩），照片與舍區已載入。`);
         } catch (err) {
           alert("讀取 JSON 失敗：" + err.message);
         }
@@ -947,7 +950,7 @@
       if (idx === -1) {
         item.volunteerTags.push(tagId);
         const m = evaluateAnimalMetrics(item);
-        addLog("志工打卡", `#${item.subid} ${item.title} (${item.location}) 新增「${tagObj ? tagObj.label : tagId}」→ 轉換率更新為 ${m.probPct}%，建議：${m.recommendedChannel === "4A" ? "🚀 社群曝光" : "🏡 合作中途"}`, "text-teal-300");
+        addLog("志工打卡", `#${item.subid} ${item.title} (${item.location}) 新增「${tagObj ? tagObj.label : tagId}」→ 轉換率更新為 ${m.probPct}%，建議：${m.recommendedChannel === "4A" ? "🚀 黃金曝光" : "🏡 合作中途社會化"}`);
       } else {
         item.volunteerTags.splice(idx, 1);
       }
@@ -1001,22 +1004,23 @@
         1: "未開放／檢疫在途",
         2: "一般開放認養",
         3: "長尾預警 (TS > 4)",
-        4: "4A. 社群優先曝光",
-        5: "4B. 合作中途／安養"
+        4: "4A. 社群黃金曝光",
+        5: "4B. 合作中途社會化"
       };
 
       if (targetLane === 4 && animals.filter(a => a.lane === 4).length >= MAX_SLOTS_4A) {
-        alert(`通道 4A（社群優先曝光）已達上限 ${MAX_SLOTS_4A} 版位！`);
+        alert(`通道 4A（社群黃金曝光）已達上限 ${MAX_SLOTS_4A} 版位！`);
         return;
       }
       if (targetLane === 5 && animals.filter(a => a.lane === 5).length >= MAX_SLOTS_4B) {
-        alert(`通道 4B（合作中途／安養）已達上限 ${MAX_SLOTS_4B} 床位！`);
+        alert(`通道 4B（合作中途社會化）已達上限 ${MAX_SLOTS_4B} 名額！`);
         return;
       }
 
       item.lane = targetLane;
       const m = evaluateAnimalMetrics(item);
-      addLog("人工調度", `#${item.subid} ${item.title} [${item.location}] (TS=${item.ts}, P=${m.probPct}%) 移至「${laneNames[targetLane]}」`, "text-sky-300");
+      const note = targetLane === 4 ? "（仍在園推播，TS 不預扣）" : (targetLane === 5 ? "（已離園轉介中途，釋放籠位並扣減 TS）" : "");
+      addLog("人工調度", `#${item.subid} ${item.title} [${item.location}] (在園${item.days}天, P=${m.probPct}%) 移至「${laneNames[targetLane]}」${note}`);
       renderBoard();
     }
 
@@ -1024,45 +1028,51 @@
       const rem4A = MAX_SLOTS_4A - animals.filter(a => a.lane === 4).length;
       const rem4B = MAX_SLOTS_4B - animals.filter(a => a.lane === 5).length;
 
-      const alertPool = animals.filter(a => a.lane === 3 && a.ts > 4);
-      if (alertPool.length === 0) {
-        addLog("INFO", "目前長尾預警欄無待分配之毛孩。", "text-slate-400");
-        return;
-      }
+      // 4A 社群黃金曝光：優先挑選幼齡，或滯留 <= 500 天且高轉換潛力 (P >= 55%) 之毛孩（仍在園推播，不扣 TS）
+      const pool4A = animals.filter(a => {
+        if (a.lane !== 2 && a.lane !== 3) return false;
+        const m = evaluateAnimalMetrics(a);
+        if (m.isYoung) return true;
+        return a.ts > 4 && a.days <= MAX_EXPOSURE_DAYS && m.prob >= 0.55;
+      });
 
-      const candidates4A = alertPool
-        .filter(a => evaluateAnimalMetrics(a).prob >= 0.50)
-        .sort((a, b) => evaluateAnimalMetrics(b).priorityScore - evaluateAnimalMetrics(a).priorityScore)
+      const candidates4A = pool4A
+        .sort((a, b) => {
+          const ma = evaluateAnimalMetrics(a);
+          const mb = evaluateAnimalMetrics(b);
+          if (ma.isYoung !== mb.isYoung) return mb.isYoung ? 1 : -1;
+          return mb.priorityScore - ma.priorityScore;
+        })
         .slice(0, Math.max(0, rem4A));
 
       candidates4A.forEach(c => { c.lane = 4; });
 
+      // 4B 合作中途社會化：挑選滯留過久（> 500 天）或較怕生（P < 55%）需居家環境減敏與觀察個性之長尾毛孩（實際離園轉介，釋放籠位並扣減 TS）
       const candidates4B = animals
         .filter(a => a.lane === 3 && a.ts > 4)
-        .sort((a, b) => b.ts - a.ts)
+        .sort((a, b) => b.days - a.days)
         .slice(0, Math.max(0, rem4B));
 
       candidates4B.forEach(c => { c.lane = 5; });
 
       addLog(
         "雙通道 OR 最佳化",
-        `已將 ${candidates4A.length} 隻高轉換潛力股排入「4A 社群曝光」（搭配官網清晰照），並將 ${candidates4B.length} 隻高齡/怕生毛孩轉介「4B 合作中途安養」！`,
-        "text-emerald-400"
+        `已將 ${candidates4A.length} 隻幼齡／500天內高轉換潛力股排入「4A 社群黃金曝光」（仍在園推播，TS 維持不變），並將 ${candidates4B.length} 隻高滯留毛孩轉介「4B 合作中途社會化」（實際釋放籠位並扣減 TS）！`
       );
       renderBoard();
     }
 
     function resetDemo() {
       animals = JSON.parse(JSON.stringify(initialSnapshot));
-      addLog("SYSTEM", "已重置所有看板與志工標籤狀態。", "text-slate-400");
+      addLog("SYSTEM", "已重置所有看板與志工標籤狀態。");
       renderBoard();
     }
 
-    function addLog(tag, msg, colorClass = "text-slate-300") {
+    function addLog(tag, msg) {
       const logBox = document.getElementById("audit-log");
       const ts = new Date().toTimeString().split(" ")[0];
       const line = document.createElement("div");
-      line.innerHTML = `<span class="text-slate-500">${ts}</span> <span class="font-bold ${colorClass}">[${tag}]</span> <span class="text-slate-200">${msg}</span>`;
+      line.innerHTML = `<span class="text-amber-600/80">${ts}</span> <span class="font-bold text-[#D97706]">[${tag}]</span> <span class="text-[#B45309] font-medium">${msg}</span>`;
       logBox.prepend(line);
     }
 
@@ -1073,12 +1083,13 @@
 
       const count4A = animals.filter(a => a.lane === 4).length;
       const count4B = animals.filter(a => a.lane === 5).length;
-      const totalDispatched = count4A + count4B;
+
+      // 只有 4B（實際轉介離園至合作中途）會釋放園區籠位並扣減 TS；4A 曝光仍在園內，不預扣 TS
       const totalCapacity = isRealData ? Math.max(780, animals.length + 40) : 780;
-      const totalInShelter = isRealData ? animals.filter(a => a.lane !== 4 && a.lane !== 5).length : (737 - totalDispatched);
+      const totalInShelter = isRealData ? animals.filter(a => a.lane !== 5).length : (737 - count4B);
 
       const baseTs = -4.3;
-      const newTs = Math.min(-1.1, Number((baseTs + count4A * 0.11 + count4B * 0.08).toFixed(1)));
+      const newTs = Math.min(-1.1, Number((baseTs + count4B * 0.12).toFixed(1)));
       const tsValEl = document.getElementById("kpi-ts-val");
       const tsStatusEl = document.getElementById("kpi-ts-status");
       const tsCardEl = document.getElementById("kpi-ts-card");
@@ -1090,13 +1101,13 @@
         tsStatusEl.textContent = "🔴 滯留預警";
         tsStatusEl.className = "text-base font-bold text-red-400";
         tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-red-500 shadow-sm";
-        tsDescEl.textContent = "突破 -4 警戒線（系統性庫存堆積，需啟動分流）";
+        tsDescEl.textContent = "突破 -4 警戒線（系統性庫存堆積，需啟動 4B 中途分流去化）";
       } else if (newTs < -2.5) {
         tsValEl.className = "text-3xl font-black text-amber-400";
         tsStatusEl.textContent = "🟡 觀察緩衝";
         tsStatusEl.className = "text-base font-bold text-amber-400";
         tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-amber-500 shadow-sm";
-        tsDescEl.textContent = "已脫離 -4 紅線警戒，雙通道分流持續去化中";
+        tsDescEl.textContent = "已脫離 -4 紅線警戒（4B 中途轉介已釋放籠位，4A 曝光同步促成認養）";
       } else {
         tsValEl.className = "text-3xl font-black text-emerald-400";
         tsStatusEl.textContent = "🟢 正常周轉";
@@ -1121,7 +1132,7 @@
       const rem4B = Math.max(0, MAX_SLOTS_4B - count4B);
       document.getElementById("cap-4a-text").textContent = `剩餘 ${rem4A} / ${MAX_SLOTS_4A} 版位`;
       document.getElementById("cap-4a-bar").style.width = `${(rem4A / MAX_SLOTS_4A) * 100}%`;
-      document.getElementById("cap-4b-text").textContent = `剩餘 ${rem4B} / ${MAX_SLOTS_4B} 床位`;
+      document.getElementById("cap-4b-text").textContent = `剩餘 ${rem4B} / ${MAX_SLOTS_4B} 名額`;
       document.getElementById("cap-4b-bar").style.width = `${(rem4B / MAX_SLOTS_4B) * 100}%`;
 
       const filtered = animals.filter(a => {
@@ -1154,7 +1165,7 @@
           laneEl.innerHTML = `
             <div class="h-full flex flex-col items-center justify-center text-center p-3 text-slate-400">
               <div class="text-xl mb-1">${laneNum >= 4 ? "📥" : "🐾"}</div>
-              <p class="text-[11px] font-medium">${laneNum === 4 ? "高轉換長尾潛力股拖拉至此" : laneNum === 5 ? "高齡／怕生需中途照護拖拉至此" : "無符合條件之卡片"}</p>
+              <p class="text-[11px] font-medium">${laneNum === 4 ? "幼齡／500天內高轉換潛力股拖拉至此" : laneNum === 5 ? "高滯留／需家庭減敏社會化拖拉至此" : "無符合條件之卡片"}</p>
             </div>`;
           return;
         }
@@ -1205,14 +1216,16 @@
           let actionBtn = "";
           if (laneNum === 1) {
             actionBtn = `<button onclick="moveAnimal('${item.id}', 2)" class="mt-1.5 w-full py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-700 text-[10px] font-bold border border-slate-200 transition cursor-pointer">➔ 完成檢疫開放認養</button>`;
+          } else if (laneNum === 2 && m.isYoung) {
+            actionBtn = `<button onclick="moveAnimal('${item.id}', 4)" class="mt-1.5 w-full py-1 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[10px] font-bold border border-indigo-200 transition cursor-pointer">🚀 幼齡黃金期優先曝光★</button>`;
           } else if (laneNum === 3) {
             actionBtn = `
               <div class="mt-1.5 grid grid-cols-2 gap-1">
                 <button onclick="moveAnimal('${item.id}', 4)" class="py-1 px-1 rounded ${m.recommendedChannel === '4A' ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'bg-indigo-50 font-bold text-indigo-700 border border-indigo-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
-                  🚀 社群曝光${m.recommendedChannel === '4A' ? '★' : ''}
+                  🚀 黃金曝光${m.recommendedChannel === '4A' ? '★' : ''}
                 </button>
-                <button onclick="moveAnimal('${item.id}', 5)" class="py-1 px-1 rounded ${m.recommendedChannel === '4B' ? 'bg-purple-100 text-purple-700 font-bold shadow-sm' : 'bg-purple-100 text-purple-700 border border-purple-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
-                  🏡 合作中途${m.recommendedChannel === '4B' ? '★' : ''}
+                <button onclick="moveAnimal('${item.id}', 5)" class="py-1 px-1 rounded ${m.recommendedChannel === '4B' ? 'bg-purple-600 text-white font-bold shadow-sm' : 'bg-purple-100 text-purple-700 border border-purple-200'} hover:opacity-90 text-[10px] transition cursor-pointer">
+                  🏡 中途社會化${m.recommendedChannel === '4B' ? '★' : ''}
                 </button>
               </div>`;
           } else if (laneNum === 4) {
@@ -1226,7 +1239,7 @@
                 </button>
               </div>`;
           } else if (laneNum === 5) {
-            actionBtn = `<div class="mt-1 text-[10px] font-bold text-purple-600">✅ 已轉介合作中途／安養代養</div>`;
+            actionBtn = `<div class="mt-1 text-[10px] font-bold text-purple-600">✅ 已離園轉介中途（居家社會化觀察中）</div>`;
           }
 
           card.innerHTML = `
@@ -1253,7 +1266,7 @@
             <div class="mt-1.5 flex items-center justify-between text-[10px] bg-slate-50 px-1.5 py-0.5 rounded">
               <span class="font-semibold ${isAlert ? 'text-red-600' : 'text-slate-600'}">${laneNum === 1 ? '入園' : '滯留'} ${item.days} 天</span>
               <span class="font-mono ${item.ts > 4 ? 'text-red-600 font-bold' : 'text-slate-500'}">TS=${item.ts > 0 ? '+' : ''}${item.ts}</span>
-              <span class="font-mono font-bold text-slate-700" title="期望效益分數 = TS × P(Adoption)">Priority Score=${m.priorityScore}</span>
+              <span class="font-mono font-bold text-slate-700" title="黃金曝光期望效益分數">Score=${m.priorityScore}</span>
             </div>
             ${quickTagHtml}
             ${actionBtn}
