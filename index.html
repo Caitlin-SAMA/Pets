@@ -106,14 +106,14 @@
       <!-- KPI 3: Photo & Verifiable Tag Coverage -->
       <div class="bg-[#FFF3E6] text-white rounded-xl p-4 shadow-sm border border-b-4 border-[#F59E0B]">
         <div class="flex justify-between items-center text-xs text-black mb-1">
-          <span>官網清晰照＆特徵覆蓋率</span>
-          <span class="px-2 py-0.5 rounded bg-white text-[#F59E0B]">互動注記</span>
+          <span>官網清晰照＆AI 交接覆蓋率</span>
+          <span class="px-2 py-0.5 rounded bg-white text-[#F59E0B]">語音／互動注記</span>
         </div>
         <div class="flex items-baseline gap-2 my-1">
           <span id="kpi-tag-pct" class="text-3xl font-black text-teal-500">100%</span>
           <span id="kpi-tag-count" class="text-sm text-teal-500">(含 737 張照片 / 0 隻已打卡)</span>
         </div>
-        <p class="text-xs text-teal-400 mt-1">點擊卡片專屬犬貓互動標籤，即時更新 P(Adoption) 與分流建議</p>
+        <p class="text-xs text-teal-400 mt-1">點卡片互動標籤或「✨AI 語音建檔」，即時更新交接摘要與分流建議</p>
       </div>
     </section>
 
@@ -135,8 +135,8 @@
         </label>
       </div>
       <div class="flex items-center gap-2">
-        <input type="text" id="searchInput" oninput="renderBoard()" placeholder="🔍 搜尋毛色(如柴犬、玳瑁、黑虎斑)、編號或舍區..."
-          class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 w-72" />
+        <input type="text" id="searchInput" oninput="renderBoard()" placeholder="🔍 搜尋毛色(如柴犬、玳瑁)、適合家庭(如公寓)、編號或舍區..."
+          class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 w-80" />
       </div>
     </section>
 
@@ -242,7 +242,7 @@
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
             <div id="cap-4a-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：優先鎖定幼貓犬或滯留 ≤ 500 天且轉換潛力 P ≥ 55%（毛孩仍在園，不預扣 TS）</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：優先鎖定幼貓犬或滯留 ≤ 500 天且無行為風險警示者（毛孩仍在園，不預扣 TS）</p>
         </div>
 
         <div>
@@ -253,7 +253,7 @@
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
             <div id="cap-4b-bar" class="h-full bg-purple-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：滯留逾 500 天或較怕生個體，實際轉介中途家庭減敏（釋放園區籠位並緩解 TS）</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">選取準則：滯留逾 500 天或 AI 標註需行為減敏提醒（aiCareAlert）者，實際轉介中途釋放籠位</p>
         </div>
       </div>
 
@@ -270,7 +270,7 @@
 
   </main>
 
-  <!-- AI Assistant Modal: Multimodal Social Copywriter + Pre-Adoption Q&A Bot -->
+  <!-- AI Assistant Modal: Multimodal Social Copywriter + Pre-Adoption Q&A Bot + Voice Field Notes -->
   <div id="aiModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
       <!-- Modal Header -->
@@ -284,7 +284,7 @@
                 智慧生成就緒
               </span>
             </div>
-            <p id="ai-modal-subtitle" class="text-xs text-slate-600 mt-0.5">看圖識物客製化故事 × 品種特性解析 × 領養諮詢模擬</p>
+            <p id="ai-modal-subtitle" class="text-xs text-slate-600 mt-0.5">看圖識物客製化故事 × 領養諮詢模擬 × 志工語音自動建檔</p>
           </div>
         </div>
         <button onclick="closeAiModal()" class="w-8 h-8 rounded-lg bg-white hover:bg-amber-100 text-slate-700 border border-amber-300 flex items-center justify-center font-bold cursor-pointer">
@@ -293,14 +293,18 @@
       </div>
 
       <!-- Mode Switch Tabs -->
-      <div class="flex border-b border-slate-200 bg-slate-50 px-5 pt-2 gap-2">
+      <div class="flex border-b border-slate-200 bg-slate-50 px-5 pt-2 gap-2 flex-wrap">
         <button onclick="switchAiTab('copy')" id="tab-btn-copy"
-          class="px-4 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer">
+          class="px-3.5 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer">
           ✨ AI 看圖＆品種客製文案
         </button>
         <button onclick="switchAiTab('qa')" id="tab-btn-qa"
-          class="px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer">
+          class="px-3.5 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer">
           💬 模擬領養人提問 (Q&amp;A Bot)
+        </button>
+        <button onclick="switchAiTab('voice')" id="tab-btn-voice"
+          class="px-3.5 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer">
+          🎙️ 志工語音／隨手筆記建檔
         </button>
       </div>
 
@@ -325,17 +329,17 @@
           </button>
         </div>
 
-        <div id="ai-animal-facts" class="text-[11px] bg-[#FFF3E6] border border-amber-300 rounded-lg px-3 py-2 text-slate-700">
+        <div id="ai-animal-facts" class="text-[11px] bg-[#FFF3E6] border border-amber-300 rounded-lg px-3 py-2 text-slate-700 leading-relaxed">
         </div>
 
-        <textarea id="ai-copy-output" rows="11"
+        <textarea id="ai-copy-output" rows="10"
           class="w-full rounded-xl border border-slate-300 p-3.5 text-xs md:text-sm leading-relaxed text-slate-800 focus:outline-none focus:border-indigo-500 bg-slate-50/50"></textarea>
       </div>
 
       <!-- Tab 2: Pre-Adoption Q&A Simulator -->
       <div id="ai-tab-qa" class="p-5 overflow-y-auto space-y-3 flex-1 hidden flex-col">
         <div class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
-          🛡️ <strong>防幻覺嚴格模式</strong>：AI 僅依據該毛孩在桃園動保園區 JSON 資料庫中的真實欄位（舍區、絕育/疫苗狀態、在園天數與志工互動標籤）回覆民眾問題，未標示之行為不憑空捏造。
+          🛡️ <strong>防幻覺嚴格模式</strong>：AI 僅依據該毛孩在桃園動保園區資料庫與「志工語音交接紀錄」的真實欄位回覆民眾問題，未標示之行為不憑空捏造。
         </div>
 
         <!-- Quick Question Chips -->
@@ -343,8 +347,8 @@
           <button onclick="askQuickQuestion('牠會不會常叫？個性親人嗎？')" class="px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
             牠會不會常叫？個性親人嗎？
           </button>
-          <button onclick="askQuickQuestion('可以跟家裡原本的貓或狗相處嗎？')" class="px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
-            可以跟家裡的毛孩相處嗎？
+          <button onclick="askQuickQuestion('牠適合公寓或新手飼主嗎？有什麼注意事項？')" class="px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
+            適合公寓或新手嗎？注意事項？
           </button>
           <button onclick="askQuickQuestion('牠已經結紮和打疫苗了嗎？現在在哪一區？')" class="px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
             結紮與疫苗狀態？在哪一區？
@@ -369,6 +373,62 @@
           </button>
         </div>
       </div>
+
+      <!-- Tab 3: Volunteer Voice & Field Note Auto-Structuring -->
+      <div id="ai-tab-voice" class="p-5 overflow-y-auto space-y-3 flex-1 hidden flex-col">
+        <div class="text-[11px] text-amber-900 bg-[#FFF3E6] border border-amber-300 rounded-lg px-3 py-2 leading-relaxed">
+          🎙️ <strong>一線作業減負模式</strong>：巡籠時直接按下麥克風口述（或輸入白話觀察），AI 會自動從<strong>既有犬貓標籤</strong>中勾選相符項目，並同步填寫 <strong>3 個結構化交接欄位</strong>（行為交接摘要、適合家庭、行為風險提醒），即時更新分流建議！
+        </div>
+
+        <!-- Voice Record Control + Sample Chips -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="toggleVoiceRecognition()" id="voice-record-btn"
+            class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            🎙️ 開始語音口述（中文辨識）
+          </button>
+          <span id="voice-status-text" class="text-[11px] font-semibold text-slate-500">支援 Chrome / Safari 麥克風即時轉文字</span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 items-center">
+          <span class="text-[11px] text-slate-500 font-semibold">快速帶入測試情境：</span>
+          <button onclick="fillSampleVoiceNote('今天帶牠去草地散步，牽繩非常穩不會暴衝，對人很友善愛撒嬌，也很安靜不亂叫，很適合住公寓的上班族新手家庭。')"
+            class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer">
+            情境A：親人穩定（推 4A 曝光）
+          </button>
+          <button onclick="fillSampleVoiceNote('剛靠近籠子會低吼緊張，直接伸手摸頭會縮一下，但拿零食蹲下來安撫就不怕了，建議有經驗的家庭或先送中途家庭社會化減敏。')"
+            class="px-2 py-0.5 rounded-full text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 cursor-pointer">
+            情境B：緊張需減敏（轉 4B 中途）
+          </button>
+        </div>
+
+        <textarea id="voice-note-input" rows="3"
+          placeholder="點擊上方「🎙️ 開始語音口述」說話，或直接在此輸入巡籠觀察筆記..."
+          class="w-full rounded-xl border border-slate-300 p-3 text-xs leading-relaxed text-slate-800 focus:outline-none focus:border-[#F59E0B]"></textarea>
+
+        <button onclick="parseVolunteerVoiceNote()" id="parse-voice-btn"
+          class="w-full py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs md:text-sm font-bold shadow transition cursor-pointer">
+          ✨ AI 自動勾選固定標籤 ＋ 填入 3 項交接欄位
+        </button>
+
+        <!-- Structured AI Output Preview -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
+          <div class="font-bold text-slate-700 text-[11px]">📋 目前該毛孩之 AI 結構化交接檔案：</div>
+          <div class="grid grid-cols-1 gap-2">
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <span class="text-[10px] font-bold text-teal-700 block">1. aiBehaviorNote（AI 行為與互動交接摘要）</span>
+              <span id="preview-ai-note" class="text-slate-700 font-medium">尚未建檔</span>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <span class="text-[10px] font-bold text-indigo-700 block">2. aiHomeSuitability（AI 推薦適合家庭／環境標籤）</span>
+              <span id="preview-ai-home" class="text-slate-700 font-medium">尚未建檔</span>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <span class="text-[10px] font-bold text-rose-700 block">3. aiCareAlert（AI 照護與行為風險提醒／減敏建議）</span>
+              <span id="preview-ai-alert" class="text-slate-700 font-medium">無特殊風險提醒</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -380,7 +440,7 @@
         <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        輸入 Google AI Studio 的 Gemini API Key 後，「AI 看圖＆品種客製文案」與「模擬領養人提問」將即時呼叫 <strong>Gemini Flash 多模態模型</strong>（自動識別照片神情動作＋品種特性）。金鑰僅儲存在您的瀏覽器本機，不會上傳至 GitHub。
+        輸入 Google AI Studio 的 Gemini API Key 後，「AI 看圖＆品種客製文案」、「模擬領養人提問」與「志工語音筆記自動建檔」將即時呼叫 <strong>Gemini Flash 多模態模型</strong>。金鑰僅儲存在您的瀏覽器本機，不會上傳至 GitHub。
       </p>
       <input type="password" id="geminiApiKeyInput" placeholder="貼上 AIzaSy 開頭的 API Key（留空則使用離線智慧引擎）"
         class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#F59E0B] font-mono" />
@@ -400,6 +460,7 @@
     const MAX_SLOTS_4B = 15;
     const MAX_EXPOSURE_DAYS = 500; // 超過 500 天優先轉介中途家庭進行居家社會化過渡
 
+    // 既有固定犬貓互動標籤（100% 保留原結構與加分權重）
     const VOLUNTEER_TAGS_BY_KIND = {
       "貓": [
         { id: "cat_friendly", label: "親人可摸", boost: 0.14 },
@@ -462,6 +523,7 @@
       const vTags = item.volunteerTags || [];
       const tagPool = getTagsForKind(item.kind);
       const isYoung = title.includes("幼");
+      const hasCareAlert = Boolean(item.aiCareAlert && String(item.aiCareAlert).trim());
 
       let prob = item.kind === "貓" ? 0.50 : 0.36;
       if (isYoung) prob += 0.20;
@@ -476,18 +538,23 @@
         if (tagObj) prob += tagObj.boost;
       });
 
+      // 若 AI 偵測到行為風險或需減敏提醒，適度下修直接出養率，引導先進入 4B 中途社會化
+      if (hasCareAlert) prob -= 0.10;
+
       prob = Math.max(0.08, Math.min(0.92, Number(prob.toFixed(2))));
 
       const cappedUrgency = Math.min(8.0, Math.max(0.5, Number(item.ts || 0)));
       const youngBonus = isYoung ? 1.35 : 1.0;
       const priorityScore = Number((cappedUrgency * prob * youngBonus).toFixed(2));
-      const hasVolunteerRecord = vTags.length > 0;
+      const hasVolunteerRecord = vTags.length > 0 || Boolean(item.aiBehaviorNote);
 
-      const isGoldenExposure = isYoung || (Number(item.days || 0) <= MAX_EXPOSURE_DAYS && prob >= 0.55);
+      // 若有 aiCareAlert 行為風險提醒，不建議硬推 4A 社群曝光，優先推薦轉介 4B 合作中途社會化
+      const isGoldenExposure = !hasCareAlert && (isYoung || (Number(item.days || 0) <= MAX_EXPOSURE_DAYS && prob >= 0.55));
       const recommendedChannel = isGoldenExposure ? "4A" : "4B";
 
       return {
         hasVolunteerRecord,
+        hasCareAlert,
         isYoung,
         prob,
         probPct: Math.round(prob * 100),
@@ -497,10 +564,10 @@
     }
 
     const defaultAnimals = [
-      { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白幼貓 (母)", color: "橘白", age: "幼貓", breed: "米克斯", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", sterilized: "F", bacterin: "T", volunteerTags: [] },
-      { id: "20260915003", subid: "20260915003", kind: "貓", title: "黑虎斑貓 (母)", color: "黑虎斑", age: "成貓", breed: "米克斯", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["cat_friendly"] },
-      { id: "20250601008", subid: "20250601008", kind: "犬", title: "黃白幼犬 (公)", color: "黃白", age: "幼犬", breed: "米克斯", location: "幼犬區", status: "開放認養", days: 195, ts: 5.4, lane: 3, photo: "", remark: "舍區：幼犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_interactive", "dog_gentle"] },
-      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (資深犬)", color: "黃白", age: "成犬", breed: "米克斯", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_gentle"] }
+      { id: "20261123013", subid: "20261123013", kind: "貓", title: "橘白幼貓 (母)", color: "橘白", age: "幼貓", breed: "米克斯", location: "貓舍母帶子區", status: "未開放認養", days: 17, ts: -1.8, lane: 1, photo: "", remark: "舍區：貓舍母帶子區｜狀態：未開放認養", sterilized: "F", bacterin: "T", volunteerTags: [], aiBehaviorNote: "", aiHomeSuitability: "", aiCareAlert: "" },
+      { id: "20260915003", subid: "20260915003", kind: "貓", title: "黑虎斑貓 (母)", color: "黑虎斑", age: "成貓", breed: "米克斯", location: "南昌貓區", status: "開放認養", days: 86, ts: -1.0, lane: 2, photo: "", remark: "舍區：南昌貓區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["cat_friendly"], aiBehaviorNote: "願意主動蹭人討摸，呼嚕聲大，適應環境速度快", aiHomeSuitability: "適合公寓新手家庭", aiCareAlert: "" },
+      { id: "20250601008", subid: "20250601008", kind: "犬", title: "黃白幼犬 (公)", color: "黃白", age: "幼犬", breed: "米克斯", location: "幼犬區", status: "開放認養", days: 195, ts: 5.4, lane: 3, photo: "", remark: "舍區：幼犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_interactive", "dog_gentle"], aiBehaviorNote: "喜歡玩具互動，對人溫馴無攻擊性", aiHomeSuitability: "適合有陪伴時間之家庭", aiCareAlert: "" },
+      { id: "20220909001", subid: "20220909001", kind: "犬", title: "黃白犬 (資深犬)", color: "黃白", age: "成犬", breed: "米克斯", location: "D區成犬區", status: "開放認養", days: 1553, ts: 13.2, lane: 3, photo: "https://taw.tycg.gov.tw/X0_ShowImg.ashx?kind=As&sn=35290", remark: "舍區：D區成犬區｜狀態：開放認養", sterilized: "T", bacterin: "T", volunteerTags: ["dog_gentle"], aiBehaviorNote: "", aiHomeSuitability: "", aiCareAlert: "" }
     ];
 
     let animals = JSON.parse(JSON.stringify(defaultAnimals));
@@ -509,6 +576,8 @@
     let currentKindFilter = "ALL";
     let draggedId = null;
     let activeAiAnimal = null;
+    let speechRecognition = null;
+    let isRecordingVoice = false;
 
     function getGeminiApiKey() {
       return localStorage.getItem("gemini_api_key") || "";
@@ -543,7 +612,7 @@
       const val = document.getElementById("geminiApiKeyInput").value.trim();
       if (val) {
         localStorage.setItem("gemini_api_key", val);
-        addLog("AI-CONFIG", "已設定 Gemini API Key，將使用 Gemini 多模態看圖與品種分析生成文案。");
+        addLog("AI-CONFIG", "已設定 Gemini API Key，將使用 Gemini Flash 多模態看圖與語音筆記自動建檔。");
       } else {
         localStorage.removeItem("gemini_api_key");
       }
@@ -595,7 +664,7 @@
         }
       }
 
-     const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+      const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
       let errorList = [];
       for (const modelName of models) {
         try {
@@ -617,7 +686,7 @@
           errorList.push(`${modelName}: ${e.message}`);
         }
       }
-      addLog("GEMINI 錯誤", `API 呼叫失敗（${errorList.join(" ｜ ")}），已自動切換為離線備援文案。`);
+      addLog("GEMINI 錯誤", `API 呼叫失敗（${errorList.join(" ｜ ")}），已自動切換為離線備援引擎。`);
       return null;
     }
 
@@ -632,9 +701,36 @@
         tagText: tagNames.length > 0 ? tagNames.join("、") : "尚無志工額外互動打卡（需現場互動觀察）",
         sterilizedText: item.sterilized === "T" ? "已完成絕育（結紮）" : (item.sterilized === "F" ? "尚未絕育" : "依園區醫療評估"),
         bacterinText: item.bacterin === "T" ? "已完成基礎狂犬病／核心疫苗接種" : "依園區防疫排程接種中",
+        aiBehaviorNote: item.aiBehaviorNote || "",
+        aiHomeSuitability: item.aiHomeSuitability || "",
+        aiCareAlert: item.aiCareAlert || "",
         breedProfile: breedProf,
         metrics: m
       };
+    }
+
+    function refreshAiModalFacts(item) {
+      const prof = getAnimalProfileSummary(item);
+      document.getElementById("ai-modal-subtitle").textContent = `舍區：${item.location} ｜ 在園 ${item.days} 天 ｜ 預估轉換率 P=${prof.metrics.probPct}%`;
+
+      const breedBadge = prof.breedProfile
+        ? `<span class="px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-950 font-bold">識別品種/花色：${prof.breedProfile.name}</span>`
+        : `<span>品種：米克斯</span>`;
+
+      const extraAiRows = [
+        prof.aiBehaviorNote ? `<div class="mt-1 text-teal-800"><strong>📋 AI 交接摘要：</strong>${prof.aiBehaviorNote}</div>` : "",
+        prof.aiHomeSuitability ? `<div class="mt-0.5 text-indigo-800"><strong>🏠 適合家庭：</strong>${prof.aiHomeSuitability}</div>` : "",
+        prof.aiCareAlert ? `<div class="mt-0.5 text-rose-700 font-bold"><strong>⚠️ 行為風險／減敏提醒：</strong>${prof.aiCareAlert}</div>` : ""
+      ].join("");
+
+      document.getElementById("ai-animal-facts").innerHTML = `
+        <div><strong>帶入真實數據：</strong>${breedBadge}｜毛色「${item.color || "未標示"}」｜年齡「${item.age || "未標示"}」｜${prof.sterilizedText}｜志工標籤：<strong>${prof.tagText}</strong></div>
+        ${extraAiRows}
+      `;
+
+      document.getElementById("preview-ai-note").textContent = prof.aiBehaviorNote || "尚未建檔";
+      document.getElementById("preview-ai-home").textContent = prof.aiHomeSuitability || "尚未建檔";
+      document.getElementById("preview-ai-alert").textContent = prof.aiCareAlert || "無特殊風險提醒";
     }
 
     function openAiAssistant(animalId, initialTab = "copy") {
@@ -642,9 +738,8 @@
       if (!item) return;
       activeAiAnimal = item;
 
-      const prof = getAnimalProfileSummary(item);
       document.getElementById("ai-modal-title").textContent = `${item.kind === "貓" ? "🐱" : "🐶"} ${item.title} (#${item.subid})`;
-      document.getElementById("ai-modal-subtitle").textContent = `舍區：${item.location} ｜ 在園 ${item.days} 天 ｜ 預估轉換率 P=${prof.metrics.probPct}%`;
+      refreshAiModalFacts(item);
 
       const photoEl = document.getElementById("ai-modal-photo");
       if (item.photo && !item.photo.endsWith(".gif")) {
@@ -655,22 +750,16 @@
       }
 
       document.getElementById("ai-mode-pill").textContent = getGeminiApiKey()
-        ? "✨ Gemini Flash 看圖＋品種模式"
-        : "⚡ 園區資料＋品種特性智慧生成";
+        ? "✨ Gemini Flash 看圖＋語音模式"
+        : "⚡ 園區資料＋語音建檔離線引擎";
 
-      const breedBadge = prof.breedProfile
-        ? `<span class="px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-950 font-bold">識別品種/花色：${prof.breedProfile.name}</span>`
-        : `<span>品種：米克斯</span>`;
-
-      document.getElementById("ai-animal-facts").innerHTML = `
-        <strong>帶入真實數據：</strong>${breedBadge}｜毛色「${item.color || "未標示"}」｜年齡「${item.age || "未標示"}」｜${prof.sterilizedText}｜志工標籤：<strong>${prof.tagText}</strong>
-      `;
+      document.getElementById("voice-note-input").value = "";
 
       const qaBox = document.getElementById("ai-qa-messages");
       qaBox.innerHTML = `
         <div class="bg-white border border-slate-200 rounded-xl p-3 text-slate-700 shadow-sm">
           <span class="font-bold text-indigo-700">🤖 專屬送養小幫手：</span>
-          您好！我是 <strong>${item.title}</strong>（編號 #${item.subid}）的線上諮詢助手。目前牠在桃園市動物保護教育園區的「<strong>${item.location}</strong>」，已入園 <strong>${item.days}</strong> 天。想了解牠的個性、健康狀態或預約互動流程，歡迎直接問我！
+          您好！我是 <strong>${item.title}</strong>（編號 #${item.subid}）的線上諮詢助手。目前牠在桃園市動物保護教育園區的「<strong>${item.location}</strong>」，已入園 <strong>${item.days}</strong> 天。想了解牠的個性、適合家庭或互動注意事項，歡迎直接問我！
         </div>
       `;
 
@@ -685,30 +774,183 @@
     }
 
     function closeAiModal() {
+      if (isRecordingVoice && speechRecognition) {
+        speechRecognition.stop();
+      }
       const modal = document.getElementById("aiModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
 
     function switchAiTab(tabName) {
-      const copyTab = document.getElementById("ai-tab-copy");
-      const qaTab = document.getElementById("ai-tab-qa");
-      const btnCopy = document.getElementById("tab-btn-copy");
-      const btnQa = document.getElementById("tab-btn-qa");
+      const tabs = ["copy", "qa", "voice"];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`ai-tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          if (t !== "copy") panel.classList.add("flex");
+          btn.className = "px-3.5 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer";
+        } else {
+          panel.classList.add("hidden");
+          panel.classList.remove("flex");
+          btn.className = "px-3.5 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer";
+        }
+      });
+    }
 
-      if (tabName === "copy") {
-        copyTab.classList.remove("hidden");
-        qaTab.classList.add("hidden");
-        qaTab.classList.remove("flex");
-        btnCopy.className = "px-4 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer";
-        btnQa.className = "px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer";
-      } else {
-        copyTab.classList.add("hidden");
-        qaTab.classList.remove("hidden");
-        qaTab.classList.add("flex");
-        btnQa.className = "px-4 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer";
-        btnCopy.className = "px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer";
+    // --- 路線 A：瀏覽器原生中文語音口述轉文字 (Web Speech API) ---
+    function toggleVoiceRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById("voice-status-text");
+      const btnEl = document.getElementById("voice-record-btn");
+      const inputEl = document.getElementById("voice-note-input");
+
+      if (!SpeechRecognition) {
+        statusEl.textContent = "⚠️ 目前瀏覽器不支援原生語音辨識，請改用 Chrome/Safari 或直接輸入文字。";
+        return;
       }
+
+      if (isRecordingVoice && speechRecognition) {
+        speechRecognition.stop();
+        return;
+      }
+
+      speechRecognition = new SpeechRecognition();
+      speechRecognition.lang = "zh-TW";
+      speechRecognition.interimResults = true;
+      speechRecognition.continuous = true;
+
+      let baseText = inputEl.value.trim();
+      if (baseText) baseText += " ";
+
+      speechRecognition.onstart = () => {
+        isRecordingVoice = true;
+        btnEl.innerHTML = "⏹️ 停止錄音（正在聆聽中...）";
+        btnEl.className = "px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer animate-pulse";
+        statusEl.textContent = "🔴 麥克風收音中，請直接口述毛孩互動觀察...";
+      };
+
+      speechRecognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        inputEl.value = baseText + transcript;
+      };
+
+      speechRecognition.onerror = (event) => {
+        statusEl.textContent = `⚠️ 語音收音異常（${event.error}），可直接手動輸入或點測試情境。`;
+      };
+
+      speechRecognition.onend = () => {
+        isRecordingVoice = false;
+        btnEl.innerHTML = "🎙️ 開始語音口述（中文辨識）";
+        btnEl.className = "px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer";
+        statusEl.textContent = "✅ 語音轉文字完成，請確認文字後按下方「AI 自動勾選固定標籤＋填入交接欄位」。";
+      };
+
+      speechRecognition.start();
+    }
+
+    function fillSampleVoiceNote(text) {
+      document.getElementById("voice-note-input").value = text;
+    }
+
+    async function parseVolunteerVoiceNote() {
+      if (!activeAiAnimal) return;
+      const rawNote = document.getElementById("voice-note-input").value.trim();
+      if (!rawNote) {
+        alert("請先語音口述或輸入觀察筆記！");
+        return;
+      }
+
+      const item = activeAiAnimal;
+      const availableTags = getTagsForKind(item.kind);
+      const tagListDesc = availableTags.map(t => `"${t.id}" (${t.label})`).join(", ");
+      const parseBtn = document.getElementById("parse-voice-btn");
+      parseBtn.textContent = "⏳ AI 正在解析筆記並填寫 3 項交接欄位...";
+      parseBtn.disabled = true;
+
+      const prompt = `你是桃園市動物保護教育園區的資深行為評估與資料建檔 AI。
+請分析以下志工／照護員的巡籠觀察筆記，並嚴格只輸出純 JSON 物件（不要任何 Markdown 標記或額外文字）：
+{
+  "matchedTagIds": [從以下可用標籤 ID 中挑出明確符合的字串陣列: ${tagListDesc}],
+  "aiBehaviorNote": "濃縮成 1 句專業、具體的交接重點（例如：牽繩散步穩定且親人，但初次見面避免直接摸頭），限 35 字內",
+  "aiHomeSuitability": "推薦適合的認養家庭或環境標籤（例如：適合公寓新手、建議單貓家庭、需有養犬經驗），限 18 字內",
+  "aiCareAlert": "若筆記中有提到低吼、護食、緊張、怕人、分離焦慮或需減敏，請寫出簡短行為風險與減敏提醒（限 30 字內）；若完全正向無風險請回傳空字串 \"\""
+}
+
+毛孩基本資料：${item.kind} / ${item.title} / 舍區：${item.location}
+志工觀察筆記：「${rawNote}」`;
+
+      let parsedResult = null;
+      const aiRes = await callGeminiMultimodal(prompt, "");
+      if (aiRes && aiRes.text) {
+        try {
+          const jsonStr = aiRes.text.replace(/```json/gi, "").replace(/```/g, "").trim();
+          parsedResult = JSON.parse(jsonStr);
+        } catch (e) {
+          parsedResult = null;
+        }
+      }
+
+      // 離線關鍵字備援解析（確保未設 API Key 或網路波動時仍能準確填表）
+      if (!parsedResult) {
+        const matched = [];
+        availableTags.forEach(t => {
+          if (
+            (t.id.includes("friendly") && (rawNote.includes("親人") || rawNote.includes("撒嬌") || rawNote.includes("友善") || rawNote.includes("可摸"))) ||
+            (t.id.includes("interactive") && (rawNote.includes("互動") || rawNote.includes("玩具") || rawNote.includes("散步"))) ||
+            (t.id.includes("gentle") && (rawNote.includes("溫馴") || rawNote.includes("友善") || rawNote.includes("乖"))) ||
+            (t.id.includes("quiet") && (rawNote.includes("安靜") || rawNote.includes("不叫") || rawNote.includes("不亂叫"))) ||
+            (t.id.includes("obedient") && (rawNote.includes("穩") || rawNote.includes("不暴衝") || rawNote.includes("聽話"))) ||
+            (t.id.includes("calm") && (rawNote.includes("安靜") || rawNote.includes("穩定") || rawNote.includes("沈穩"))) ||
+            (t.id.includes("clean") && (rawNote.includes("乾淨") || rawNote.includes("便盆") || rawNote.includes("如廁"))) ||
+            (t.id.includes("cute") && rawNote.includes("可愛")) ||
+            (t.id.includes("curious") && (rawNote.includes("好奇") || rawNote.includes("活潑")))
+          ) {
+            matched.push(t.id);
+          }
+        });
+
+        const hasRisk = rawNote.includes("低吼") || rawNote.includes("緊張") || rawNote.includes("怕") || rawNote.includes("縮") || rawNote.includes("護食") || rawNote.includes("減敏");
+        parsedResult = {
+          matchedTagIds: matched,
+          aiBehaviorNote: rawNote.length > 36 ? rawNote.slice(0, 35) + "…" : rawNote,
+          aiHomeSuitability: rawNote.includes("公寓") ? "適合公寓新手家庭" : (hasRisk ? "需有耐心與飼養經驗之家庭" : "適合一般愛心家庭"),
+          aiCareAlert: hasRisk ? "初次互動易緊張，請蹲下以零食漸進減敏（建議優先評估 4B 中途社會化）" : ""
+        };
+      }
+
+      // 1. 合併勾選既有的固定標籤（不重複）
+      if (!item.volunteerTags) item.volunteerTags = [];
+      const validIds = new Set(availableTags.map(t => t.id));
+      (parsedResult.matchedTagIds || []).forEach(tid => {
+        if (validIds.has(tid) && !item.volunteerTags.includes(tid)) {
+          item.volunteerTags.push(tid);
+        }
+      });
+
+      // 2. 寫入 3 個 AI 專屬結構化欄位
+      item.aiBehaviorNote = String(parsedResult.aiBehaviorNote || "").trim();
+      item.aiHomeSuitability = String(parsedResult.aiHomeSuitability || "").trim();
+      item.aiCareAlert = String(parsedResult.aiCareAlert || "").trim();
+
+      parseBtn.textContent = "✅ 已完成建檔！可切換分頁查看卡片與更新後的文案";
+      parseBtn.disabled = false;
+      setTimeout(() => {
+        parseBtn.textContent = "✨ AI 自動勾選固定標籤 ＋ 填入 3 項交接欄位";
+      }, 2500);
+
+      refreshAiModalFacts(item);
+      renderBoard();
+
+      const m = evaluateAnimalMetrics(item);
+      addLog(
+        "語音AI建檔",
+        `已為 #${item.subid} ${item.title} 解析巡籠筆記 → 轉換率更新為 ${m.probPct}%，適合家庭「${item.aiHomeSuitability}」${item.aiCareAlert ? `，⚠️ 觸發行為提醒（建議轉介 4B 中途社會化）` : `，建議通道：${m.recommendedChannel}`}。`
+      );
     }
 
     async function generateSocialCopy(style = "warm") {
@@ -724,13 +966,19 @@
         ? `這隻毛孩不是一般米克斯，而是「${prof.breedProfile.name}」！請務必在文章中自然融入【${prof.breedProfile.name}的品種/花色性格魅力與適合的互動方式】（參考：${prof.breedProfile.trait}），讓認養人更懂牠的可愛之處。`
         : `這隻毛孩是聰明健康的米克斯，請突出牠獨特的毛色組合與專屬個性。`;
 
+      const aiFieldContext = [
+        prof.aiBehaviorNote ? `- 志工實地行為交接摘要：${prof.aiBehaviorNote}` : "",
+        prof.aiHomeSuitability ? `- AI 評估最適合家庭：${prof.aiHomeSuitability}` : "",
+        prof.aiCareAlert ? `- 行為互動小提醒：${prof.aiCareAlert}` : ""
+      ].filter(Boolean).join("\n");
+
       const stylePromptMap = {
         warm: `溫暖故事風（適合 IG / FB 粉專，有畫面感、每隻毛孩寫法都要獨一無二，不可套公式）：
 1. 【看圖寫故事】：如果你有看到附上的毛孩照片，請先具體描寫照片裡牠的表情、眼神、耳朵、尾巴或姿勢（例如是否露出笑容、歪頭看鏡頭、乖巧坐著、毛色光澤等），當作故事吸睛開場！
 2. 【品種／花色魅力】：${breedInstruction}
-3. 結合志工標籤與醫療狀態，寫出溫暖不悲情勒索的送養故事，最後附上 4-5 個精準 Hashtag。`,
-        concise: `理性條件速覽風（條列式清楚呈現外觀特徵、品種/花色特性、個性亮點、醫療狀態與園區編號，方便忙碌認養人快速評估）。`,
-        en: `English Adoption Post for expat families & engineers in Taoyuan: describe its appearance from the photo, highlight breed/coat traits (${prof.breedProfile ? prof.breedProfile.name : "Mixed breed"}), medical status, and shelter location with hashtags.`
+3. 若有「志工實地行為交接摘要」或「最適合家庭」，請自然融入文章中幫牠精準媒合對的家庭，最後附上 4-5 個精準 Hashtag。`,
+        concise: `理性條件速覽風（條列式清楚呈現外觀特徵、品種/花色特性、個性亮點、適合家庭、醫療狀態與園區編號，方便忙碌認養人快速評估）。`,
+        en: `English Adoption Post for expat families & engineers in Taoyuan: describe its appearance from the photo, highlight breed/coat traits (${prof.breedProfile ? prof.breedProfile.name : "Mixed breed"}), behavior note, ideal home type, medical status, and shelter location with hashtags.`
       };
 
       const prompt = `你是桃園市動物保護教育園區的資深社群志工編輯。請嚴格根據以下真實資料與附帶照片撰寫一篇獨特的社群認養貼文，不可捏造未提供的疾病：
@@ -744,6 +992,7 @@
 - 在園滯留天數：${item.days} 天（追蹤信號 TS=${item.ts}）
 - 醫療狀態：${prof.sterilizedText}、${prof.bacterinText}
 - 志工實地互動標籤：${prof.tagText}
+${aiFieldContext}
 - 寫作要求：${stylePromptMap[style] || stylePromptMap.warm}`;
 
       const aiRes = await callGeminiMultimodal(prompt, item.photo);
@@ -758,19 +1007,21 @@
         ? `\n✨ 【認識${prof.breedProfile.name}的魅力】\n${prof.breedProfile.trait}。\n`
         : `\n✨ 【獨一無二的米克斯夥伴】\n每一隻米克斯都有絕不撞臉的專屬花紋與聰明靈性，身體強健、學習力快，懂得珍惜得來不易的溫暖家庭。\n`;
 
-      const traitLine = prof.tagNames.length > 0
-        ? `志工在「${item.location}」實地陪伴時，特別幫牠記錄了「${prof.tagNames.join("、")}」的優點！`
-        : `目前牠在「${item.location}」安靜等待有緣人，只要你走近跟牠說說話，就能感受到牠溫柔的眼神。`;
+      const noteLine = prof.aiBehaviorNote
+        ? `📋 志工交接筆記：「${prof.aiBehaviorNote}」${prof.aiHomeSuitability ? `（推薦：${prof.aiHomeSuitability}）` : ""}`
+        : (prof.tagNames.length > 0
+          ? `志工在「${item.location}」實地陪伴時，特別幫牠記錄了「${prof.tagNames.join("、")}」的優點！`
+          : `目前牠在「${item.location}」安靜等待有緣人，只要你走近跟牠說說話，就能感受到牠溫柔的眼神。`);
 
       if (style === "en") {
         const breedEn = prof.breedProfile ? ` (${prof.breedProfile.name} traits)` : "";
         outputEl.value = `🐾 Looking for a Forever Home in Taoyuan! Meet #${item.subid}\n\nHello! I'm a lovely ${item.color || ""} ${item.kind === "貓" ? "cat" : "dog"} (${item.title})${breedEn}, currently waiting at ${item.location}, Taoyuan Animal Protection Education Park for ${item.days} days.\n\n✨ Highlights:\n• Personality: ${prof.tagNames.length > 0 ? prof.tagNames.join(", ") : "Sweet & waiting to meet you in person"}\n• Medical: Neutered/Spayed (${item.sterilized === "T" ? "Yes" : "In progress"}) & Vaccinated\n• Location: ${item.location} (ID: #${item.subid})\n\n📍 Visit Taoyuan Animal Shelter (No. 1668, Zaojiao Rd., Xinwu Dist., Taoyuan) with your ID to meet me!\n#AdoptDontShop #TaoyuanShelter #TaiwanPets #Rescue${item.kind === "貓" ? "Cat" : "Dog"}`;
       } else if (style === "concise") {
-        outputEl.value = `【桃園動保園區｜優先曝光認養檔案】\n\n🐾 名字／特徵：${item.title}${prof.breedProfile ? `（${prof.breedProfile.name}）` : ""}\n🔖 動物編號：#${item.subid}\n📍 所在舍區：${item.location}（已等待 ${item.days} 天）\n🩺 醫療狀態：${prof.sterilizedText}｜${prof.bacterinText}\n💛 志工觀察標籤：${prof.tagText}${breedParagraph}\n🏡 認養方式：\n年滿 18 歲攜帶身分證親臨「桃園市動物保護教育園區（新屋區藻礁路1668號）」現場互動辦理。\n\n#桃園動保園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name : "米克斯"} #給牠一個家`;
+        outputEl.value = `【桃園動保園區｜認養檔案速覽】\n\n🐾 名字／特徵：${item.title}${prof.breedProfile ? `（${prof.breedProfile.name}）` : ""}\n🔖 動物編號：#${item.subid}\n📍 所在舍區：${item.location}（已等待 ${item.days} 天）\n🩺 醫療狀態：${prof.sterilizedText}｜${prof.bacterinText}\n💛 志工觀察標籤：${prof.tagText}${prof.aiBehaviorNote ? `\n📋 行為交接摘要：${prof.aiBehaviorNote}` : ""}${prof.aiHomeSuitability ? `\n🏠 適合家庭推薦：${prof.aiHomeSuitability}` : ""}${breedParagraph}\n🏡 認養方式：\n年滿 18 歲攜帶身分證親臨「桃園市動物保護教育園區（新屋區藻礁路1668號）」現場互動辦理。\n\n#桃園動保園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name : "米克斯"} #給牠一個家`;
       } else {
-        outputEl.value = `「看看照片裡的我，是不是正在對你露出最真誠的眼神呢？」🐾\n\n大家好，我是住在【${item.location}】的 #${item.subid}「${item.title}」！\n${traitLine}${breedParagraph}\n雖然在園區裡已經等了 ${item.days} 天，但我已經準備好把全部的信任交給未來的家人（${prof.sterilizedText}、${prof.bacterinText}）。如果你正在尋找一位能陪伴日常散步與發呆的夥伴，這週末就來桃園動保園區看看我吧 🧡\n\n📍 園區地址：桃園市新屋區藻礁路1668號（請攜帶身分證件）\n🔍 官網查詢編號：#${item.subid}\n\n#桃園市動物保護教育園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name + "認養" : "浪浪找家"} #${item.kind === "貓" ? "貓咪認養" : "犬隻認養"}`;
+        outputEl.value = `「看看照片裡的我，是不是正在對你露出最真誠的眼神呢？」🐾\n\n大家好，我是住在【${item.location}】的 #${item.subid}「${item.title}」！\n${noteLine}${breedParagraph}\n雖然在園區裡已經等了 ${item.days} 天，但我已經準備好把全部的信任交給未來的家人（${prof.sterilizedText}、${prof.bacterinText}）。如果你正在尋找一位能陪伴日常的夥伴，這週末就來桃園動保園區看看我吧 🧡\n\n📍 園區地址：桃園市新屋區藻礁路1668號（請攜帶身分證件）\n🔍 官網查詢編號：#${item.subid}\n\n#桃園市動物保護教育園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name + "認養" : "浪浪找家"} #${item.kind === "貓" ? "貓咪認養" : "犬隻認養"}`;
       }
-      addLog("AI 文案生成", `已為 #${item.subid} ${item.title} 產出含品種特性之客製貼文。`);
+      addLog("AI 文案生成", `已為 #${item.subid} ${item.title} 產出含品種特性與交接摘要之客製貼文。`);
     }
 
     function copyGeneratedPost() {
@@ -805,15 +1056,15 @@
 
       const botBubble = document.createElement("div");
       botBubble.className = "bg-white border border-slate-200 rounded-xl p-3 mr-6 text-slate-700 shadow-sm";
-      botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>⏳ 正在核對 #${item.subid} 的園區紀錄...`;
+      botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>⏳ 正在核對 #${item.subid} 的園區紀錄與交接摘要...`;
       qaBox.appendChild(botBubble);
       qaBox.scrollTop = qaBox.scrollHeight;
 
       const prompt = `你是桃園市動物保護教育園區的「專屬送養小幫手」，正在回覆民眾對特定毛孩的領養諮詢。
 【重要規則】
-1. 只能根據下方提供的「真實檔案」與附帶照片回答，絕對不可憑空捏造未記錄的個性或健康細節。
-2. 若民眾問到檔案中沒有記錄的項目（例如是否能與其他寵物同住、確切體重），請誠實說明「目前系統尚無該項測試紀錄」，並建議民眾到現場「${item.location}」由志工協助牽引互動評估。
-3. 語氣親切專業，回覆控制在 130 字以內。
+1. 只能根據下方提供的「真實檔案」與「志工語音交接欄位」回答，絕對不可憑空捏造未記錄的個性或健康細節。
+2. 若民眾問到檔案中沒有記錄的項目，請誠實說明「目前系統尚無該項測試紀錄」，並建議民眾到現場「${item.location}」由志工協助互動評估。
+3. 若有「行為風險／減敏提醒」，請務必溫和提醒互動方式。語氣親切專業，回覆控制在 140 字以內。
 
 【毛孩真實檔案】
 - 編號：#${item.subid}
@@ -824,6 +1075,9 @@
 - 在園天數：${item.days} 天
 - 醫療紀錄：${prof.sterilizedText}、${prof.bacterinText}
 - 志工實地互動標籤：${prof.tagText}
+- AI 行為交接摘要：${prof.aiBehaviorNote || "尚無額外口述交接"}
+- AI 推薦適合家庭：${prof.aiHomeSuitability || "尚無額外限制"}
+- AI 行為風險提醒：${prof.aiCareAlert || "無"}
 
 民眾問題：${question}`;
 
@@ -835,20 +1089,22 @@
       }
 
       let reply = "";
-      if (question.includes("叫") || question.includes("個性") || question.includes("親人")) {
-        const hasQuiet = (item.volunteerTags || []).includes("dog_quiet") || (item.volunteerTags || []).includes("cat_calm");
-        const hasFriendly = (item.volunteerTags || []).includes("dog_gentle") || (item.volunteerTags || []).includes("dog_interactive") || (item.volunteerTags || []).includes("cat_friendly");
-        reply = prof.tagNames.length > 0
-          ? `根據志工在「${item.location}」的實地互動紀錄，#${item.subid} 具備「<strong>${prof.tagNames.join("、")}</strong>」特質${hasQuiet ? "，平時情緒穩定不常吠叫" : ""}${hasFriendly ? "，對人友善願意互動" : ""}。因為每隻毛孩到新環境仍需適應期，歡迎到現場互動確認契合度喔！`
-          : `目前 #${item.subid} 在系統中尚無志工額外標註的吠叫或親人度紀錄，建議您直接前往「<strong>${item.location}</strong>」由現場志工陪同觀察牠的實際反應最準確！`;
-      } else if (question.includes("相處") || question.includes("貓") || question.includes("狗") || question.includes("犬") || question.includes("其他")) {
-        reply = `目前系統資料僅記錄 #${item.subid} 位於「<strong>${item.location}</strong>」（${prof.tagText}），<strong>尚無跨物種或多寵家庭相處測試紀錄</strong>。建議您預約來園時告知志工家中成員情況，由人員協助評估隔離與磨合方式。`;
+      if (question.includes("公寓") || question.includes("新手") || question.includes("適合") || question.includes("注意")) {
+        reply = (prof.aiHomeSuitability || prof.aiBehaviorNote || prof.aiCareAlert)
+          ? `根據志工交接紀錄，#${item.subid} <strong>${prof.aiHomeSuitability || "適合一般愛心家庭"}</strong>。${prof.aiBehaviorNote ? `互動重點：${prof.aiBehaviorNote}。` : ""}${prof.aiCareAlert ? `<br><span class="text-rose-600 font-bold">⚠️ 互動提醒：${prof.aiCareAlert}</span>` : ""}`
+          : `目前 #${item.subid} 在系統中尚無志工針對家庭環境的額外註記（目前標籤：${prof.tagText}），建議您直接前往「<strong>${item.location}</strong>」實際互動評估最準確！`;
+      } else if (question.includes("叫") || question.includes("個性") || question.includes("親人")) {
+        reply = prof.aiBehaviorNote
+          ? `依據志工現場交接摘要：「<strong>${prof.aiBehaviorNote}</strong>」（已標註標籤：${prof.tagText}）。歡迎到「${item.location}」親自跟牠互動看看喔！`
+          : (prof.tagNames.length > 0
+            ? `根據志工在「${item.location}」的實地互動紀錄，#${item.subid} 具備「<strong>${prof.tagNames.join("、")}</strong>」特質。歡迎到現場互動確認契合度喔！`
+            : `目前 #${item.subid} 在系統中尚無志工額外標註的吠叫或親人度紀錄，建議您直接前往「<strong>${item.location}</strong>」由現場志工陪同觀察牠的實際反應！`);
       } else if (question.includes("結紮") || question.includes("絕育") || question.includes("疫苗") || question.includes("哪一區")) {
         reply = `依據桃園園區同步檔案，#${item.subid} 目前位於「<strong>${item.location}</strong>」（${item.status}），醫療狀態為：<strong>${prof.sterilizedText}</strong>、<strong>${prof.bacterinText}</strong>。`;
       } else if (question.includes("流程") || question.includes("時間") || question.includes("預約")) {
         reply = `只要年滿 18 歲，攜帶國民身分證親臨<strong>桃園市動物保護教育園區（新屋區藻礁路1668號）</strong>，告知櫃檯想看編號 <strong>#${item.subid}（${item.location}）</strong>，完成現場互動、飼主責任講解與晶片登記即可免費辦理認養！`;
       } else {
-        reply = `依據目前園區檔案，#${item.subid}（${item.title}）位於「<strong>${item.location}</strong>」，已入園 <strong>${item.days}</strong> 天，${prof.sterilizedText}，志工觀察標籤為「${prof.tagText}」。若需更細部的生活習慣確認，建議現場向「${item.location}」負責志工詢問喔！`;
+        reply = `依據目前園區檔案，#${item.subid}（${item.title}）位於「<strong>${item.location}</strong>」，已入園 <strong>${item.days}</strong> 天，${prof.sterilizedText}。${prof.aiBehaviorNote ? `交接摘要：${prof.aiBehaviorNote}。` : ""}`;
       }
 
       botBubble.innerHTML = `<span class="font-bold text-teal-700">🤖 專屬送養小幫手：</span>${reply}`;
@@ -883,7 +1139,10 @@
           remark: String(item.remark || ""),
           sterilized: String(item.sterilized || "T"),
           bacterin: String(item.bacterin || "T"),
-          volunteerTags: Array.isArray(item.volunteerTags) ? item.volunteerTags : []
+          volunteerTags: Array.isArray(item.volunteerTags) ? item.volunteerTags : [],
+          aiBehaviorNote: String(item.aiBehaviorNote || ""),
+          aiHomeSuitability: String(item.aiHomeSuitability || ""),
+          aiCareAlert: String(item.aiCareAlert || "")
         };
       }).sort((a, b) => evaluateAnimalMetrics(b).priorityScore - evaluateAnimalMetrics(a).priorityScore);
 
@@ -916,7 +1175,7 @@
       }
       const badge = document.getElementById("data-badge");
       badge.textContent = "● 預設展示模式（請點上方匯入 taoyuan_local_748.json）";
-      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（支援看圖識物與品種特性 AI 文案生成）。");
+      addLog("SYSTEM", "已啟動桃園動保園區雙通道 OR 排程引擎（含志工語音筆記自動建檔與看圖識物）。");
       renderBoard();
     }
 
@@ -1028,10 +1287,11 @@
       const rem4A = MAX_SLOTS_4A - animals.filter(a => a.lane === 4).length;
       const rem4B = MAX_SLOTS_4B - animals.filter(a => a.lane === 5).length;
 
-      // 4A 社群黃金曝光：優先挑選幼齡，或滯留 <= 500 天且高轉換潛力 (P >= 55%) 之毛孩（仍在園推播，不扣 TS）
+      // 4A 社群黃金曝光：優先挑選幼齡，或滯留 <= 500 天且無行為風險警示 (aiCareAlert) 之高轉換潛力股
       const pool4A = animals.filter(a => {
         if (a.lane !== 2 && a.lane !== 3) return false;
         const m = evaluateAnimalMetrics(a);
+        if (m.hasCareAlert) return false;
         if (m.isYoung) return true;
         return a.ts > 4 && a.days <= MAX_EXPOSURE_DAYS && m.prob >= 0.55;
       });
@@ -1047,17 +1307,22 @@
 
       candidates4A.forEach(c => { c.lane = 4; });
 
-      // 4B 合作中途社會化：挑選滯留過久（> 500 天）或較怕生（P < 55%）需居家環境減敏與觀察個性之長尾毛孩（實際離園轉介，釋放籠位並扣減 TS）
+      // 4B 合作中途社會化：優先轉介有 aiCareAlert 行為風險提醒者，其次依滯留天數排序
       const candidates4B = animals
         .filter(a => a.lane === 3 && a.ts > 4)
-        .sort((a, b) => b.days - a.days)
+        .sort((a, b) => {
+          const alertA = evaluateAnimalMetrics(a).hasCareAlert ? 1 : 0;
+          const alertB = evaluateAnimalMetrics(b).hasCareAlert ? 1 : 0;
+          if (alertA !== alertB) return alertB - alertA;
+          return b.days - a.days;
+        })
         .slice(0, Math.max(0, rem4B));
 
       candidates4B.forEach(c => { c.lane = 5; });
 
       addLog(
         "雙通道 OR 最佳化",
-        `已將 ${candidates4A.length} 隻幼齡／500天內高轉換潛力股排入「4A 社群黃金曝光」（仍在園推播，TS 維持不變），並將 ${candidates4B.length} 隻高滯留毛孩轉介「4B 合作中途社會化」（實際釋放籠位並扣減 TS）！`
+        `已將 ${candidates4A.length} 隻幼齡／500天內高轉換潛力股排入「4A 社群黃金曝光」（仍在園推播，TS 維持不變），並將 ${candidates4B.length} 隻高滯留／需行為減敏毛孩轉介「4B 合作中途社會化」（實際釋放籠位並扣減 TS）！`
       );
       renderBoard();
     }
@@ -1126,7 +1391,7 @@
       const withVolCount = animals.filter(a => evaluateAnimalMetrics(a).hasVolunteerRecord).length;
       const photoPct = animals.length > 0 ? Math.round((withPhotoCount / animals.length) * 100) : 100;
       document.getElementById("kpi-tag-pct").textContent = `${photoPct}%`;
-      document.getElementById("kpi-tag-count").textContent = `(含 ${withPhotoCount} 張照片 / ${withVolCount} 隻已打卡)`;
+      document.getElementById("kpi-tag-count").textContent = `(含 ${withPhotoCount} 張照片 / ${withVolCount} 隻已建檔)`;
 
       const rem4A = Math.max(0, MAX_SLOTS_4A - count4A);
       const rem4B = Math.max(0, MAX_SLOTS_4B - count4B);
@@ -1143,7 +1408,9 @@
         const matchSearch = !search ||
           String(a.subid || a.id).toLowerCase().includes(search) ||
           a.title.toLowerCase().includes(search) ||
-          a.location.toLowerCase().includes(search);
+          a.location.toLowerCase().includes(search) ||
+          String(a.aiHomeSuitability || "").toLowerCase().includes(search) ||
+          String(a.aiBehaviorNote || "").toLowerCase().includes(search);
         return matchKind && matchMissing && matchHighConv && matchSearch;
       });
 
@@ -1197,6 +1464,15 @@
                    class="w-full h-full object-cover" />
             </div>` : "";
 
+          // AI 3 個專屬結構化欄位顯示區塊（有填才顯示，維持版面俐落）
+          const aiStructuredHtml = (item.aiBehaviorNote || item.aiHomeSuitability || item.aiCareAlert) ? `
+            <div class="mt-1.5 space-y-1 text-[10px]">
+              ${item.aiHomeSuitability ? `<div class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">🏠 ${item.aiHomeSuitability}</div>` : ""}
+              ${item.aiBehaviorNote ? `<div class="px-1.5 py-1 rounded bg-teal-50/80 text-teal-900 border border-teal-200 leading-snug">📋 ${item.aiBehaviorNote}</div>` : ""}
+              ${item.aiCareAlert ? `<div class="px-1.5 py-1 rounded bg-rose-50 text-rose-800 border border-rose-300 font-semibold leading-snug">⚠️ ${item.aiCareAlert}</div>` : ""}
+            </div>
+          ` : "";
+
           const activeTags = item.volunteerTags || [];
           const kindSpecificTags = getTagsForKind(item.kind);
           const quickTagHtml = `
@@ -1216,7 +1492,7 @@
           let actionBtn = "";
           if (laneNum === 1) {
             actionBtn = `<button onclick="moveAnimal('${item.id}', 2)" class="mt-1.5 w-full py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-700 text-[10px] font-bold border border-slate-200 transition cursor-pointer">➔ 完成檢疫開放認養</button>`;
-          } else if (laneNum === 2 && m.isYoung) {
+          } else if (laneNum === 2 && m.isYoung && !m.hasCareAlert) {
             actionBtn = `<button onclick="moveAnimal('${item.id}', 4)" class="mt-1.5 w-full py-1 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[10px] font-bold border border-indigo-200 transition cursor-pointer">🚀 幼齡黃金期優先曝光★</button>`;
           } else if (laneNum === 3) {
             actionBtn = `
@@ -1251,6 +1527,7 @@
                     ${kindIcon} ${item.title}
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="openAiAssistant('${item.id}', 'voice')" title="語音口述筆記自動建檔" class="px-1 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[9px] font-bold cursor-pointer">🎙️</button>
                     <button onclick="openAiAssistant('${item.id}', 'copy')" title="開啟 AI 看圖送養文案與領養諮詢模擬" class="px-1 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[9px] font-bold cursor-pointer">✨AI</button>
                     <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${probColor}">
                       P=${m.probPct}%
@@ -1268,6 +1545,7 @@
               <span class="font-mono ${item.ts > 4 ? 'text-red-600 font-bold' : 'text-slate-500'}">TS=${item.ts > 0 ? '+' : ''}${item.ts}</span>
               <span class="font-mono font-bold text-slate-700" title="黃金曝光期望效益分數">Score=${m.priorityScore}</span>
             </div>
+            ${aiStructuredHtml}
             ${quickTagHtml}
             ${actionBtn}
           `;
