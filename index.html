@@ -60,10 +60,10 @@
         </button>
         <input type="file" id="jsonFileInput" accept=".json" class="hidden">
         <button onclick="document.getElementById('jsonFileInput').click()" class="px-3.5 py-2 rounded-lg bg-[#F59E0B] hover:bg-emerald-600 text-white text-xs md:text-sm font-semibold shadow transition flex items-center gap-1.5 cursor-pointer">
-          📂 匯入桃園官網 JSON
+          匯入桃園官網 JSON
         </button>
         <button onclick="autoOptimizeDualChannel()" class="px-4 py-2 rounded-lg bg-[#F59E0B] hover:bg-teal-500 text-white text-xs md:text-sm font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
-          ⚡ 一鍵執行 OR 最佳化分流
+          一鍵執行 OR 最佳化分流
         </button>
         <button onclick="resetDemo()" class="px-3 py-2 rounded-lg bg-[#F59E0B] hover:bg-slate-700 text-slate-200 text-xs md:text-sm font-medium transition cursor-pointer">
           ↻ 重置
@@ -113,7 +113,7 @@
           <span id="kpi-tag-pct" class="text-3xl font-black text-teal-500">100%</span>
           <span id="kpi-tag-count" class="text-sm text-teal-500">(含 737 張照片 / 0 隻已打卡)</span>
         </div>
-        <p class="text-xs text-teal-400 mt-1">正向按鈕加 P 值；AI 語音識別適應不良標籤或爆籠狀態時啟動 4B 中途分流</p>
+        <p class="text-xs text-teal-400 mt-1">正向按鈕加 P 值</p>
       </div>
     </section>
 
@@ -131,7 +131,7 @@
         </label>
         <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200 cursor-pointer">
           <input type="checkbox" id="onlyHighConvCheckbox" onchange="renderBoard()" class="accent-indigo-600 cursor-pointer" />
-          🌟 僅顯示高轉換潛力股 (P ≥ 60%)
+          僅顯示高轉換潛力股 (P ≥ 60%)
         </label>
       </div>
       <div class="flex items-center gap-2">
@@ -1288,7 +1288,7 @@ ${aiFieldContext}
 
     async function tryAutoLoadRepoJson() {
       const candidates = [
-        { file: "./taoyuan_local_748.json", label: "桃園動保園區全量名錄 taoyuan_local_748.json" },
+        { file: "./taoyuan_local_748.json", label: "桃園動物保護教育園區" },
         { file: "./taoyuan_483.json", label: "基準快照 taoyuan_483.json" }
       ];
       for (const c of candidates) {
@@ -1515,7 +1515,7 @@ ${aiFieldContext}
         tsStatusEl.textContent = "🔴 滯留預警";
         tsStatusEl.className = "text-base font-bold text-red-400";
         tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-red-500 shadow-sm";
-        tsDescEl.textContent = "突破 -4 警戒線（系統性庫存堆積，需啟動 4B 中途／送養小棧分流）";
+        tsDescEl.textContent = "突破 -4 警戒線 建議分流";
       } else if (newTs < -2.5) {
         tsValEl.className = "text-3xl font-black text-amber-400";
         tsStatusEl.textContent = "🟡 觀察緩衝";
