@@ -151,7 +151,6 @@
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
             <div>
               <h2 class="font-bold text-xs md:text-sm text-amber-950">1. 未開放／檢疫／母帶子</h2>
-             
             </div>
           </div>
           <span id="count-lane-1" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-200 text-amber-900">0</span>
@@ -167,7 +166,6 @@
             <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
             <div>
               <h2 class="font-bold text-xs md:text-sm text-teal-950">2. 一般開放認養</h2>
-             
             </div>
           </div>
           <span id="count-lane-2" class="px-2 py-0.5 text-xs font-bold rounded-full bg-teal-200 text-teal-900">0</span>
@@ -183,7 +181,6 @@
             <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
             <div>
               <h2 class="font-bold text-xs md:text-sm text-red-950">3. 長尾預警 (TS &gt; 4)</h2>
-           
             </div>
           </div>
           <span id="count-lane-3" class="px-2 py-0.5 text-xs font-bold rounded-full bg-red-200 text-red-900">0</span>
@@ -199,7 +196,6 @@
             <span class="text-sm"></span>
             <div>
               <h2 class="font-bold text-xs md:text-sm text-indigo-950">4A. 社群黃金曝光</h2>
-            
             </div>
           </div>
           <span id="count-lane-4" class="px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-200 text-indigo-900">0 / 20</span>
@@ -215,7 +211,6 @@
             <span class="text-sm"></span>
             <div>
               <h2 class="font-bold text-xs md:text-sm text-purple-950">4B. 合作中途／送養小棧</h2>
-             
             </div>
           </div>
           <span id="count-lane-5" class="px-2 py-0.5 text-xs font-bold rounded-full bg-purple-200 text-purple-900">0 / 15</span>
@@ -229,7 +224,6 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <!-- Constraints (5 cols) -->
       <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-b-4 border-[#F59E0B] shadow-sm space-y-3">
-       
         <div>
           <div class="flex justify-between text-xs mb-1">
             <span class="font-medium text-indigo-900">通道 A｜社群首頁曝光版位</span>
@@ -266,7 +260,7 @@
 
   </main>
 
-  <!-- AI Assistant Modal: Multimodal Social Copywriter + Pre-Adoption Q&A Bot + Voice Field Notes -->
+  <!-- AI Assistant Modal: Multimodal Social Copywriter (with Instant Cache) + Pre-Adoption Q&A Bot + Voice Field Notes -->
   <div id="aiModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
       <!-- Modal Header -->
@@ -309,23 +303,33 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-xs font-bold text-slate-600">貼文風格：</span>
-            <button onclick="generateSocialCopy('warm')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
+            <button onclick="generateSocialCopy('warm', false)" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
               溫暖故事風（含看圖＋品種特性）
             </button>
-            <button onclick="generateSocialCopy('concise')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 cursor-pointer">
+            <button onclick="generateSocialCopy('concise', false)" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 cursor-pointer">
               條件速覽
             </button>
-            <button onclick="generateSocialCopy('en')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 cursor-pointer">
+            <button onclick="generateSocialCopy('en', false)" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 cursor-pointer">
               英文版
             </button>
           </div>
-          <button onclick="copyGeneratedPost()" id="copy-post-btn"
-            class="px-3 py-1 rounded-lg bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
-            📋 一鍵複製貼文
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button onclick="generateSocialCopy(currentCopyStyle, true)" title="清除此毛孩快取並重新呼叫 AI 生成"
+              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">
+              🔄 重新生成
+            </button>
+            <button onclick="copyGeneratedPost()" id="copy-post-btn"
+              class="px-3 py-1 rounded-lg bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
+              📋 一鍵複製貼文
+            </button>
+          </div>
         </div>
 
         <div id="ai-animal-facts" class="text-[11px] bg-[#FFF3E6] border border-amber-300 rounded-lg px-3 py-2 text-slate-700 leading-relaxed">
+        </div>
+
+        <div class="text-[11px] flex items-center justify-between">
+          <span id="copy-cache-status" class="font-semibold text-slate-500">⚡ 已啟用快取記憶：點過的毛孩將自動儲存，Demo 時 0 秒秒出</span>
         </div>
 
         <textarea id="ai-copy-output" rows="10"
@@ -461,6 +465,7 @@
     const MAX_SLOTS_4A = 20;
     const MAX_SLOTS_4B = 15;
     const MAX_EXPOSURE_DAYS = 500;
+    const COPY_CACHE_STORAGE_KEY = "ty_shelter_ai_copy_cache_v1";
 
     // 7 項貓隻日常正向標籤 ＋ 7 項犬隻日常正向標籤（加 P 值）
     const VOLUNTEER_TAGS_BY_KIND = {
@@ -631,8 +636,31 @@
     let currentKindFilter = "ALL";
     let draggedId = null;
     let activeAiAnimal = null;
+    let currentCopyStyle = "warm";
     let speechRecognition = null;
     let isRecordingVoice = false;
+
+    // --- AI 文案本機記憶快取（同一隻毛孩＋風格＋資料指紋直接 0 秒回傳） ---
+    function loadCopyCacheMap() {
+      try {
+        return JSON.parse(localStorage.getItem(COPY_CACHE_STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCopyCacheMap(mapObj) {
+      try {
+        localStorage.setItem(COPY_CACHE_STORAGE_KEY, JSON.stringify(mapObj));
+      } catch (e) {}
+    }
+
+    function buildAnimalCopyCacheKey(item, style) {
+      const tagSig = [...(item.volunteerTags || [])].sort().join(",");
+      const careSig = [...(item.aiCareTags || [])].sort().join(",");
+      const noteSig = `${item.aiBehaviorNote || ""}|${item.aiHomeSuitability || ""}|${item.aiCareAlert || ""}`;
+      return `${item.subid || item.id}__${style}__${tagSig}__${careSig}__${noteSig}`;
+    }
 
     function getGeminiApiKey() {
       return localStorage.getItem("gemini_api_key") || "";
@@ -829,7 +857,7 @@
 
       switchAiTab(initialTab);
       if (initialTab === "copy") {
-        generateSocialCopy("warm");
+        generateSocialCopy("warm", false);
       }
     }
 
@@ -1072,11 +1100,25 @@
       );
     }
 
-    async function generateSocialCopy(style = "warm") {
+    async function generateSocialCopy(style = "warm", forceRefresh = false) {
       if (!activeAiAnimal) return;
+      currentCopyStyle = style;
       const item = activeAiAnimal;
       const prof = getAnimalProfileSummary(item);
       const outputEl = document.getElementById("ai-copy-output");
+      const cacheStatusEl = document.getElementById("copy-cache-status");
+
+      // 檢查本機記憶快取：若不是強制重新生成，且點過相同毛孩與風格，直接 0 秒顯示
+      const cacheKey = buildAnimalCopyCacheKey(item, style);
+      const cacheMap = loadCopyCacheMap();
+      if (!forceRefresh && cacheMap[cacheKey]) {
+        outputEl.value = cacheMap[cacheKey].text;
+        cacheStatusEl.innerHTML = `<span class="text-emerald-700 font-bold">⚡ 已載入上次生成紀錄（${cacheMap[cacheKey].savedAt}｜0 秒秒開；如需重寫請點「🔄 重新生成」）</span>`;
+        addLog("AI 快取秒讀", `已直接載入 #${item.subid} ${item.title} 先前生成的專屬文案。`);
+        return;
+      }
+
+      cacheStatusEl.innerHTML = `<span class="text-amber-700 font-bold">⏳ 正在生成並自動記憶（之後再點同一隻將 0 秒直接顯示）...</span>`;
       outputEl.value = getGeminiApiKey()
         ? "⏳ 正在分析毛孩照片神情、識別品種特性並撰寫專屬故事..."
         : "⏳ 正在組合品種特性與園區檔案撰寫專屬貼文...";
@@ -1114,11 +1156,25 @@
 ${aiFieldContext}
 - 寫作要求：${stylePromptMap[style] || stylePromptMap.warm}`;
 
+      const saveToCache = (finalText, sourceTag) => {
+        const nowStr = new Date().toTimeString().split(" ")[0];
+        const updatedMap = loadCopyCacheMap();
+        updatedMap[cacheKey] = {
+          text: finalText,
+          savedAt: nowStr,
+          source: sourceTag
+        };
+        saveCopyCacheMap(updatedMap);
+        cacheStatusEl.innerHTML = `<span class="text-emerald-700 font-bold">✅ 已儲存至本機快取（${nowStr}｜${sourceTag}），下次點開直接秒出！</span>`;
+      };
+
       const aiRes = await callGeminiMultimodal(prompt, item.photo);
       if (aiRes && aiRes.text) {
-        outputEl.value = aiRes.text.trim();
+        const cleanText = aiRes.text.trim();
+        outputEl.value = cleanText;
         const modeTag = aiRes.usedVision ? "👁️ 已看圖識物" : "📝 純文字資料";
-        addLog("AI 看圖文案", `已為 #${item.subid} ${item.title} 產出專屬文案（${modeTag}｜${aiRes.model}）。`);
+        saveToCache(cleanText, `${modeTag}｜${aiRes.model}`);
+        addLog("AI 看圖文案", `已為 #${item.subid} ${item.title} 產出專屬文案並寫入快取（${modeTag}｜${aiRes.model}）。`);
         return;
       }
 
@@ -1132,14 +1188,18 @@ ${aiFieldContext}
           ? `志工在「${item.location}」實地陪伴時，特別幫牠記錄了「${prof.tagNames.join("、")}」的優點！`
           : `目前牠在「${item.location}」安靜等待有緣人，只要你走近跟牠說說話，就能感受到牠溫柔的眼神。`);
 
+      let fallbackText = "";
       if (style === "en") {
         const breedEn = prof.breedProfile ? ` (${prof.breedProfile.name} traits)` : "";
-        outputEl.value = `🐾 Looking for a Forever Home in Taoyuan! Meet #${item.subid}\n\nHello! I'm a lovely ${item.color || ""} ${item.kind === "貓" ? "cat" : "dog"} (${item.title})${breedEn}, currently waiting at ${item.location}, Taoyuan Animal Protection Education Park for ${item.days} days.\n\n✨ Highlights:\n• Personality: ${prof.tagNames.length > 0 ? prof.tagNames.join(", ") : "Sweet & waiting to meet you in person"}\n• Medical: Neutered/Spayed (${item.sterilized === "T" ? "Yes" : "In progress"}) & Vaccinated\n• Location: ${item.location} (ID: #${item.subid})\n\n📍 Visit Taoyuan Animal Shelter (No. 1668, Zaojiao Rd., Xinwu Dist., Taoyuan) with your ID to meet me!\n#AdoptDontShop #TaoyuanShelter #TaiwanPets #Rescue${item.kind === "貓" ? "Cat" : "Dog"}`;
+        fallbackText = `🐾 Looking for a Forever Home in Taoyuan! Meet #${item.subid}\n\nHello! I'm a lovely ${item.color || ""} ${item.kind === "貓" ? "cat" : "dog"} (${item.title})${breedEn}, currently waiting at ${item.location}, Taoyuan Animal Protection Education Park for ${item.days} days.\n\n✨ Highlights:\n• Personality: ${prof.tagNames.length > 0 ? prof.tagNames.join(", ") : "Sweet & waiting to meet you in person"}\n• Medical: Neutered/Spayed (${item.sterilized === "T" ? "Yes" : "In progress"}) & Vaccinated\n• Location: ${item.location} (ID: #${item.subid})\n\n📍 Visit Taoyuan Animal Shelter (No. 1668, Zaojiao Rd., Xinwu Dist., Taoyuan) with your ID to meet me!\n#AdoptDontShop #TaoyuanShelter #TaiwanPets #Rescue${item.kind === "貓" ? "Cat" : "Dog"}`;
       } else if (style === "concise") {
-        outputEl.value = `【桃園動保園區｜認養／中途檔案速覽】\n\n🐾 名字／特徵：${item.title}${prof.breedProfile ? `（${prof.breedProfile.name}）` : ""}\n🔖 動物編號：#${item.subid}\n📍 所在舍區：${item.location}（已等待 ${item.days} 天）\n🩺 醫療狀態：${prof.sterilizedText}｜${prof.bacterinText}\n💛 互動與照護標籤：${prof.tagText}${prof.aiBehaviorNote ? `\n📋 行為交接摘要：${prof.aiBehaviorNote}` : ""}${prof.aiHomeSuitability ? `\n🏠 適合家庭推薦：${prof.aiHomeSuitability}` : ""}${breedParagraph}\n🏡 認養方式：\n年滿 18 歲攜帶身分證親臨「桃園市動物保護教育園區（新屋區藻礁路1668號）」現場互動辦理。\n\n#桃園動保園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name : "米克斯"} #給牠一個家`;
+        fallbackText = `【桃園動保園區｜認養／中途檔案速覽】\n\n🐾 名字／特徵：${item.title}${prof.breedProfile ? `（${prof.breedProfile.name}）` : ""}\n🔖 動物編號：#${item.subid}\n📍 所在舍區：${item.location}（已等待 ${item.days} 天）\n🩺 醫療狀態：${prof.sterilizedText}｜${prof.bacterinText}\n💛 互動與照護標籤：${prof.tagText}${prof.aiBehaviorNote ? `\n📋 行為交接摘要：${prof.aiBehaviorNote}` : ""}${prof.aiHomeSuitability ? `\n🏠 適合家庭推薦：${prof.aiHomeSuitability}` : ""}${breedParagraph}\n🏡 認養方式：\n年滿 18 歲攜帶身分證親臨「桃園市動物保護教育園區（新屋區藻礁路1668號）」現場互動辦理。\n\n#桃園動保園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name : "米克斯"} #給牠一個家`;
       } else {
-        outputEl.value = `「看看照片裡的我，是不是正在對你露出最真誠的眼神呢？」🐾\n\n大家好，我是住在【${item.location}】的 #${item.subid}「${item.title}」！\n${noteLine}${breedParagraph}\n雖然在園區裡已經等了 ${item.days} 天，但我已經準備好把全部的信任交給未來的家人（${prof.sterilizedText}、${prof.bacterinText}）。如果你正在尋找一位能陪伴日常的夥伴，這週末就來桃園動保園區看看我吧 🧡\n\n📍 園區地址：桃園市新屋區藻礁路1668號（請攜帶身分證件）\n🔍 官網查詢編號：#${item.subid}\n\n#桃園市動物保護教育園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name + "認養" : "浪浪找家"} #${item.kind === "貓" ? "貓咪認養" : "犬隻認養"}`;
+        fallbackText = `「看看照片裡的我，是不是正在對你露出最真誠的眼神呢？」🐾\n\n大家好，我是住在【${item.location}】的 #${item.subid}「${item.title}」！\n${noteLine}${breedParagraph}\n雖然在園區裡已經等了 ${item.days} 天，但我已經準備好把全部的信任交給未來的家人（${prof.sterilizedText}、${prof.bacterinText}）。如果你正在尋找一位能陪伴日常的夥伴，這週末就來桃園動保園區看看我吧 🧡\n\n📍 園區地址：桃園市新屋區藻礁路1668號（請攜帶身分證件）\n🔍 官網查詢編號：#${item.subid}\n\n#桃園市動物保護教育園區 #領養代替購買 #${prof.breedProfile ? prof.breedProfile.name + "認養" : "浪浪找家"} #${item.kind === "貓" ? "貓咪認養" : "犬隻認養"}`;
       }
+
+      outputEl.value = fallbackText;
+      saveToCache(fallbackText, "園區資料客製引擎");
       addLog("AI 文案生成", `已為 #${item.subid} ${item.title} 產出含品種特性與交接摘要之客製貼文。`);
     }
 
@@ -1686,7 +1746,7 @@ ${aiFieldContext}
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
                     <button onclick="openAiAssistant('${item.id}', 'voice')" title="語音口述筆記自動加減標籤" class="px-1 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[9px] font-bold cursor-pointer">🎙️</button>
-                    <button onclick="openAiAssistant('${item.id}', 'copy')" title="開啟 AI 看圖送養文案與領養諮詢模擬" class="px-1 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[9px] font-bold cursor-pointer">✨AI</button>
+                    <button onclick="openAiAssistant('${item.id}', 'copy')" title="開啟 AI 看圖送養文案（支援快取秒開）" class="px-1 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[9px] font-bold cursor-pointer">✨AI</button>
                     <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${probColor}">
                       P=${m.probPct}%
                     </span>
@@ -1698,7 +1758,7 @@ ${aiFieldContext}
                 </div>
               </div>
             </div>
-          <div class="mt-1.5 flex items-center justify-between text-[10px] bg-slate-50 px-2 py-0.5 rounded">
+            <div class="mt-1.5 flex items-center justify-between text-[10px] bg-slate-50 px-2 py-0.5 rounded">
               <span class="font-semibold ${isAlert ? 'text-red-600' : 'text-slate-600'}">${laneNum === 1 ? '入園' : '滯留'} ${item.days} 天</span>
               <span class="font-mono ${item.ts > 4 ? 'text-red-600 font-bold' : 'text-slate-500'}">TS=${item.ts > 0 ? '+' : ''}${item.ts}</span>
             </div>
