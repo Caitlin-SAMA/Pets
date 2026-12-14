@@ -196,7 +196,7 @@
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropCard(event, 4)">
         <div class="px-3.5 py-2.5 bg-indigo-100 border-b border-indigo-200 rounded-t-xl flex justify-between items-center">
           <div class="flex items-center gap-1.5">
-            <span class="text-sm">🚀</span>
+            <span class="text-sm"></span>
             <div>
               <h2 class="font-bold text-xs md:text-sm text-indigo-950">4A. 社群黃金曝光</h2>
             
@@ -230,13 +230,13 @@
       <!-- Constraints (5 cols) -->
       <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-b-4 border-[#F59E0B] shadow-sm space-y-3">
         <div class="flex justify-between items-center">
-          <h3 class="font-bold text-sm text-slate-900">📊 雙通道資源限制式 (Dual-Channel OR Constraints)</h3>
+          <h3 class="font-bold text-sm text-slate-900"> </h3>
           <span class="text-xs px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold border border-teal-200">行為調適 × 爆籠紓解</span>
         </div>
 
         <div>
           <div class="flex justify-between text-xs mb-1">
-            <span class="font-medium text-indigo-900">🚀 通道 A｜社群首頁黃金曝光版位（珍貴注意力資源）</span>
+            <span class="font-medium text-indigo-900">通道 A｜社群首頁曝光版位</span>
             <span id="cap-4a-text" class="font-bold text-indigo-700">剩餘 20 / 20 版位</span>
           </div>
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -247,13 +247,13 @@
 
         <div>
           <div class="flex justify-between text-xs mb-1">
-            <span class="font-medium text-purple-900">🏡 通道 B｜合作中途之家與送養小棧（行為調適 × 爆籠紓解）</span>
+            <span class="font-medium text-purple-900">通道 B｜合作中途之家</span>
             <span id="cap-4b-text" class="font-bold text-purple-700">剩餘 15 / 15 名額</span>
           </div>
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
             <div id="cap-4b-bar" class="h-full bg-purple-500 transition-all duration-300" style="width: 100%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">啟動條件：(1) 收容所適應不良需一對一減敏與居家／牽繩訓練者；(2) 園區籠位負荷 &gt; 90% 爆籠時啟動民間團體／小棧分流（母帶子區留園照護，不轉中途）</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">啟動條件：(1) 收容所適應不良；(2) 園區籠位負荷 &gt; 爆籠時啟動分流（母帶子區留園照護，不轉中途）</p>
         </div>
       </div>
 
@@ -1515,7 +1515,7 @@ ${aiFieldContext}
         tsStatusEl.textContent = "🔴 滯留預警";
         tsStatusEl.className = "text-base font-bold text-red-400";
         tsCardEl.className = "bg-[#FFF3E6] text-white rounded-xl p-4 border border-b-4 border-red-500 shadow-sm";
-        tsDescEl.textContent = "突破 -4 警戒線 建議分流";
+        tsDescEl.textContent = " ";
       } else if (newTs < -2.5) {
         tsValEl.className = "text-3xl font-black text-amber-400";
         tsStatusEl.textContent = "🟡 觀察緩衝";
