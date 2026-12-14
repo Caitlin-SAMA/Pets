@@ -292,15 +292,15 @@
       <div class="flex border-b border-slate-200 bg-slate-50 px-5 pt-2 gap-2 flex-wrap">
         <button onclick="switchAiTab('copy')" id="tab-btn-copy"
           class="px-3.5 py-2 text-xs font-bold rounded-t-lg border-t border-x border-slate-200 bg-white text-indigo-700 -mb-px cursor-pointer">
-          ✨ AI 看圖＆品種客製文案
+          AI 看圖＆品種客製文案
         </button>
         <button onclick="switchAiTab('qa')" id="tab-btn-qa"
           class="px-3.5 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer">
-          💬 模擬領養人提問 (Q&amp;A Bot)
+          領養者提問 (Q&amp;A Bot)
         </button>
         <button onclick="switchAiTab('voice')" id="tab-btn-voice"
           class="px-3.5 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer">
-          🎙️ 志工語音／隨手筆記建檔
+          語音／打字筆記建檔
         </button>
       </div>
 
@@ -310,13 +310,13 @@
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-xs font-bold text-slate-600">貼文風格：</span>
             <button onclick="generateSocialCopy('warm')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
-              🧡 溫暖故事風（含看圖＋品種特性）
+              溫暖故事風（含看圖＋品種特性）
             </button>
             <button onclick="generateSocialCopy('concise')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 cursor-pointer">
-              📋 理性條件速覽
+              條件速覽
             </button>
             <button onclick="generateSocialCopy('en')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 cursor-pointer">
-              🌐 英文外籍家庭版
+              英文版
             </button>
           </div>
           <button onclick="copyGeneratedPost()" id="copy-post-btn"
@@ -375,7 +375,7 @@
         <div class="text-[11px] text-amber-900 bg-[#FFF3E6] border border-amber-300 rounded-lg px-3 py-2 leading-relaxed">
           🎙️ <strong>AI 雙向標籤賦權</strong>：巡籠時口述或輸入觀察筆記，AI 會自動判斷：
           <br>• 若表現正向 → 勾選<strong>7 項日常正向標籤</strong>（加 $P$ 值，推向 4A 黃金曝光）。
-          <br>• 若有收容所適應不良（<strong>極度怕人躲藏、護食、會咬人抓人、缺乏生活規律、受虐創傷、高敏感拒食、被同類排擠欺負</strong>）→ 加掛<strong>負向調適標籤</strong>（扣減 $P$ 值，並排入 <strong>4B 合作中途</strong>進行一對一陪伴、習慣居家生活與牽繩散步；孕哺母獸則留園區母帶子室照護，不扣分亦不轉中途）。
+          <br>• 若有收容所適應不良（<strong>極度怕人躲藏、護食、會咬人抓人、缺乏生活規律、受虐創傷、高敏感拒食、被同類排擠欺負</strong>）→ 加掛<strong>負向調適標籤</strong>（扣減 $P$ 值，並排入 <strong>4B 合作中途</strong>進行一對一陪伴、習慣居家生活與牽繩散步；孕哺則留園區母帶子室照護，不扣分亦不轉中途）。
         </div>
 
         <!-- Voice Record Control + Sample Chips -->
